@@ -57,7 +57,7 @@ Good fits: a small VPS or a platform with a persistent volume (file storage), or
 Live at https://sudai-camp-dashboard-zzto.onrender.com (public page `/live`). Render auto-deploys every push to `main` of `Cyberphym/sudai-camp-dashboard`; a build takes about 2–3 minutes. UptimeRobot checks `/healthz` every 5 minutes, which also keeps the free service awake.
 
 1. Run `npm test` and check the changed screen at 390px and desktop (`.claude/launch.json` starts a local preview with throwaway data in `data/`).
-2. Commit, then `git push`. This repository pushes over SSH with a deploy key that only has access to this repository (`core.sshCommand` in `.git/config` points at `~/.ssh/sudai_camp_deploy`); GitHub Desktop works too.
+2. Commit, then **ask Lawal before every `git push`** (a push changes the live site the camp uses), and push only on a yes for that push. This repository pushes over SSH with a deploy key that only has access to this repository (`core.sshCommand` in `.git/config` points at `~/.ssh/sudai_camp_deploy`); GitHub Desktop works too.
 3. Wait until `/healthz` on the live site reports the new `commit`, then check the changed screen there.
 
 The live data is real camp data: never test by writing to the live site without Lawal's go-ahead, and never restore a backup or change settings there unasked.
