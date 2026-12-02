@@ -1,0 +1,5 @@
+# Keep line endings right for each start script, whichever computer the project is checked out on.
+* text=auto
+*.bat text eol=crlf
+*.command text eol=lf
+*.woff2 binary

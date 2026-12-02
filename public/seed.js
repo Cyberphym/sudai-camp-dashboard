@@ -1,0 +1,1803 @@
+/* Starting data for the camp dashboard: the 36th ITC timetable and the four scheduled competitions. */
+(function (root) { var SEED = {
+ "version": 1,
+ "settings": {
+  "campName": "36th SUDAI ITC",
+  "theme": "The Paradigm Shift",
+  "venue": "Sango High School, Sango, Ota, Ogun State",
+  "categories": [
+   "KG/Primary",
+   "Secondary",
+   "School Leavers/Undergraduates",
+   "Graduates/Working Class/Others"
+  ],
+  "seedVersion": 4,
+  "classes": [
+   "KG",
+   "Lower C (Pry 1 & 2)",
+   "Lower B (Pry 3 & 4)",
+   "Lower A (Pry 5 & 6)",
+   "Middle Class (JSS 1 & 2)",
+   "Upper 1 (JSS 3 & SS 1)",
+   "Upper 2 (SS 2 & SS 3)",
+   "Dawah 1",
+   "Dawah 2",
+   "Abaahu/Ummuat"
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-24",
+   "label": "Thu 24 Dec"
+  },
+  {
+   "date": "2026-12-25",
+   "label": "Fri 25 Dec"
+  },
+  {
+   "date": "2026-12-26",
+   "label": "Sat 26 Dec"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Sun 27 Dec"
+  },
+  {
+   "date": "2026-12-28",
+   "label": "Mon 28 Dec"
+  },
+  {
+   "date": "2026-12-29",
+   "label": "Tue 29 Dec"
+  },
+  {
+   "date": "2026-12-30",
+   "label": "Wed 30 Dec"
+  },
+  {
+   "date": "2026-12-31",
+   "label": "Thu 31 Dec"
+  },
+  {
+   "date": "2027-01-01",
+   "label": "Fri 1 Jan"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Ado-Odo",
+   "division": 1
+  },
+  {
+   "name": "Agbara",
+   "division": 1
+  },
+  {
+   "name": "Atan",
+   "division": 1
+  },
+  {
+   "name": "Ibereko/Badagry",
+   "division": 1
+  },
+  {
+   "name": "Idiroko",
+   "division": 1
+  },
+  {
+   "name": "Ijoko",
+   "division": 1
+  },
+  {
+   "name": "Iyana-Iyesi",
+   "division": 1
+  },
+  {
+   "name": "Kajola",
+   "division": 1
+  },
+  {
+   "name": "Otta",
+   "division": 1
+  },
+  {
+   "name": "Robiyan",
+   "division": 1
+  },
+  {
+   "name": "Sango",
+   "division": 1
+  },
+  {
+   "name": "Agbado",
+   "division": 2
+  },
+  {
+   "name": "Agbado 2-Arije",
+   "division": 2
+  },
+  {
+   "name": "Agege",
+   "division": 2
+  },
+  {
+   "name": "Akute",
+   "division": 2
+  },
+  {
+   "name": "Ijede",
+   "division": 2
+  },
+  {
+   "name": "Mushin",
+   "division": 2
+  },
+  {
+   "name": "Ojokoro",
+   "division": 2
+  },
+  {
+   "name": "Oshodi",
+   "division": 2
+  },
+  {
+   "name": "Olowora",
+   "division": 2
+  },
+  {
+   "name": "Aiyetoro-Itele",
+   "division": 3
+  },
+  {
+   "name": "Ajah/Ibeju Lekki",
+   "division": 3
+  },
+  {
+   "name": "Eko 1",
+   "division": 3
+  },
+  {
+   "name": "Eko 2",
+   "division": 3
+  },
+  {
+   "name": "Estate Ipaja",
+   "division": 3
+  },
+  {
+   "name": "Idimu",
+   "division": 3
+  },
+  {
+   "name": "Igbesa",
+   "division": 3
+  },
+  {
+   "name": "Sabo Oniba",
+   "division": 3
+  },
+  {
+   "name": "Shasha",
+   "division": 3
+  },
+  {
+   "name": "Surulere",
+   "division": 3
+  },
+  {
+   "name": "Akure",
+   "division": 4
+  },
+  {
+   "name": "Edo",
+   "division": 4
+  },
+  {
+   "name": "Ibadan 1",
+   "division": 4
+  },
+  {
+   "name": "Ibadan 2",
+   "division": 4
+  },
+  {
+   "name": "Ibadan 3",
+   "division": 4
+  },
+  {
+   "name": "Kwara",
+   "division": 4
+  },
+  {
+   "name": "Minna-Abuja",
+   "division": 4
+  },
+  {
+   "name": "Oke Ogun",
+   "division": 4
+  },
+  {
+   "name": "Osun 1",
+   "division": 4
+  },
+  {
+   "name": "Osun 2",
+   "division": 4
+  },
+  {
+   "name": "Oyo Alaafin",
+   "division": 4
+  },
+  {
+   "name": "Abeokuta 1",
+   "division": 5
+  },
+  {
+   "name": "Abeokuta 2",
+   "division": 5
+  },
+  {
+   "name": "Ifo",
+   "division": 5
+  },
+  {
+   "name": "Ilepa",
+   "division": 5
+  },
+  {
+   "name": "Iyewa",
+   "division": 5
+  },
+  {
+   "name": "Ketu-Benne",
+   "division": 5
+  },
+  {
+   "name": "Mowe Ibafo",
+   "division": 5
+  },
+  {
+   "name": "Papa",
+   "division": 5
+  }
+ ],
+ "sessions": [
+  {
+   "id": "s001",
+   "date": "2026-12-24",
+   "start": "12:00",
+   "end": "18:50",
+   "title": "Arrival and registration",
+   "kind": "Logistics",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s002",
+   "date": "2026-12-24",
+   "start": "18:50",
+   "end": "19:10",
+   "title": "Solatul Magrib",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s003",
+   "date": "2026-12-24",
+   "start": "19:10",
+   "end": "20:10",
+   "title": "Familiarization and Memory Verse",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s004",
+   "date": "2026-12-24",
+   "start": "20:10",
+   "end": "20:30",
+   "title": "Solatul Isha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s005",
+   "date": "2026-12-24",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "Dinner",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s006",
+   "date": "2026-12-24",
+   "start": "22:00",
+   "end": "03:30",
+   "title": "Lights out",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s007",
+   "date": "2026-12-25",
+   "start": "03:30",
+   "end": "04:00",
+   "title": "Tahajjud preparation",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s008",
+   "date": "2026-12-25",
+   "start": "04:00",
+   "end": "05:30",
+   "title": "Tahajjud",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s009",
+   "date": "2026-12-25",
+   "start": "05:30",
+   "end": "06:00",
+   "title": "Solatul Subhi and Adhkar",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s010",
+   "date": "2026-12-25",
+   "start": "06:00",
+   "end": "07:00",
+   "title": "Post-Subhi memory verse",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s011",
+   "date": "2026-12-25",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "Exercise, general and personal cleaning",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s012",
+   "date": "2026-12-25",
+   "start": "08:00",
+   "end": "08:20",
+   "title": "Solatul Duha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s013",
+   "date": "2026-12-25",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "Breakfast",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s014",
+   "date": "2026-12-25",
+   "start": "09:20",
+   "end": "13:15",
+   "title": "Classroom activities",
+   "kind": "Class",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s015",
+   "date": "2026-12-25",
+   "start": "13:20",
+   "end": "13:50",
+   "title": "Solatul Zhuhr",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s016",
+   "date": "2026-12-25",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "Lunch, siesta, sports and skill activities",
+   "kind": "Activity",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s017",
+   "date": "2026-12-25",
+   "start": "16:00",
+   "end": "16:50",
+   "title": "Solatul Asr and memory verse",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s018",
+   "date": "2026-12-25",
+   "start": "16:50",
+   "end": "18:50",
+   "title": "Formal camp opening and declaration / Mini 36th SUDAI ITC celebration",
+   "kind": "Ceremony",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s019",
+   "date": "2026-12-25",
+   "start": "18:50",
+   "end": "19:10",
+   "title": "Solatul Magrib",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s020",
+   "date": "2026-12-25",
+   "start": "19:10",
+   "end": "20:10",
+   "title": "Fiqh Session: Fiqh al-Alaqat – relationships, boundaries between men and women, friendship, courtship and marriage",
+   "kind": "Session",
+   "facilitator": "Ustadh Idris Makinde",
+   "competition": ""
+  },
+  {
+   "id": "s021",
+   "date": "2026-12-25",
+   "start": "20:10",
+   "end": "20:30",
+   "title": "Solatul Isha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s022",
+   "date": "2026-12-25",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC / Crew session / CBS",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s023",
+   "date": "2026-12-25",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "Dinner",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s024",
+   "date": "2026-12-25",
+   "start": "22:00",
+   "end": "03:30",
+   "title": "Lights out",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s025",
+   "date": "2026-12-26",
+   "start": "03:30",
+   "end": "04:00",
+   "title": "Tahajjud preparation",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s026",
+   "date": "2026-12-26",
+   "start": "04:00",
+   "end": "05:30",
+   "title": "Tahajjud",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s027",
+   "date": "2026-12-26",
+   "start": "05:30",
+   "end": "06:00",
+   "title": "Solatul Subhi and Adhkar",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s028",
+   "date": "2026-12-26",
+   "start": "06:00",
+   "end": "07:00",
+   "title": "Post-Subhi memory verse",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s029",
+   "date": "2026-12-26",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "Exercise, general and personal cleaning",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s030",
+   "date": "2026-12-26",
+   "start": "08:00",
+   "end": "08:20",
+   "title": "Solatul Duha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s031",
+   "date": "2026-12-26",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "Breakfast",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s032",
+   "date": "2026-12-26",
+   "start": "09:20",
+   "end": "13:15",
+   "title": "Classroom activities",
+   "kind": "Class",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s033",
+   "date": "2026-12-26",
+   "start": "13:20",
+   "end": "13:50",
+   "title": "Solatul Zhuhr",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s034",
+   "date": "2026-12-26",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "Lunch, siesta, sports and skill activities",
+   "kind": "Activity",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s035",
+   "date": "2026-12-26",
+   "start": "16:00",
+   "end": "16:50",
+   "title": "Solatul Asr and memory verse",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s036",
+   "date": "2026-12-26",
+   "start": "16:50",
+   "end": "18:50",
+   "title": "General Session: The Crisis of Authenticity: Who Are You When Nobody Is Watching?",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s037",
+   "date": "2026-12-26",
+   "start": "18:50",
+   "end": "19:10",
+   "title": "Solatul Magrib",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s038",
+   "date": "2026-12-26",
+   "start": "19:10",
+   "end": "20:10",
+   "title": "Qur’an Competition (Senior Category)",
+   "kind": "Competition",
+   "facilitator": "",
+   "competition": "c1"
+  },
+  {
+   "id": "s039",
+   "date": "2026-12-26",
+   "start": "20:10",
+   "end": "20:30",
+   "title": "Solatul Isha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s040",
+   "date": "2026-12-26",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC / Crew session / CBS",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s041",
+   "date": "2026-12-26",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "Dinner",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s042",
+   "date": "2026-12-26",
+   "start": "22:00",
+   "end": "03:30",
+   "title": "Lights out",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s043",
+   "date": "2026-12-27",
+   "start": "03:30",
+   "end": "04:00",
+   "title": "Tahajjud preparation",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s044",
+   "date": "2026-12-27",
+   "start": "04:00",
+   "end": "05:30",
+   "title": "Tahajjud",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s045",
+   "date": "2026-12-27",
+   "start": "05:30",
+   "end": "06:00",
+   "title": "Solatul Subhi and Adhkar",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s046",
+   "date": "2026-12-27",
+   "start": "06:00",
+   "end": "08:00",
+   "title": "Community service: mosque cleaning (theme: From Self-Centredness to Service)",
+   "kind": "Activity",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s047",
+   "date": "2026-12-27",
+   "start": "08:00",
+   "end": "08:20",
+   "title": "Solatul Duha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s048",
+   "date": "2026-12-27",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "Breakfast",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s049",
+   "date": "2026-12-27",
+   "start": "09:20",
+   "end": "13:15",
+   "title": "Classroom activities",
+   "kind": "Class",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s050",
+   "date": "2026-12-27",
+   "start": "13:20",
+   "end": "13:50",
+   "title": "Solatul Zhuhr",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s051",
+   "date": "2026-12-27",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "Lunch, siesta, sports and skill activities",
+   "kind": "Activity",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s052",
+   "date": "2026-12-27",
+   "start": "16:00",
+   "end": "16:50",
+   "title": "Solatul Asr and memory verse",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s053",
+   "date": "2026-12-27",
+   "start": "16:50",
+   "end": "18:50",
+   "title": "General Session: The Comparison Trap – Stop Measuring Your Life Against Others",
+   "kind": "Session",
+   "facilitator": "Ustadh Abdullah Davies",
+   "competition": ""
+  },
+  {
+   "id": "s054",
+   "date": "2026-12-27",
+   "start": "18:50",
+   "end": "19:10",
+   "title": "Solatul Magrib",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s055",
+   "date": "2026-12-27",
+   "start": "19:10",
+   "end": "20:10",
+   "title": "Qur’an Competition (Junior Category)",
+   "kind": "Competition",
+   "facilitator": "",
+   "competition": "c2"
+  },
+  {
+   "id": "s056",
+   "date": "2026-12-27",
+   "start": "20:10",
+   "end": "20:30",
+   "title": "Solatul Isha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s057",
+   "date": "2026-12-27",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Singles’ Summit",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s058",
+   "date": "2026-12-27",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "Dinner",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s059",
+   "date": "2026-12-27",
+   "start": "22:00",
+   "end": "03:30",
+   "title": "Lights out",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s060",
+   "date": "2026-12-28",
+   "start": "03:30",
+   "end": "04:00",
+   "title": "Tahajjud preparation",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s061",
+   "date": "2026-12-28",
+   "start": "04:00",
+   "end": "05:30",
+   "title": "Tahajjud",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s062",
+   "date": "2026-12-28",
+   "start": "05:30",
+   "end": "06:00",
+   "title": "Solatul Subhi and Adhkar",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s063",
+   "date": "2026-12-28",
+   "start": "06:00",
+   "end": "07:00",
+   "title": "Post-Subhi memory verse",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s064",
+   "date": "2026-12-28",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "Exercise, general and personal cleaning",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s065",
+   "date": "2026-12-28",
+   "start": "08:00",
+   "end": "08:20",
+   "title": "Solatul Duha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s066",
+   "date": "2026-12-28",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "Breakfast",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s067",
+   "date": "2026-12-28",
+   "start": "09:20",
+   "end": "13:15",
+   "title": "Classroom activities",
+   "kind": "Class",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s068",
+   "date": "2026-12-28",
+   "start": "13:20",
+   "end": "13:50",
+   "title": "Solatul Zhuhr",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s069",
+   "date": "2026-12-28",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "Lunch, siesta, sports and skill activities",
+   "kind": "Activity",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s070",
+   "date": "2026-12-28",
+   "start": "16:00",
+   "end": "16:50",
+   "title": "Solatul Asr and memory verse",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s071",
+   "date": "2026-12-28",
+   "start": "16:50",
+   "end": "18:50",
+   "title": "SUDAI Creed discussion",
+   "kind": "Session",
+   "facilitator": "Ustadh Abdul Rafiu Oluhungbemi",
+   "competition": ""
+  },
+  {
+   "id": "s072",
+   "date": "2026-12-28",
+   "start": "18:50",
+   "end": "19:10",
+   "title": "Solatul Magrib",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s073",
+   "date": "2026-12-28",
+   "start": "19:10",
+   "end": "20:10",
+   "title": "Quiz Competition (Junior Category)",
+   "kind": "Competition",
+   "facilitator": "",
+   "competition": "c3"
+  },
+  {
+   "id": "s074",
+   "date": "2026-12-28",
+   "start": "20:10",
+   "end": "20:30",
+   "title": "Solatul Isha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s075",
+   "date": "2026-12-28",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Singles’ Summit",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s076",
+   "date": "2026-12-28",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "Dinner",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s077",
+   "date": "2026-12-28",
+   "start": "22:00",
+   "end": "03:30",
+   "title": "Lights out",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s078",
+   "date": "2026-12-29",
+   "start": "03:30",
+   "end": "04:00",
+   "title": "Tahajjud preparation",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s079",
+   "date": "2026-12-29",
+   "start": "04:00",
+   "end": "05:30",
+   "title": "Tahajjud",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s080",
+   "date": "2026-12-29",
+   "start": "05:30",
+   "end": "06:00",
+   "title": "Solatul Subhi and Adhkar",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s081",
+   "date": "2026-12-29",
+   "start": "06:00",
+   "end": "07:00",
+   "title": "Post-Subhi memory verse",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s082",
+   "date": "2026-12-29",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "Exercise, general and personal cleaning",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s083",
+   "date": "2026-12-29",
+   "start": "08:00",
+   "end": "08:20",
+   "title": "Solatul Duha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s084",
+   "date": "2026-12-29",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "Breakfast",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s085",
+   "date": "2026-12-29",
+   "start": "09:20",
+   "end": "13:15",
+   "title": "My Success Story / Classroom activities",
+   "kind": "Class",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s086",
+   "date": "2026-12-29",
+   "start": "13:20",
+   "end": "13:50",
+   "title": "Solatul Zhuhr",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s087",
+   "date": "2026-12-29",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "Sisters’ Circle / Brothers’ Triangle",
+   "kind": "Activity",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s088",
+   "date": "2026-12-29",
+   "start": "16:00",
+   "end": "16:50",
+   "title": "Solatul Asr and memory verse",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s089",
+   "date": "2026-12-29",
+   "start": "16:50",
+   "end": "18:50",
+   "title": "Public Lecture: Taghyir al-Nafs – Changing the Self",
+   "kind": "Lecture",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s090",
+   "date": "2026-12-29",
+   "start": "18:50",
+   "end": "19:10",
+   "title": "Solatul Magrib",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s091",
+   "date": "2026-12-29",
+   "start": "19:10",
+   "end": "20:10",
+   "title": "Quiz Competition (Senior Category)",
+   "kind": "Competition",
+   "facilitator": "",
+   "competition": "c4"
+  },
+  {
+   "id": "s092",
+   "date": "2026-12-29",
+   "start": "20:10",
+   "end": "20:30",
+   "title": "Solatul Isha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s093",
+   "date": "2026-12-29",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Couples Roundtable",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s094",
+   "date": "2026-12-29",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "Dinner",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s095",
+   "date": "2026-12-29",
+   "start": "22:00",
+   "end": "03:30",
+   "title": "Lights out",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s096",
+   "date": "2026-12-30",
+   "start": "03:30",
+   "end": "04:00",
+   "title": "Tahajjud preparation",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s097",
+   "date": "2026-12-30",
+   "start": "04:00",
+   "end": "05:30",
+   "title": "Tahajjud",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s098",
+   "date": "2026-12-30",
+   "start": "05:30",
+   "end": "06:00",
+   "title": "Solatul Subhi and Adhkar",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s099",
+   "date": "2026-12-30",
+   "start": "06:00",
+   "end": "07:00",
+   "title": "Complete Qur’an recitation and prayer for the youths",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s100",
+   "date": "2026-12-30",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "Exercise, general and personal cleaning",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s101",
+   "date": "2026-12-30",
+   "start": "08:00",
+   "end": "08:20",
+   "title": "Solatul Duha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s102",
+   "date": "2026-12-30",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "Breakfast",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s103",
+   "date": "2026-12-30",
+   "start": "09:20",
+   "end": "13:15",
+   "title": "Oral hygiene, Speaking Right session, public speaking training, Artificial Intelligence presentation, Skills Spectrum, DIY, revision and examination",
+   "kind": "Class",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s104",
+   "date": "2026-12-30",
+   "start": "13:20",
+   "end": "13:50",
+   "title": "Solatul Zhuhr",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s105",
+   "date": "2026-12-30",
+   "start": "13:50",
+   "end": "18:50",
+   "title": "Excursion",
+   "kind": "Activity",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s106",
+   "date": "2026-12-30",
+   "start": "18:50",
+   "end": "19:10",
+   "title": "Solatul Magrib",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s107",
+   "date": "2026-12-30",
+   "start": "19:10",
+   "end": "20:10",
+   "title": "Qur’an Galore",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s108",
+   "date": "2026-12-30",
+   "start": "20:10",
+   "end": "20:30",
+   "title": "Solatul Isha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s109",
+   "date": "2026-12-30",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC / Crew session / CBS",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s110",
+   "date": "2026-12-30",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "Dinner",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s111",
+   "date": "2026-12-30",
+   "start": "22:00",
+   "end": "03:30",
+   "title": "Lights out",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s112",
+   "date": "2026-12-31",
+   "start": "03:30",
+   "end": "04:00",
+   "title": "Tahajjud preparation",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s113",
+   "date": "2026-12-31",
+   "start": "04:00",
+   "end": "05:30",
+   "title": "Tahajjud",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s114",
+   "date": "2026-12-31",
+   "start": "05:30",
+   "end": "06:00",
+   "title": "Solatul Subhi and Adhkar",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s115",
+   "date": "2026-12-31",
+   "start": "06:00",
+   "end": "07:00",
+   "title": "Post-Subhi memory verse",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s116",
+   "date": "2026-12-31",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "Exercise, general and personal cleaning",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s117",
+   "date": "2026-12-31",
+   "start": "08:00",
+   "end": "08:20",
+   "title": "Solatul Duha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s118",
+   "date": "2026-12-31",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "Breakfast",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s119",
+   "date": "2026-12-31",
+   "start": "09:20",
+   "end": "13:15",
+   "title": "Higher Institution Colloquium / Exhibition",
+   "kind": "Class",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s120",
+   "date": "2026-12-31",
+   "start": "13:20",
+   "end": "13:50",
+   "title": "Solatul Zhuhr",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s121",
+   "date": "2026-12-31",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "Lunch, siesta, sports and skill activities",
+   "kind": "Activity",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s122",
+   "date": "2026-12-31",
+   "start": "16:00",
+   "end": "16:50",
+   "title": "Solatul Asr and memory verse",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s123",
+   "date": "2026-12-31",
+   "start": "16:50",
+   "end": "18:50",
+   "title": "Tafsir Al-Qur’an / Prize presentation",
+   "kind": "Ceremony",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s124",
+   "date": "2026-12-31",
+   "start": "18:50",
+   "end": "19:10",
+   "title": "Solatul Magrib",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s125",
+   "date": "2026-12-31",
+   "start": "19:10",
+   "end": "20:10",
+   "title": "Continuation of Tafsir Al-Qur’an / Prize presentation",
+   "kind": "Ceremony",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s126",
+   "date": "2026-12-31",
+   "start": "20:10",
+   "end": "20:30",
+   "title": "Solatul Isha",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s127",
+   "date": "2026-12-31",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC / Crew session / CBS",
+   "kind": "Session",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s128",
+   "date": "2026-12-31",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "Dinner",
+   "kind": "Meal",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s129",
+   "date": "2026-12-31",
+   "start": "22:00",
+   "end": "03:30",
+   "title": "Lights out",
+   "kind": "Routine",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s130",
+   "date": "2027-01-01",
+   "start": "04:00",
+   "end": "06:00",
+   "title": "Special prayer",
+   "kind": "Prayer",
+   "facilitator": "",
+   "competition": ""
+  },
+  {
+   "id": "s131",
+   "date": "2027-01-01",
+   "start": "07:00",
+   "end": "12:00",
+   "title": "Closing and departure",
+   "kind": "Logistics",
+   "facilitator": "",
+   "competition": ""
+  }
+ ],
+ "logs": [],
+ "participants": [],
+ "competitions": [
+  {
+   "id": "c1",
+   "name": "Qur’an Competition",
+   "type": "Qur’an",
+   "category": "Senior, Mixed",
+   "entrant": "participant",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "s038",
+   "notes": ""
+  },
+  {
+   "id": "c2",
+   "name": "Qur’an Competition",
+   "type": "Qur’an",
+   "category": "Junior, Mixed",
+   "entrant": "participant",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "s055",
+   "notes": ""
+  },
+  {
+   "id": "c3",
+   "name": "Quiz Competition",
+   "type": "Quiz",
+   "category": "Junior, Mixed",
+   "entrant": "zone",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "s073",
+   "notes": ""
+  },
+  {
+   "id": "c4",
+   "name": "Quiz Competition",
+   "type": "Quiz",
+   "category": "Senior, Mixed",
+   "entrant": "zone",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "s091",
+   "notes": ""
+  },
+  {
+   "id": "c5",
+   "name": "Football",
+   "type": "Sport",
+   "category": "Male",
+   "entrant": "zone",
+   "rank": "knockout",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "c6",
+   "name": "Table Tennis",
+   "type": "Sport",
+   "category": "Male",
+   "entrant": "zone",
+   "rank": "knockout",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "c7",
+   "name": "Table Tennis",
+   "type": "Sport",
+   "category": "Female",
+   "entrant": "zone",
+   "rank": "knockout",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "c8",
+   "name": "Skipping",
+   "type": "Sport",
+   "category": "Female",
+   "entrant": "participant",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "c9",
+   "name": "Spelling Bee",
+   "type": "Other",
+   "category": "Mixed",
+   "entrant": "participant",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "c10",
+   "name": "Paper Presentation",
+   "type": "Other",
+   "category": "Mixed",
+   "entrant": "participant",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x01",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "KG",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x02",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Lower C (Pry 1 & 2)",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x03",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Lower B (Pry 3 & 4)",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x04",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Lower A (Pry 5 & 6)",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x05",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Middle Class (JSS 1 & 2)",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x06",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Upper 1 (JSS 3 & SS 1)",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x07",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Upper 2 (SS 2 & SS 3)",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x08",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Dawah 1",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x09",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Dawah 2",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  },
+  {
+   "id": "x10",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Abaahu/Ummuat",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": ""
+  }
+ ],
+ "entries": [],
+ "activity": []
+};
+  if (typeof module !== "undefined" && module.exports) module.exports = SEED; else root.CAMP_SEED = SEED; })(this);

@@ -1,0 +1,7 @@
+camp-data.json
+camp-data.json.tmp
+backups/
+data/
+.env
+node_modules/
+.DS_Store

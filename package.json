@@ -1,0 +1,12 @@
+{
+  "name": "sudai-camp-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SUDAI Youth-wing camp dashboard: schedule, activity logs, delegates, zonal competitions and medal table.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": { "node": ">=18" }
+}

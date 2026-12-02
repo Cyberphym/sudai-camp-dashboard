@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "camp-dashboard",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
+      "env": {
+        "PORT": "8080",
+        "CAMP_CODE": "previewcode",
+        "DATA_FILE": "./data/preview-data.json"
+      },
+      "port": 8080
+    }
+  ]
+}
