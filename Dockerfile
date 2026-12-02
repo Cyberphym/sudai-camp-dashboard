@@ -2,7 +2,8 @@ FROM node:22-alpine
 WORKDIR /app
 COPY package.json server.js ./
 COPY public ./public
+# The data file lives in /data. Mount a persistent volume there (Railway: add a volume at /data;
+# docker run: -v camp-data:/data). No VOLUME line: some hosts, Railway included, refuse to build with one.
 ENV PORT=8080 DATA_FILE=/data/camp-data.json
-VOLUME /data
 EXPOSE 8080
 CMD ["node", "server.js"]

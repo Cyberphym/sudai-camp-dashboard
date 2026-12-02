@@ -47,7 +47,9 @@ No dependencies and no build step. Node 18 or newer.
 4. **HTTPS** should come from the host or a reverse proxy; the server speaks plain HTTP.
 5. A `Dockerfile` is included (data volume at `/data`).
 
-Good fits: a small VPS, or a platform service with a persistent volume. Poor fits without changes: serverless functions and static hosts.
+Good fits: a small VPS, or a platform service with a persistent volume.
+
+**Chosen host: Railway** (deploys from the private GitHub repo `Cyberphym/sudai-camp-dashboard`, builds the `Dockerfile`). Needs a volume mounted at `/data`, variables `CAMP_CODE` and `TRUST_PROXY=1`, one replica, healthcheck `/healthz`. Railway rejects Dockerfiles with a `VOLUME` line, so do not add one back. Poor fits without changes: serverless functions and static hosts.
 
 ## Known gaps and ideas (not built)
 
