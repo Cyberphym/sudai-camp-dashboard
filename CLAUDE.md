@@ -31,7 +31,7 @@ No dependencies and no build step. Node 18 or newer.
 
 - `GET /api/state?v=N` → whole database with `access: 'full'` when the `X-Camp-Code` header (URI-encoded) carries the right code; otherwise `access: 'public'`, with participants' `phone` and `reg` left out (`locked: true` if that device is locked out). `{ same: true }` if the version is unchanged. Clients poll every 4 seconds; signed-in clients send the header and reload with `v=0` on sign-in and sign-out. Any new personal field on participants must be added to `publicView()` in `server.js`.
 - `POST /api/op` `{ code, by, note, ops: [{ c, id, v }] }` → applies upserts (`v` object) or deletes (`v: null`) to `sessions`, `logs`, `participants`, `competitions`, `entries`; `{ settings: {...} }` merges settings. Returns the whole database (`access: 'full'`).
-- `POST /api/check` `{ code }`, `POST /api/restore` `{ code, data }`, `GET /healthz` → `{ ok, version, storage: 'file'|'upstash', saved }` (`saved: false` while a write is being retried).
+- `POST /api/check` `{ code }`, `POST /api/restore` `{ code, data }`, `GET /healthz` → `{ ok, version, storage: 'file'|'upstash', saved, commit }` (`saved: false` while a write is being retried; `commit` is the deployed commit from Render's `RENDER_GIT_COMMIT`, `null` elsewhere).
 
 ## Environment
 
@@ -51,6 +51,16 @@ No dependencies and no build step. Node 18 or newer.
 Good fits: a small VPS or a platform with a persistent volume (file storage), or any single-instance Node host plus Upstash. Poor fits without changes: serverless functions (Vercel, Netlify) and static hosts.
 
 **Chosen set-up (free, for testing at camp): Render free web service + Upstash Redis free database**, both in Frankfurt. Render deploys from the private GitHub repo `Cyberphym/sudai-camp-dashboard` using `render.yaml` (asks for `CAMP_CODE` and the two Upstash values; sets `TRUST_PROXY=1`). Render's free plan sleeps after about 15 minutes without visitors and takes up to a minute to wake. The `Dockerfile` has no `VOLUME` line on purpose (Railway refuses one).
+
+## Shipping an update
+
+Live at https://sudai-camp-dashboard-zzto.onrender.com (public page `/live`). Render auto-deploys every push to `main` of `Cyberphym/sudai-camp-dashboard`; a build takes about 2–3 minutes. UptimeRobot checks `/healthz` every 5 minutes, which also keeps the free service awake.
+
+1. Run `npm test` and check the changed screen at 390px and desktop (`.claude/launch.json` starts a local preview with throwaway data in `data/`).
+2. Commit, then `git push`. This repository pushes over SSH with a deploy key that only has access to this repository (`core.sshCommand` in `.git/config` points at `~/.ssh/sudai_camp_deploy`); GitHub Desktop works too.
+3. Wait until `/healthz` on the live site reports the new `commit`, then check the changed screen there.
+
+The live data is real camp data: never test by writing to the live site without Lawal's go-ahead, and never restore a backup or change settings there unasked.
 
 ## Known gaps and ideas (not built)
 

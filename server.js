@@ -176,7 +176,8 @@ function apply(ops, by) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
-    if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version, storage: UPSTASH_URL && UPSTASH_TOKEN ? 'upstash' : 'file', saved: !dirty });
+    /* commit: the deployed git commit, which Render provides, so an update can be confirmed as live */
+    if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version, storage: UPSTASH_URL && UPSTASH_TOKEN ? 'upstash' : 'file', saved: !dirty, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null });
     if (url.pathname === '/api/state' && req.method === 'GET') {
       if (Number(url.searchParams.get('v')) === db.version) return send(res, 200, { same: true, version: db.version });
       /* Viewing is open, but delegates' phone and registration numbers go only to signed-in officers,
