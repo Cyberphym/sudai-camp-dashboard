@@ -1,0 +1,24 @@
+# Render Blueprint: Render reads this when you choose New → Blueprint and pick this repository.
+# Free web service; the camp data is kept in an Upstash Redis database (Render's free plan has no lasting disk).
+# Render asks for the values marked "sync: false" when the Blueprint is first created; they are never stored here.
+services:
+  - type: web
+    name: sudai-camp-dashboard
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: CAMP_CODE
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
+      - key: NODE_VERSION
+        value: "22"

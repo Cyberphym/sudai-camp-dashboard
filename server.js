@@ -1,11 +1,16 @@
 /* SUDAI camp dashboard server. No dependencies: run `node server.js`.
-   Serves the dashboard from ./public and keeps all data in one local file (camp-data.json)
-   so several phones and laptops on the same Wi-Fi or hotspot share the same records.
+   Serves the dashboard from ./public and keeps all the camp data as one JSON document, so several
+   phones and laptops share the same records. The document lives in a local file (camp-data.json),
+   or in an Upstash Redis database when the two UPSTASH_ settings are given (for hosts without a
+   lasting disk, such as Render's free plan).
 
    Options (environment variables):
-     PORT=8080            port to listen on (default 8080)
-     CAMP_CODE=itc36      code officers must enter before they can add or change records
-     DATA_FILE=path.json  where to keep the data (default ./camp-data.json)            */
+     PORT=8080                     port to listen on (default 8080)
+     CAMP_CODE=itc36               code officers must enter before they can add or change records
+     DATA_FILE=path.json           where to keep the data file (default ./camp-data.json)
+     UPSTASH_REDIS_REST_URL=...    with the token below: keep the data in Upstash instead of the file
+     UPSTASH_REDIS_REST_TOKEN=...
+     TRUST_PROXY=1                 behind a reverse proxy or platform router (see clientIp below)   */
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 
 const PORT = Number(process.env.PORT) || 8080;
@@ -31,9 +36,69 @@ function normalise(d) {
   return d;
 }
 
+/* ---------------------------------------------------------------- storage
+   The whole database is held in memory (db) and written out after every change. A store has
+   read() (null when nothing is saved yet), write(json) and backup(json, day). */
+const UPSTASH_URL = String(process.env.UPSTASH_REDIS_REST_URL || '').trim().replace(/\/+$/, '');
+const UPSTASH_TOKEN = String(process.env.UPSTASH_REDIS_REST_TOKEN || '').trim();
+const KEY = 'sudai-camp:data', BACKUP_DAYS = 14;
+async function redis(cmd) {
+  const r = await fetch(UPSTASH_URL, { method: 'POST', headers: { Authorization: 'Bearer ' + UPSTASH_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify(cmd), signal: AbortSignal.timeout(10000) });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok || out.error) throw new Error(out.error || 'HTTP ' + r.status);
+  return out.result;
+}
+const store = UPSTASH_URL && UPSTASH_TOKEN ? {
+  name: 'Upstash database',
+  read: async () => { const v = await redis(['GET', KEY]); return v == null ? null : JSON.parse(v); },
+  write: (json) => redis(['SET', KEY, json]),
+  /* one copy per day, each kept for BACKUP_DAYS days */
+  backup: (json, day) => redis(['SET', KEY + ':backup:' + day, json, 'EX', String(BACKUP_DAYS * 86400)]),
+} : {
+  name: 'data file ' + FILE,
+  read: async () => {
+    try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); }
+    catch (e) { if (e.code === 'ENOENT') return null; throw e; }   /* a missing file means a first start; a damaged one is an error */
+  },
+  write: async (json) => {
+    fs.mkdirSync(path.dirname(FILE), { recursive: true });
+    const tmp = FILE + '.tmp';
+    fs.writeFileSync(tmp, json);
+    fs.renameSync(tmp, FILE);           /* write then swap, so a power cut never leaves half a file */
+  },
+  /* one dated copy per day, kept beside the data file */
+  backup: async (json, day) => {
+    const dir = path.join(path.dirname(FILE), 'backups');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'camp-data-' + day + '.json'), json);
+  },
+};
+
+/* Saves run one at a time and always write the latest data, so an older copy never lands after a newer one.
+   If the store cannot be reached, the change stays in memory and the save is retried every 5 seconds. */
+let dirty = false, writing = null;
+function save() {
+  dirty = true;
+  if (!writing) writing = flush().finally(() => { writing = null; if (dirty) save(); });
+  return writing;
+}
+async function flush() {
+  while (dirty) {
+    dirty = false;
+    try { await store.write(JSON.stringify(db)); }
+    catch (e) { dirty = true; console.error('Could not save to the ' + store.name + ': ' + e.message + '. Trying again in 5 seconds.'); await new Promise((r) => setTimeout(r, 5000)); }
+  }
+}
+/* wait for a save, but answer the officer after 8 seconds at most; the retry carries on in the background */
+const settle = (p) => Promise.race([p, new Promise((r) => setTimeout(r, 8000))]);
+let backedUp = 0;
+function backup(force) {
+  if (!force && db.version === backedUp) return Promise.resolve();
+  const version = db.version;
+  return store.backup(JSON.stringify(db), new Date().toISOString().slice(0, 10)).then(() => { backedUp = version; }, (e) => console.error('Could not write the daily backup: ' + e.message));
+}
+
 let db;
-try { db = normalise(JSON.parse(fs.readFileSync(FILE, 'utf8'))); }
-catch (e) { db = clone(SEED); save(); }
 
 function upgradeSeed(db, SEED) {
   /* adds competitions that were put into the starting list after this data was first created */
@@ -46,7 +111,6 @@ function upgradeSeed(db, SEED) {
   if (!db.settings.classes) db.settings.classes = SEED.settings.classes.slice();
   db.settings.seedVersion = SEED.settings.seedVersion; return true;
 }
-if (upgradeSeed(db, SEED)) { db.version += 1; }
 
 /* Slow down guessing of the access code: after MAX_FAILS wrong codes from one address, that address is
    refused (even with the right code) until WINDOW has passed since its first wrong try.
@@ -73,19 +137,6 @@ function checkCode(req, code) {
   return false;
 }
 setInterval(() => { const now = Date.now(); for (const [ip, f] of fails) if (now - f.first > WINDOW) fails.delete(ip); }, WINDOW).unref();
-
-function save() {
-  const tmp = FILE + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(db));
-  fs.renameSync(tmp, FILE);           // write then swap, so a power cut never leaves half a file
-}
-/* one dated copy per day, kept beside the data file */
-function backup() {
-  const dir = path.join(path.dirname(FILE), 'backups');
-  try { fs.mkdirSync(dir, { recursive: true }); fs.copyFileSync(FILE, path.join(dir, 'camp-data-' + new Date().toISOString().slice(0, 10) + '.json')); } catch (e) {}
-}
-save();
-backup(); setInterval(backup, 60 * 60 * 1000);
 
 /* what anyone without the access code receives: everything except delegates' phone and registration numbers.
    locked: the device sent a code but is locked out for too many wrong ones, so it should not be signed out. */
@@ -122,10 +173,10 @@ function apply(ops, by) {
   db.version += 1;
 }
 
-http.createServer(async (req, res) => {
+const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
-    if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version });
+    if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version, storage: UPSTASH_URL && UPSTASH_TOKEN ? 'upstash' : 'file', saved: !dirty });
     if (url.pathname === '/api/state' && req.method === 'GET') {
       if (Number(url.searchParams.get('v')) === db.version) return send(res, 200, { same: true, version: db.version });
       /* Viewing is open, but delegates' phone and registration numbers go only to signed-in officers,
@@ -148,7 +199,7 @@ http.createServer(async (req, res) => {
       if (!Array.isArray(body.ops)) return send(res, 400, { error: 'Nothing to save' });
       apply(body.ops, body.by);
       if (body.note) { db.activity.unshift({ who: String(body.by || 'Officer').slice(0, 60), what: String(body.note).slice(0, 200), when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); }
-      save();
+      await settle(save());
       return send(res, 200, Object.assign({}, db, { access: 'full' }));
     }
     if (url.pathname === '/api/restore' && req.method === 'POST') {
@@ -158,7 +209,7 @@ http.createServer(async (req, res) => {
       if (!body.data || typeof body.data !== 'object' || !Array.isArray(body.data.sessions) || !Array.isArray(body.data.participants)) return send(res, 400, { error: 'That file is not a camp backup' });
       /* the new version must be higher than the current one, or devices already showing that number would not reload */
       const before = db.version;
-      backup(); db = normalise(body.data); db.version = Math.max(before, db.version) + 1; save();
+      await backup(true); db = normalise(body.data); db.version = Math.max(before, db.version) + 1; await settle(save());
       return send(res, 200, Object.assign({}, db, { access: 'full' }));
     }
     if (req.method !== 'GET') return send(res, 405, { error: 'Not allowed' });
@@ -171,7 +222,31 @@ http.createServer(async (req, res) => {
       res.end(data);
     });
   } catch (e) { send(res, 400, { error: 'Bad request' }); }
-}).listen(PORT, '0.0.0.0', () => {
+});
+
+/* Load the data, then start answering. If saved data exists but cannot be read, stop rather than
+   start from the seed: the next save would overwrite the real data. */
+async function start() {
+  let data;
+  try { data = await store.read(); }
+  catch (e) {
+    console.error('\nCould not read the camp data from the ' + store.name + ':\n  ' + e.message + '\nNothing has been changed. Fix the problem (or restore a backup) and start the server again.\n');
+    process.exit(1);
+  }
+  db = data ? normalise(data) : clone(SEED);
+  if (upgradeSeed(db, SEED)) db.version += 1;
+  if (!data || db.version !== Number(data.version)) await settle(save());
+  backup(); setInterval(backup, 60 * 60 * 1000).unref();
+  server.listen(PORT, '0.0.0.0', announce);
+}
+/* hosts stop the server with SIGTERM (Render does when the free plan sleeps): finish any save first */
+for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, async () => {
+  if (dirty || writing) { console.log('Saving before stopping...'); await settle(writing || save()); }
+  process.exit(0);
+});
+start();
+
+function announce() {
   const addrs = [];
   for (const list of Object.values(os.networkInterfaces())) for (const a of list || []) if (a.family === 'IPv4' && !a.internal) addrs.push(a.address);
   console.log('\nSUDAI camp dashboard is running.\n');
@@ -181,5 +256,5 @@ http.createServer(async (req, res) => {
   /* only show the code when it is the built-in default; a code set in CAMP_CODE stays out of the host's logs */
   if (!process.env.CAMP_CODE) console.log('\n  Access code for officers: ' + CODE + '\n  WARNING: this is the default access code. Set CAMP_CODE before putting this online.');
   else console.log('\n  Access code for officers: the one set in CAMP_CODE.');
-  console.log('  Data file: ' + FILE + '\n\nLeave this window open. Press Ctrl+C to stop.\n');
-});
+  console.log('  Data kept in: the ' + store.name + '\n\nLeave this window open. Press Ctrl+C to stop.\n');
+}

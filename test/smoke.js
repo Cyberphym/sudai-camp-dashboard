@@ -1,51 +1,121 @@
-/* Smoke test: starts the server on a spare port with a throwaway data file and checks the main endpoints.
-   Run with `npm test`. */
+/* Smoke test: starts the server on spare ports with throwaway data and checks the main endpoints,
+   that data survives a restart (data file and Upstash), and that unreadable data is never overwritten.
+   Upstash is played by a small stand-in server, so no account is needed. Run with `npm test`. */
 const { spawn } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'camp-')), PORT = 18080 + Math.floor(Math.random() * 1000);
-const srv = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT, CAMP_CODE: 'testcode', DATA_FILE: path.join(dir, 'db.json') }, stdio: ['ignore', 'pipe', 'ignore'] });
-let output = ''; srv.stdout.on('data', (c) => (output += c));
-const call = (method, p, body, extra) => new Promise((resolve, reject) => {
-  const data = body ? JSON.stringify(body) : null;
-  const req = http.request({ host: '127.0.0.1', port: PORT, path: p, method, headers: Object.assign(data ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } : {}, extra || {}) }, (res) => { let out = ''; res.on('data', (c) => (out += c)); res.on('end', () => resolve({ status: res.statusCode, body: out })); });
-  req.on('error', reject); if (data) req.write(data); req.end();
-});
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'camp-')), DATA = path.join(dir, 'db.json');
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const check = (name, ok) => { console.log((ok ? 'ok   ' : 'FAIL ') + name); if (!ok) process.exitCode = 1; };
+let nextPort = 18080 + Math.floor(Math.random() * 1000);
+
+function request(port, method, p, body, extra) {
+  return new Promise((resolve, reject) => {
+    const data = body ? JSON.stringify(body) : null;
+    const req = http.request({ host: '127.0.0.1', port, path: p, method, headers: Object.assign(data ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } : {}, extra || {}) }, (res) => { let out = ''; res.on('data', (c) => (out += c)); res.on('end', () => resolve({ status: res.statusCode, body: out })); });
+    req.on('error', reject); if (data) req.write(data); req.end();
+  });
+}
+/* start server.js with extra settings; resolves once it answers, or once it exits */
+async function start(env) {
+  const port = nextPort++;
+  const proc = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT: port, CAMP_CODE: 'testcode', DATA_FILE: DATA, UPSTASH_REDIS_REST_URL: '', UPSTASH_REDIS_REST_TOKEN: '', ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const s = { port, proc, output: '', exitCode: null, call: (m, p, b, x) => request(port, m, p, b, x) };
+  proc.stdout.on('data', (c) => (s.output += c)); proc.stderr.on('data', (c) => (s.output += c));
+  const exited = new Promise((r) => proc.on('exit', (code) => { s.exitCode = code; r(); }));
+  s.stop = () => { if (s.exitCode === null) proc.kill('SIGTERM'); return exited; };
+  for (let i = 0; i < 50 && s.exitCode === null; i++) { try { await s.call('GET', '/healthz'); break; } catch (e) { await wait(100); } }
+  return s;
+}
+const officer = { 'X-Camp-Code': 'testcode' };
+const delegate = (id, name, phone) => ({ code: 'testcode', by: 'Test', note: 'add ' + name, ops: [{ c: 'participants', id, v: { no: 'C001', name, gender: 'Male', zone: 'Agege', phone, reg: 'REG-' + id } }] });
+
+/* a stand-in for Upstash's REST API: POST a command as a JSON array, get { result } back */
+function fakeUpstash() {
+  const kv = new Map();
+  const srv = http.createServer((req, res) => {
+    let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => {
+      const reply = (status, obj) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); };
+      if (req.headers.authorization !== 'Bearer good-token') return reply(401, { error: 'Unauthorized' });
+      const cmd = JSON.parse(b);
+      if (cmd[0] === 'GET') return reply(200, { result: kv.has(cmd[1]) ? kv.get(cmd[1]) : null });
+      if (cmd[0] === 'SET') { kv.set(cmd[1], cmd[2]); return reply(200, { result: 'OK' }); }
+      reply(400, { error: 'unknown command' });
+    });
+  });
+  return new Promise((r) => srv.listen(0, '127.0.0.1', () => r({ kv, srv, url: 'http://127.0.0.1:' + srv.address().port + '/' })));
+}
+
 (async () => {
-  for (let i = 0; i < 40; i++) { try { await call('GET', '/healthz'); break; } catch (e) { await new Promise((r) => setTimeout(r, 100)); } }
+  const running = [];
   try {
+    /* ---- main checks, with the data file */
+    const a = await start(); running.push(a); const call = a.call;
     const state = JSON.parse((await call('GET', '/api/state')).body);
     check('state has the timetable', state.sessions.length > 100);
     check('state has the competitions', state.competitions.length >= 20);
     check('index page served', (await call('GET', '/')).status === 200);
     check('public page served at /live', (await call('GET', '/live')).body.includes('CAMP_PUBLIC'));
     check('wrong code refused', (await call('POST', '/api/op', { code: 'nope', ops: [] })).status === 403);
-    const saved = JSON.parse((await call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'smoke', ops: [{ c: 'participants', id: 'p1', v: { no: 'C001', name: 'Test Delegate', gender: 'Male', zone: 'Agege', phone: '08012345678', reg: 'REG-001' } }] })).body);
+    const saved = JSON.parse((await call('POST', '/api/op', delegate('p1', 'Test Delegate', '08012345678'))).body);
     check('record saved and version bumped', saved.participants.length === 1 && saved.version > state.version);
     check('unchanged state answers "same"', JSON.parse((await call('GET', '/api/state?v=' + saved.version)).body).same === true);
-    check('data file written', JSON.parse(fs.readFileSync(path.join(dir, 'db.json'), 'utf8')).participants.length === 1);
+    check('data file written', JSON.parse(fs.readFileSync(DATA, 'utf8')).participants.length === 1);
     const pub = JSON.parse((await call('GET', '/api/state')).body), pubText = JSON.stringify(pub);
-    check('viewers get names but no phone or registration numbers', pub.participants[0].name === 'Test Delegate' && !pubText.includes('08012345678') && !pubText.includes('REG-001') && pub.access === 'public');
+    check('viewers get names but no phone or registration numbers', pub.participants[0].name === 'Test Delegate' && !pubText.includes('08012345678') && !pubText.includes('REG-p1') && pub.access === 'public');
     check('saving returns the full record to the officer', saved.participants[0].phone === '08012345678' && saved.access === 'full');
-    const full = JSON.parse((await call('GET', '/api/state', null, { 'X-Camp-Code': 'testcode' })).body);
-    check('signed-in officers get phone and registration numbers', full.participants[0].phone === '08012345678' && full.participants[0].reg === 'REG-001' && full.access === 'full');
+    const full = JSON.parse((await call('GET', '/api/state', null, officer)).body);
+    check('signed-in officers get phone and registration numbers', full.participants[0].phone === '08012345678' && full.participants[0].reg === 'REG-p1' && full.access === 'full');
     const wrong = JSON.parse((await call('GET', '/api/state', null, { 'X-Camp-Code': 'nope' })).body);
     check('a wrong code reading the data gets the viewer copy', !JSON.stringify(wrong).includes('08012345678') && wrong.access === 'public');
     check('path traversal blocked', (await call('GET', '/..%2fserver.js')).status !== 200);
-    check('access code set in CAMP_CODE is not printed', output.includes('running') && !output.includes('testcode'));
+    check('access code set in CAMP_CODE is not printed', a.output.includes('running') && !a.output.includes('testcode'));
+    check('daily backup written beside the data file', fs.readdirSync(path.join(dir, 'backups')).some((f) => /^camp-data-\d{4}-\d\d-\d\d\.json$/.test(f)));
 
     /* a backup with no activity list (or settings) must not break later saves */
     const thin = { version: 3, sessions: state.sessions, participants: [], access: 'public' };
     const restored = await call('POST', '/api/restore', { code: 'testcode', data: thin });
     const rdb = JSON.parse(restored.body);
     check('incomplete backup restored', restored.status === 200 && Array.isArray(rdb.activity) && rdb.zones.length > 0 && rdb.version > saved.version && rdb.access === 'full');
-    const after = await call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'after restore', ops: [{ c: 'participants', id: 'p2', v: { no: 'C001', name: 'Second Delegate', gender: 'Female', zone: 'Sango' } }] });
+    const after = await call('POST', '/api/op', delegate('p2', 'Second Delegate', '08022222222'));
     check('saving works after that restore', after.status === 200 && JSON.parse(after.body).activity.length === 1);
 
-    /* keep this last: it locks out 127.0.0.1 for the rest of the run */
+    /* keep this last for this server: it locks out 127.0.0.1 */
     let locked = 0;
     for (let i = 0; i < 12 && !locked; i++) if ((await call('POST', '/api/check', { code: 'guess' + i })).status === 429) locked = i + 1;
     check('repeated wrong codes are locked out', locked > 0 && locked <= 11);
     check('lockout also refuses the right code', (await call('POST', '/api/op', { code: 'testcode', ops: [] })).status === 429);
-  } catch (e) { console.error(e); process.exitCode = 1; }
-  srv.kill(); fs.rmSync(dir, { recursive: true, force: true });
+    await a.stop();
+
+    /* ---- restarts with the data file */
+    const b = await start(); running.push(b);
+    const kept = JSON.parse((await b.call('GET', '/api/state', null, officer)).body);
+    check('data file: records survive a restart', kept.participants.some((p) => p.id === 'p2' && p.phone === '08022222222'));
+    await b.stop();
+    fs.writeFileSync(DATA, '{ this is not json');
+    const c = await start(); running.push(c);
+    check('damaged data file: server refuses to start', c.exitCode === 1 && /Could not read the camp data/.test(c.output));
+    check('damaged data file: left untouched', fs.readFileSync(DATA, 'utf8') === '{ this is not json');
+
+    /* ---- Upstash */
+    const up = await fakeUpstash();
+    const env = { UPSTASH_REDIS_REST_URL: up.url, UPSTASH_REDIS_REST_TOKEN: 'good-token', DATA_FILE: path.join(dir, 'must-not-exist.json') };
+    const d = await start(env); running.push(d);
+    const health = JSON.parse((await d.call('GET', '/healthz')).body);
+    check('Upstash: starts from the timetable and reports its storage', health.storage === 'upstash' && JSON.parse(up.kv.get('sudai-camp:data')).sessions.length > 100);
+    check('Upstash: saving works', (await d.call('POST', '/api/op', delegate('u1', 'Cloud Delegate', '08033333333'))).status === 200);
+    check('Upstash: the change is in the database', JSON.parse(up.kv.get('sudai-camp:data')).participants.some((p) => p.id === 'u1'));
+    check('Upstash: daily backup kept in the database', [...up.kv.keys()].some((k) => /^sudai-camp:data:backup:\d{4}-\d\d-\d\d$/.test(k)));
+    check('Upstash: no data file written', !fs.existsSync(env.DATA_FILE));
+    await d.stop();
+    const e = await start(env); running.push(e);
+    const back = JSON.parse((await e.call('GET', '/api/state', null, officer)).body);
+    check('Upstash: records survive a restart', back.participants.some((p) => p.id === 'u1' && p.phone === '08033333333'));
+    await e.stop();
+    const before = up.kv.get('sudai-camp:data');
+    const f = await start({ ...env, UPSTASH_REDIS_REST_TOKEN: 'wrong-token' }); running.push(f);
+    check('Upstash: a wrong token stops the server', f.exitCode === 1 && /Unauthorized/.test(f.output));
+    check('Upstash: the database is left untouched', up.kv.get('sudai-camp:data') === before);
+    up.srv.close();
+  } catch (err) { console.error(err); process.exitCode = 1; }
+  await Promise.all(running.map((s) => s.stop()));
+  fs.rmSync(dir, { recursive: true, force: true });
 })();

@@ -58,4 +58,7 @@ The data file can be swapped for a proper database (SQLite, MySQL) by replacing 
 
 ## Deploying
 
+**Free online set-up:** Render's free plan runs the server, and the data is kept in a free Upstash database (Render's free plan has no lasting disk). In Render choose **New → Blueprint** and pick this repository; `render.yaml` fills in the settings and asks for the access code and the two Upstash values (from the database's REST API section on upstash.com). The free server sleeps after about 15 minutes without visitors, so the first visit after a quiet spell can take up to a minute. With the Upstash settings, backups are kept in the database for 14 days; still download a backup at the end of each day.
+
+
 `CLAUDE.md` has the project context for Claude Code, including what a host must provide (a persistent disk for the data file, a single instance, `CAMP_CODE` set as a secret, HTTPS). `.env.example` lists the settings, `Dockerfile` builds a container with the data on a `/data` volume, and `npm test` runs a quick check of the server.

@@ -21,41 +21,42 @@ No dependencies and no build step. Node 18 or newer.
 
 ## Layout
 
-- `server.js`: HTTP server, static files from `public/`, JSON API, data file handling.
+- `server.js`: HTTP server, static files from `public/`, JSON API, storage (`store`: the data file, or Upstash when configured).
 - `public/camp.js`: the whole front end (hash routes, views, bind functions). `public/camp.css`: styles. `public/index.html`: admin app. `public/live.html`: same script with `window.CAMP_PUBLIC = true`.
 - `public/seed.js`: starting data (timetable, 49 zones, 10 classes, 20 competitions). `settings.seedVersion` plus `upgradeSeed()` (in both `server.js` and `camp.js`) add newly seeded items to existing data without touching competitions that already have entries. Bump `seedVersion` when the seed changes.
-- `test/smoke.js`: endpoint checks.
+- `test/smoke.js`: endpoint checks, restarts in both storage modes (Upstash played by a stand-in server), and refusal to start on unreadable data.
+- `render.yaml`: Render Blueprint for the free hosting set-up.
 
 ## API
 
 - `GET /api/state?v=N` → whole database with `access: 'full'` when the `X-Camp-Code` header (URI-encoded) carries the right code; otherwise `access: 'public'`, with participants' `phone` and `reg` left out (`locked: true` if that device is locked out). `{ same: true }` if the version is unchanged. Clients poll every 4 seconds; signed-in clients send the header and reload with `v=0` on sign-in and sign-out. Any new personal field on participants must be added to `publicView()` in `server.js`.
 - `POST /api/op` `{ code, by, note, ops: [{ c, id, v }] }` → applies upserts (`v` object) or deletes (`v: null`) to `sessions`, `logs`, `participants`, `competitions`, `entries`; `{ settings: {...} }` merges settings. Returns the whole database (`access: 'full'`).
-- `POST /api/check` `{ code }`, `POST /api/restore` `{ code, data }`, `GET /healthz`.
+- `POST /api/check` `{ code }`, `POST /api/restore` `{ code, data }`, `GET /healthz` → `{ ok, version, storage: 'file'|'upstash', saved }` (`saved: false` while a write is being retried).
 
 ## Environment
 
-- `PORT` (default 8080), `CAMP_CODE` (officers' shared access code; default `itc36`, must be changed for any deployment), `DATA_FILE` (default `./camp-data.json`), `TRUST_PROXY` (set to `1` behind a reverse proxy so the wrong-code limit uses each visitor's address from `X-Forwarded-For`).
+- `PORT` (default 8080), `CAMP_CODE` (officers' shared access code; default `itc36`, must be changed for any deployment), `DATA_FILE` (default `./camp-data.json`), `TRUST_PROXY` (set to `1` behind a reverse proxy so the wrong-code limit uses each visitor's address from `X-Forwarded-For`), `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (when both are set, the data lives in Upstash Redis under the key `sudai-camp:data` instead of `DATA_FILE`; daily backups under `sudai-camp:data:backup:YYYY-MM-DD`, kept 14 days).
 - Wrong-code limit: 10 wrong codes from one address locks that address out of `/api/check`, `/api/op` and `/api/restore` (HTTP 429) for 15 minutes from its first wrong try. In memory only; a restart clears it.
 - The startup message prints the access code only when it is the default, never one set in `CAMP_CODE`.
 - `normalise()` (in `server.js` and `camp.js`) fills in missing lists and settings when a data file or backup is loaded.
 
 ## Deployment: what matters
 
-1. **The data is one JSON file.** The host must give `DATA_FILE` a persistent disk or volume; on hosts with an ephemeral filesystem the data is lost on every restart or redeploy. The server also writes daily copies to `backups/` beside the data file.
-2. **Run exactly one instance.** State is held in memory and written to the file; two instances would overwrite each other. No autoscaling.
+1. **The data is one JSON document**, held in memory and written after every change: to `DATA_FILE` (needs a persistent disk) or to Upstash (works on hosts with an ephemeral filesystem). Daily copies go to `backups/` beside the data file, or to dated Upstash keys. Writes are serialised and retried every 5 s if the store is unreachable; `/api/op` answers after the write or after 8 s. On start, data that exists but cannot be read stops the server (exit 1) instead of being replaced with the seed. SIGTERM waits for a pending write.
+2. **Run exactly one instance.** State is held in memory; two instances would overwrite each other's writes. No autoscaling.
 3. **Set `CAMP_CODE`** as a secret. Viewing is open by design (without phone and registration numbers); all writes need the code.
 4. **HTTPS** should come from the host or a reverse proxy; the server speaks plain HTTP.
 5. A `Dockerfile` is included (data volume at `/data`).
 
-Good fits: a small VPS, or a platform service with a persistent volume.
+Good fits: a small VPS or a platform with a persistent volume (file storage), or any single-instance Node host plus Upstash. Poor fits without changes: serverless functions (Vercel, Netlify) and static hosts.
 
-**Chosen host: Railway** (deploys from the private GitHub repo `Cyberphym/sudai-camp-dashboard`, builds the `Dockerfile`). Needs a volume mounted at `/data`, variables `CAMP_CODE` and `TRUST_PROXY=1`, one replica, healthcheck `/healthz`. Railway rejects Dockerfiles with a `VOLUME` line, so do not add one back. Poor fits without changes: serverless functions and static hosts.
+**Chosen set-up (free, for testing at camp): Render free web service + Upstash Redis free database**, both in Frankfurt. Render deploys from the private GitHub repo `Cyberphym/sudai-camp-dashboard` using `render.yaml` (asks for `CAMP_CODE` and the two Upstash values; sets `TRUST_PROXY=1`). Render's free plan sleeps after about 15 minutes without visitors and takes up to a minute to wake. The `Dockerfile` has no `VOLUME` line on purpose (Railway refuses one).
 
 ## Known gaps and ideas (not built)
 
 - One shared access code; no per-officer accounts or roles.
 - No live link to the website's registration database; the registration number is stored from the CSV only.
-- A real database (SQLite or Postgres) would replace the `save()` / load lines at the top of `server.js`; the front end only uses the API above.
+- Another database (SQLite, Postgres) would be another `store` in `server.js` with `read`, `write` and `backup`; the front end only uses the API above.
 - Open product questions: bronze by third-place match vs both semi-final losers; whether one zone may take two medals in one competition; modalities for Table Tennis, Skipping, Spelling Bee, Paper Presentation.
 
 ## Conventions
