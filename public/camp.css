@@ -147,6 +147,7 @@ td:first-child, th:first-child { padding-left: 20px; } td:last-child, th:last-ch
 /* ---- Forms ---- */
 .edit { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+[hidden] { display: none !important; }
 .fg { display: flex; flex-direction: column; gap: 6px; min-width: 0; } .fg--wide { grid-column: 1 / -1; }
 .fg label, .fg .lbl { font: 700 13px/1.5 var(--head); color: var(--navy-700); } .fg .req { color: var(--red); }
 .fg small { font-size: 13px; color: var(--grey-600); }

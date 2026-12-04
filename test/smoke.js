@@ -90,6 +90,20 @@ function fakeUpstash() {
     const kept = JSON.parse((await b.call('GET', '/api/state', null, officer)).body);
     check('data file: records survive a restart', kept.participants.some((p) => p.id === 'p2' && p.phone === '08022222222'));
     await b.stop();
+    /* data made from an older starting list: the sports set-up is brought up to date without touching used competitions */
+    const old = JSON.parse(JSON.stringify(require('../public/seed.js')));
+    old.settings.seedVersion = 4; old.competitions = old.competitions.filter((c) => !['c11', 'c12'].includes(c.id));
+    old.competitions.forEach((c) => { delete c.medals; delete c.unit; delete c.squadMax; delete c.perZone; c.notes = ''; });
+    old.competitions.push({ id: 'c7', name: 'Table Tennis', type: 'Sport', category: 'Female', entrant: 'zone', rank: 'knockout', status: 'Upcoming', session: '', notes: '' });
+    old.competitions.find((c) => c.id === 'c6').notes = 'Kept by an officer';
+    fs.writeFileSync(DATA, JSON.stringify(old));
+    const u = await start(); running.push(u);
+    const up4 = JSON.parse((await u.call('GET', '/api/state')).body), comp = (id) => up4.competitions.find((c) => c.id === id);
+    check('older data: volleyball and egg/sack race added', !!comp('c11') && comp('c11').medals === 'champion' && !!comp('c12'));
+    check('older data: unused sisters’ table tennis taken out', !comp('c7'));
+    check('older data: football gets champion-only medals and a 15-player limit', comp('c5').medals === 'champion' && comp('c5').squadMax === 15 && comp('c5').notes.length > 0);
+    check('older data: notes an officer wrote are kept', comp('c6').notes === 'Kept by an officer' && comp('c6').unit === 'games');
+    await u.stop();
     fs.writeFileSync(DATA, '{ this is not json');
     const c = await start(); running.push(c);
     check('damaged data file: server refuses to start', c.exitCode === 1 && /Could not read the camp data/.test(c.output));

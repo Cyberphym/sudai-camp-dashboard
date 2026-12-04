@@ -1,4 +1,4 @@
-/* Starting data for the camp dashboard: the 36th ITC timetable and the four scheduled competitions. */
+/* Starting data for the camp dashboard: the 36th ITC timetable and the competitions. */
 (function (root) { var SEED = {
  "version": 1,
  "settings": {
@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 4,
+  "seedVersion": 5,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -1627,9 +1627,12 @@
    "category": "Male",
    "entrant": "zone",
    "rank": "knockout",
+   "medals": "champion",
+   "unit": "goals",
+   "squadMax": 15,
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Each zone lists 15 delegates registered at camp: 11 starters and 4 on the bench. Round of 16 and quarter-finals: 20 minutes (two halves of 10); semi-finals and final: 30 minutes (two halves of 15). A level score goes straight to penalties. A substituted player cannot return to the match."
   },
   {
    "id": "c6",
@@ -1638,20 +1641,26 @@
    "category": "Male",
    "entrant": "zone",
    "rank": "knockout",
+   "medals": "top3",
+   "unit": "games",
+   "squadMax": 1,
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Each zone enters one delegate. Every game is to 11 points; matches are best of 3 games, the final best of 5. A third-place match decides bronze."
   },
   {
-   "id": "c7",
-   "name": "Table Tennis",
+   "id": "c11",
+   "name": "Volleyball",
    "type": "Sport",
    "category": "Female",
    "entrant": "zone",
    "rank": "knockout",
+   "medals": "champion",
+   "unit": "sets",
+   "squadMax": 6,
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Each zone lists 6 delegates registered at camp: 4 on court and 2 substitutes. Matches are best of 3 sets, each to 11 points, won by 2 clear points and capped at 13; in the final, sets go to 15, capped at 17. Played on the court near the sisters’ section."
   },
   {
    "id": "c8",
@@ -1660,9 +1669,22 @@
    "category": "Female",
    "entrant": "participant",
    "rank": "high",
+   "perZone": 1,
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Each zone enters one delegate, who has 3 attempts. Enter the total of her 3 attempts. A tie for a medal place is settled by a one-time head-to-head."
+  },
+  {
+   "id": "c12",
+   "name": "Egg/Sack Race",
+   "type": "Sport",
+   "category": "Female",
+   "entrant": "participant",
+   "rank": "manual",
+   "perZone": 1,
+   "status": "Upcoming",
+   "session": "",
+   "notes": "Each zone enters one delegate. Carry an egg on a spoon to the far end (back to the start if it drops), then return in a sack. Heats lead to a final: enter the finishing positions in the final (1, 2, 3 …)."
   },
   {
    "id": "c9",

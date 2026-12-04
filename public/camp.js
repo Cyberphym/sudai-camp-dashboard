@@ -39,12 +39,18 @@
     if (note) { db.activity.unshift({ who: me ? me.name : 'Officer', what: note, when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); }
   }
   function upgradeSeed(db, SEED) {
-    /* adds competitions that were put into the starting list after this data was first created */
+    /* adds competitions that were put into the starting list after this data was first created, brings the untouched
+       ones up to date, and takes out untouched ones that were dropped from the list (sisters' table tennis, c7) */
     if ((db.settings.seedVersion || 1) >= (SEED.settings.seedVersion || 1)) return false;
+    var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
+    db.competitions = db.competitions.filter(function (c) { return ['c7'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
     SEED.competitions.forEach(function (sc) {
       var cur = db.competitions.filter(function (c) { return c.id === sc.id; })[0];
-      if (!cur) db.competitions.push(JSON.parse(JSON.stringify(sc)));
-      else if (!db.entries.some(function (e) { return e.comp === sc.id; }) && !cur.bracket && cur.status === 'Upcoming') { cur.name = sc.name; cur.type = sc.type; cur.category = sc.category; cur.entrant = sc.entrant; cur.rank = sc.rank; }
+      if (!cur) { db.competitions.push(JSON.parse(JSON.stringify(sc))); return; }
+      if (!fresh(cur)) return;
+      if (!used(cur)) { cur.name = sc.name; cur.type = sc.type; cur.category = sc.category; cur.entrant = sc.entrant; cur.rank = sc.rank; }
+      ['medals', 'unit', 'squadMax', 'perZone'].forEach(function (k) { if (sc[k] != null && cur[k] == null) cur[k] = sc[k]; });
+      if (!cur.notes && sc.notes) cur.notes = sc.notes;
     });
     if (!db.settings.classes) db.settings.classes = SEED.settings.classes.slice();
     db.settings.seedVersion = SEED.settings.seedVersion; return true;
@@ -105,20 +111,25 @@
   var say = function (ops, note) { return store.commit(ops, note).then(function (ok) { render(); return ok; }); };
 
   /* ---------------------------------------------------------------- competition maths */
+  var num = function (v) { return v === '' || v == null || isNaN(Number(v)) ? null : Number(v); };
   var TYPES = ['Qur’an', 'Quiz', 'Sport', 'Class exam', 'Other'];
-  var RANKS = [['high', 'Highest score wins'], ['low', 'Lowest wins (a time, for example)'], ['manual', 'Enter positions directly'], ['top3', 'Top three only (class exams)'], ['knockout', 'Knockout: fixtures and match scores (football)']];
+  var RANKS = [['high', 'Highest score wins'], ['low', 'Lowest wins (a time, for example)'], ['manual', 'Enter positions directly'], ['top3', 'Top three only (class exams)'], ['knockout', 'Knockout: fixtures and match scores']];
   var MEDAL = ['', 'Gold', 'Silver', 'Bronze'];
   var entrantName = function (c, e) { if (c.entrant === 'zone') return e.zone; var p = byId('participants', e.participant); return p ? p.name : 'Removed participant'; };
   var entrantZone = function (c, e) { if (c.entrant === 'zone') return e.zone; var p = byId('participants', e.participant); return p ? p.zone : ''; };
   var entrantHouse = function (c, e) { if (c.entrant === 'zone') return ''; var p = byId('participants', e.participant); return p ? p.house || '' : ''; };
   /* entries of one competition with their position; 1st, 2nd and 3rd earn gold, silver and bronze for the zone.
      Entries without a result come last, with no position. */
+  /* place in a tie-break (for example a head-to-head) between entries on the same score: 1 beats 2; none entered comes last */
+  var tbOf = function (e) { var n = num(e.tb); return n === null ? 999 : n; };
+  /* entries whose score equals another entry's, so a tie-break place can be entered for them */
+  function tiedIds(list) { var seen = {}; list.forEach(function (e) { if (e.score !== '' && e.score != null) seen[e.score] = (seen[e.score] || 0) + 1; }); return list.filter(function (e) { return seen[e.score] > 1; }).map(function (e) { return e.id; }); }
   function ranked(c) {
     if (isKO(c)) return koRanked(c);
     var list = db.entries.filter(function (e) { return e.comp === c.id; }), how = c.rank === 'top3' ? 'manual' : c.rank || 'high';
     var scored = list.filter(function (e) { return e.score !== '' && e.score != null && !isNaN(Number(e.score)) && (how !== 'manual' || Number(e.score) >= 1); })
-      .sort(function (a, b) { return how === 'high' ? Number(b.score) - Number(a.score) : Number(a.score) - Number(b.score); });
-    scored.forEach(function (e, i) { e._pos = how === 'manual' ? Math.round(Number(e.score)) : i && Number(scored[i - 1].score) === Number(e.score) ? scored[i - 1]._pos : i + 1; });
+      .sort(function (a, b) { return (how === 'high' ? Number(b.score) - Number(a.score) : Number(a.score) - Number(b.score)) || (how !== 'manual' ? tbOf(a) - tbOf(b) : 0); });
+    scored.forEach(function (e, i) { e._pos = how === 'manual' ? Math.round(Number(e.score)) : i && Number(scored[i - 1].score) === Number(e.score) && tbOf(scored[i - 1]) === tbOf(e) ? scored[i - 1]._pos : i + 1; });
     var rest = list.filter(function (e) { return scored.indexOf(e) < 0; }); rest.forEach(function (e) { e._pos = 0; });
     return scored.concat(rest);
   }
@@ -374,12 +385,20 @@
   function competitionModal(c) {
     var isNew = !c; c = c || { name: '', type: cstate.type || 'Sport', category: '', entrant: 'participant', rank: 'high', status: 'Upcoming', session: '', notes: '' };
     var sessions = db.sessions.filter(function (s) { return !minor(s); }).map(function (s) { return [s.id, dayOf(s.date).label + ', ' + t12(s.start) + ' · ' + s.title.slice(0, 50)]; });
-    var m = modal(isNew ? 'New competition' : 'Edit competition', '<div class="form-grid">' + fg('Name', txt('c-name', c.name, 'text', 'e.g. 100m Race, Football, Tajweed Class Exam'), true) + fg('Type', sel('c-type', TYPES, c.type || 'Other')) + fg('Category', txt('c-cat', c.category, 'text', 'e.g. Junior, Senior, Sisters')) + fg('Each zone enters', sel('c-ent', [['participant', 'Named representatives'], ['zone', 'A team (the zone itself)']], c.entrant)) + fg('How the winner is decided', sel('c-rank', RANKS, c.rank || 'high')) + fg('Linked schedule item', sel('c-ses', sessions, c.session, 'None'), true) + fg('Notes or rules', '<textarea class="input" id="c-notes" style="min-height:80px">' + esc(c.notes || '') + '</textarea>', true) + '</div>' + (!isNew && db.entries.some(function (e) { return e.comp === c.id; }) ? '<p style="margin-top:8px">“Each zone enters” cannot be changed once entries exist.</p>' : ''),
+    var m = modal(isNew ? 'New competition' : 'Edit competition', '<div class="form-grid">' + fg('Name', txt('c-name', c.name, 'text', 'e.g. 100m Race, Football, Tajweed Class Exam'), true) + fg('Type', sel('c-type', TYPES, c.type || 'Other')) + fg('Category', txt('c-cat', c.category, 'text', 'e.g. Junior, Senior, Sisters')) + fg('Each zone enters', sel('c-ent', [['participant', 'Named representatives'], ['zone', 'A team (the zone itself)']], c.entrant)) + fg('How the winner is decided', sel('c-rank', RANKS, c.rank || 'high')) +
+      '<div class="fg fg--wide" id="c-ko"><div class="form-grid">' + fg('Medals', sel('c-med', [['top3', 'Gold, silver and bronze (third-place match)'], ['champion', 'Gold to the champion only']], c.medals || 'top3')) + fg('Match scores', sel('c-unit', UNITS, unitOf(c))) + fg('Most players on a team list', txt('c-sq', c.squadMax, 'number', 'No limit'), false, '1 for a single representative, as in table tennis.') + '</div></div>' +
+      fg('Most representatives per zone', txt('c-pz', c.perZone, 'number', 'No limit')).replace('<div class="fg"', '<div class="fg" id="c-pzw"') + fg('Linked schedule item', sel('c-ses', sessions, c.session, 'None'), true) + fg('Notes or rules', '<textarea class="input" id="c-notes" style="min-height:80px">' + esc(c.notes || '') + '</textarea>', true) + '</div>' + (!isNew && db.entries.some(function (e) { return e.comp === c.id; }) ? '<p style="margin-top:8px">“Each zone enters” cannot be changed once entries exist.</p>' : ''),
       (!isNew ? '<button class="btn btn--quiet" id="c-del" style="margin-right:auto">Delete</button>' : '') + '<button class="btn btn--quiet" data-close>Cancel</button><button class="btn btn--primary" id="c-save">Save</button>');
     if (!isNew && db.entries.some(function (e) { return e.comp === c.id; })) $('#c-ent', m.root).disabled = true;
+    var syncForm = function () { var rk = $('#c-rank', m.root).value; $('#c-ko', m.root).hidden = rk !== 'knockout'; $('#c-pzw', m.root).hidden = rk === 'knockout' || rk === 'top3' || $('#c-ent', m.root).value !== 'participant'; };
+    $('#c-rank', m.root).addEventListener('change', syncForm); $('#c-ent', m.root).addEventListener('change', syncForm); syncForm();
     $('#c-save', m.root).addEventListener('click', function () {
       var v = function (id) { return $('#' + id, m.root).value.trim(); }; if (v('c-name').length < 3) { toast('Give the competition a name'); return; }
       var id = c.id || uid('c'), rec = { name: v('c-name'), type: v('c-type'), category: v('c-cat'), entrant: v('c-ent'), rank: v('c-rank'), status: c.status, session: v('c-ses'), notes: v('c-notes') };
+      var whole = function (id) { var n = parseInt(v(id), 10); return n > 0 ? n : 0; };
+      if (rec.rank === 'knockout') { rec.medals = v('c-med'); rec.unit = v('c-unit'); if (whole('c-sq')) rec.squadMax = whole('c-sq'); }
+      else if (rec.entrant === 'participant' && rec.rank !== 'top3' && whole('c-pz')) rec.perZone = whole('c-pz');
+      if (c.bracket && (rec.medals || 'top3') !== (c.medals || 'top3')) { toast('Start the draw again before changing the medals'); return; }
       if (rec.rank === 'top3') rec.entrant = db.entries.some(function (e) { return e.comp === c.id; }) ? rec.entrant : 'participant';
       if (rec.rank === 'knockout') { if (rec.entrant !== 'zone' && db.entries.some(function (e) { return e.comp === c.id; })) { toast('A knockout is played by zone teams. Remove the current entries first.'); return; } rec.entrant = 'zone'; }
       if (c.bracket) { if (rec.rank !== 'knockout') { toast('Start the draw again before changing how this competition is decided'); return; } rec.bracket = c.bracket; }
@@ -391,27 +410,34 @@
     var c = byId('competitions', id); if (!c) return head('Competitions', 'Not found', 'This competition no longer exists.', '<a class="btn" href="#/competitions">Back</a>');
     if (isKO(c)) return view.knockout(c);
     var r = ranked(c), ed = canEdit(), s = c.session && byId('sessions', c.session), top3 = c.rank === 'top3', how = top3 ? 'manual' : c.rank || 'high', resLabel = how === 'manual' ? 'Position' : how === 'low' ? 'Time or result' : 'Score';
+    var tied = how === 'manual' ? [] : tiedIds(r), tbCol = tied.length > 0 || r.some(function (e) { return num(e.tb) !== null; });
     var rows = r.map(function (e) {
       return '<tr data-e="' + e.id + '"' + (e._pos && e._pos <= 3 ? ' class="is-top"' : '') + '><td><span class="pos pos--' + (e._pos && e._pos <= 3 ? e._pos : 0) + '">' + (e._pos ? ord(e._pos) : '—') + '</span></td><td data-main><span class="cell-title">' + esc(entrantName(c, e)) + '</span></td>' + (c.entrant === 'participant' ? '<td>' + esc(entrantZone(c, e) || '—') + '</td>' : '') +
-        '<td data-l="' + resLabel + '">' + (ed ? '<input class="input score" type="number" step="' + (how === 'manual' ? '1' : 'any') + '" min="' + (how === 'manual' ? '1' : '') + '"' + (top3 ? ' max="3"' : '') + ' inputmode="decimal" data-score="' + e.id + '" value="' + esc(e.score == null ? '' : e.score) + '" aria-label="' + resLabel + ' for ' + esc(entrantName(c, e)) + '">' : esc(e.score === '' || e.score == null ? '—' : e.score)) + '</td><td data-l="Medal">' + (e._pos && e._pos <= 3 ? '<i class="m m--' + e._pos + '">' + MEDAL[e._pos] + '</i>' : '—') + '</td>' + (ed ? '<td><button class="link" data-remove="' + e.id + '">Remove</button></td>' : '') + '</tr>';
+        '<td data-l="' + resLabel + '">' + (ed ? '<input class="input score" type="number" step="' + (how === 'manual' ? '1' : 'any') + '" min="' + (how === 'manual' ? '1' : '') + '"' + (top3 ? ' max="3"' : '') + ' inputmode="decimal" data-score="' + e.id + '" value="' + esc(e.score == null ? '' : e.score) + '" aria-label="' + resLabel + ' for ' + esc(entrantName(c, e)) + '">' : esc(e.score === '' || e.score == null ? '—' : e.score)) + '</td>' + (tbCol ? (tied.indexOf(e.id) < 0 && num(e.tb) === null ? '<td></td>' : '<td data-l="Tie-break place">' + (ed && tied.indexOf(e.id) > -1 ? '<input class="input score" type="number" step="1" min="1" inputmode="numeric" data-tb="' + e.id + '" value="' + esc(e.tb == null ? '' : e.tb) + '" aria-label="Tie-break place for ' + esc(entrantName(c, e)) + '">' : esc(num(e.tb) === null ? '—' : e.tb)) + '</td>') : '') + '<td data-l="Medal">' + (e._pos && e._pos <= 3 ? '<i class="m m--' + e._pos + '">' + MEDAL[e._pos] + '</i>' : '—') + '</td>' + (ed ? '<td><button class="link" data-remove="' + e.id + '">Remove</button></td>' : '') + '</tr>';
     }).join('');
-    return head('Competitions', esc(compLabel(c)), (s ? esc(dayOf(s.date).label) + ', ' + t12(s.start) + ' to ' + t12(s.end) + '. ' : '') + esc(c.type || 'Other') + '. ' + (top3 ? 'Medals go to each student’s zone.' : c.entrant === 'zone' ? 'Each zone competes as a team.' : 'Each zone presents representatives; medals go to their zone.') + ' ' + (top3 ? 'Only the top three students are entered, in order: 1st, 2nd, 3rd' : RANKS.filter(function (x) { return x[0] === how; })[0][1]) + '.' + (c.notes ? ' ' + esc(c.notes) : ''),
+    return head('Competitions', esc(compLabel(c)), (s ? esc(dayOf(s.date).label) + ', ' + t12(s.start) + ' to ' + t12(s.end) + '. ' : '') + esc(c.type || 'Other') + '. ' + (top3 ? 'Medals go to each student’s zone.' : c.entrant === 'zone' ? 'Each zone competes as a team.' : 'Each zone presents representatives; medals go to their zone.') + ' ' + (top3 ? 'Only the top three students are entered, in order: 1st, 2nd, 3rd' : RANKS.filter(function (x) { return x[0] === how; })[0][1]) + '.' + (c.perZone && c.entrant === 'participant' && !top3 ? ' Each zone enters ' + (c.perZone === 1 ? 'one representative' : 'up to ' + c.perZone) + '.' : '') + (c.notes ? ' ' + esc(c.notes) : ''),
       '<a class="btn btn--quiet" href="#/competitions">All competitions</a><button class="btn btn--quiet" id="c-print">Print results</button>' + (ed ? '<button class="btn btn--quiet" id="c-edit">Edit</button>' : '')) +
       '<div class="edit"><div><section class="card"><div class="card__head"><h2>' + (top3 ? 'Top three students' : c.status === 'Completed' ? 'Final results' : 'Entries and scores') + '</h2>' + tag(c.status) + '</div>' +
       (ed && !(top3 && r.length >= 3) ? '<div class="toolbar"><label class="field" style="flex:1;min-width:220px">' + (c.entrant === 'zone' ? sel('e-add', db.zones.map(function (z) { return z.name; }).sort().filter(function (z) { return !r.some(function (e) { return e.zone === z; }); }), '', 'Add a zone…') : '<input id="e-find" list="e-list" placeholder="' + (top3 ? 'Add the ' + ord(r.length + 1) + ' placed student: type a name, zone or camp number' : 'Add a zone’s representative: type a name, zone or camp number') + '" autocomplete="off"><datalist id="e-list">' + classPool(c).filter(function (p) { return !r.some(function (e) { return e.participant === p.id; }); }).map(function (p) { return '<option value="' + esc(p.no + ' · ' + p.name + ' · ' + p.zone) + '">'; }).join('') + '</datalist>').replace('class="input"', '') + '</label>' + (c.entrant === 'participant' ? '<button class="btn" id="e-go">Add</button><button class="btn btn--quiet" id="e-new">' + icon('plus') + 'New participant</button>' : '') + '<span class="toolbar__count">' + r.length + (top3 ? ' of 3' : '') + ' entered</span></div>' : '') +
-      (rows ? '<div class="table-wrap"><table class="results"><thead><tr><th>Position</th><th>' + (c.entrant === 'zone' ? 'Zone' : 'Representative') + '</th>' + (c.entrant === 'participant' ? '<th>Zone</th>' : '') + '<th>' + resLabel + '</th><th>Medal</th>' + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="empty"><b>No entries yet</b>' + (ed ? (top3 ? 'Add the three top students, starting with 1st. They take gold, silver and bronze for their zones.' : 'Add the ' + (c.entrant === 'zone' ? 'zones' : 'representatives each zone presents') + ', then enter each result.') : 'Entries appear here once officers add them.') + '</div>') + '</section></div>' +
-      '<aside class="sticky"><section class="card side-card"><div class="card__head"><h2>Status</h2></div><div class="card__body"><div class="stack">' + (ed ? ['Upcoming', 'In progress', 'Completed'].map(function (st) { return '<button class="btn' + (c.status === st ? ' btn--primary' : '') + '" data-cstatus="' + st + '">' + st + '</button>'; }).join('') + '<p>Results save as you type them. Mark as completed to add the medals to the leaderboard.</p>' : tag(c.status) + '<p>Sign in to enter scores.</p>') + '</div></div></section></aside></div>';
+      (rows ? '<div class="table-wrap"><table class="results"><thead><tr><th>Position</th><th>' + (c.entrant === 'zone' ? 'Zone' : 'Representative') + '</th>' + (c.entrant === 'participant' ? '<th>Zone</th>' : '') + '<th>' + resLabel + '</th>' + (tbCol ? '<th>Tie-break place</th>' : '') + '<th>Medal</th>' + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="empty"><b>No entries yet</b>' + (ed ? (top3 ? 'Add the three top students, starting with 1st. They take gold, silver and bronze for their zones.' : 'Add the ' + (c.entrant === 'zone' ? 'zones' : 'representatives each zone presents') + ', then enter each result.') : 'Entries appear here once officers add them.') + '</div>') + '</section></div>' +
+      '<aside class="sticky"><section class="card side-card"><div class="card__head"><h2>Status</h2></div><div class="card__body"><div class="stack">' + (ed ? ['Upcoming', 'In progress', 'Completed'].map(function (st) { return '<button class="btn' + (c.status === st ? ' btn--primary' : '') + '" data-cstatus="' + st + '">' + st + '</button>'; }).join('') + '<p>Results save as you type them. Mark as completed to add the medals to the leaderboard.</p>' : tag(c.status) + '<p>Sign in to enter scores.</p>') + '</div></div></section>' + (ed && tied.length ? '<section class="card side-card"><div class="card__head"><h2>Level scores</h2></div><div class="card__body"><p>Entries on the same score share a place. If a tie-break is held (for example a head-to-head), enter each one’s tie-break place: 1 for the winner, 2 for the next.</p></div></section>' : '') + '</aside></div>';
   };
 
   /* ---------------------------------------------------------------- knockout competitions (football and the like)
      Zones register a team (squad drawn from that zone's registered delegates). When every team is in, an officer
      confirms "Generate fixtures": teams are shuffled into a single-elimination bracket (byes where the number of
      teams is not 2, 4, 8, 16 ...). Scores are entered match by match; winners move on automatically.
-     Gold = winner of the final, silver = runner-up, bronze = winner of the third-place match.
+     Gold = winner of the final, silver = runner-up, bronze = winner of the third-place match; or, with medals: 'champion',
+     gold to the winner of the final only and no third-place match. unit: 'goals' (default; a level score goes to penalties),
+     'sets' or 'games' (a match cannot end level). squadMax: the most players on a zone's team list.
      The bracket is stored on the competition record: { rounds: [[match]], third: match|null }, match = { a, b, sa, sb, pa, pb }. */
   var isKO = function (c) { return c.rank === 'knockout'; };
+  var champOnly = function (c) { return c.medals === 'champion'; };
+  var UNITS = [['goals', 'Goals (a draw goes to penalties)'], ['sets', 'Sets won'], ['games', 'Games won']];
+  var unitOf = function (c) { return c.unit === 'sets' || c.unit === 'games' ? c.unit : 'goals'; };
+  var player = function (c, n) { return n === 1 ? 'player' : 'players'; };
+  var koSummary = function (c) { return (c.squadMax === 1 ? 'Knockout between zone representatives.' : 'Knockout between zone teams.') + (champOnly(c) ? ' Gold to the winner of the final; there is no third-place match.' : ' Gold to the winner of the final, silver to the runner-up, bronze to the winner of the third-place match.') + (unitOf(c) !== 'goals' ? ' Matches are recorded as ' + unitOf(c) + ' won.' : ''); };
   var teamsOf = function (c) { return db.entries.filter(function (e) { return e.comp === c.id; }); };
-  var num = function (v) { return v === '' || v == null || isNaN(Number(v)) ? null : Number(v); };
   function mWinner(m) {
     if (!m) return null;
     if (m.a && !m.b && m.bye) return m.a; if (m.b && !m.a && m.bye) return m.b;
@@ -423,7 +449,7 @@
   var mLoser = function (m) { var w = mWinner(m); return !w || m.bye ? null : w === m.a ? m.b : m.a; };
   var mPlayed = function (m) { return !!mWinner(m) && !m.bye; };
   var roundName = function (count, i, total) { return count === 1 ? 'Final' : count === 2 ? 'Semi-finals' : count === 4 ? 'Quarter-finals' : 'Round of ' + count * 2; };
-  function buildBracket(zones) {
+  function buildBracket(zones, noThird) {
     var t = zones.slice(); for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; }
     var size = 2; while (size < t.length) size *= 2;
     var byes = size - t.length, first = [], k = 0;
@@ -431,7 +457,7 @@
     /* spread the byes through the draw instead of stacking them at the top */
     for (var s = first.length - 1; s > 0; s--) { var r = Math.floor(Math.random() * (s + 1)), y = first[s]; first[s] = first[r]; first[r] = y; }
     var rounds = [first]; for (var n = size / 4; n >= 1; n /= 2) { var list = []; for (var q = 0; q < n; q++) list.push({ a: '', b: '' }); rounds.push(list); }
-    var b = { rounds: rounds, third: rounds.length >= 2 ? { a: '', b: '' } : null };
+    var b = { rounds: rounds, third: rounds.length >= 2 && !noThird ? { a: '', b: '' } : null };
     settle(b); return b;
   }
   /* carry winners forward; if an earlier result changes, the later matches it fed are cleared */
@@ -445,8 +471,8 @@
   }
   function koRanked(c) {
     var teams = teamsOf(c), b = c.bracket, pos = {};
-    if (b) { var fin = b.rounds[b.rounds.length - 1][0], w = mWinner(fin); if (w) { pos[w] = 1; pos[mLoser(fin)] = 2; }
-      if (b.third) { var tw = mWinner(b.third); if (tw) { pos[tw] = 3; var tl = mLoser(b.third); if (tl) pos[tl] = 4; } } }
+    if (b) { var fin = b.rounds[b.rounds.length - 1][0], w = mWinner(fin); if (w) { pos[w] = 1; if (!champOnly(c)) pos[mLoser(fin)] = 2; }
+      if (b.third && !champOnly(c)) { var tw = mWinner(b.third); if (tw) { pos[tw] = 3; var tl = mLoser(b.third); if (tl) pos[tl] = 4; } } }
     teams.forEach(function (e) { e._pos = pos[e.zone] || 0; });
     return teams.slice().sort(function (x, y) { return (x._pos || 99) - (y._pos || 99) || x.zone.localeCompare(y.zone); });
   }
@@ -460,11 +486,11 @@
     var r = koRanked(c), medalists = r.filter(function (e) { return e._pos && e._pos <= 3; });
     var free = db.zones.map(function (z) { return z.name; }).sort().filter(function (z) { return !teams.some(function (e) { return e.zone === z; }); });
     var teamRows = teams.map(function (e) { var n = (e.squad || []).length, avail = db.participants.filter(function (p) { return p.zone === e.zone; }).length;
-      return '<li><div class="rowlist__main"><span class="rowlist__title">' + esc(e.zone) + '</span><span class="rowlist__meta">' + n + ' player' + (n === 1 ? '' : 's') + ' registered' + (ed && !n ? ' · ' + avail + ' delegate' + (avail === 1 ? '' : 's') + ' from this zone at camp' : '') + '</span></div>' + (e._pos && e._pos <= 3 ? '<i class="m m--' + e._pos + '">' + MEDAL[e._pos] + '</i>' : '') + '<button class="btn btn--sm btn--quiet" data-squad="' + e.id + '">' + (ed && !b ? 'Team list' : 'View team') + '</button>' + (ed && !b ? '<button class="link" data-remove="' + e.id + '">Remove</button>' : '') + '</li>'; }).join('');
+      return '<li><div class="rowlist__main"><span class="rowlist__title">' + esc(e.zone) + '</span><span class="rowlist__meta">' + n + (c.squadMax > 1 ? ' of ' + c.squadMax : '') + ' ' + player(c, n) + ' registered' + (ed && !n ? ' · ' + avail + ' delegate' + (avail === 1 ? '' : 's') + ' from this zone at camp' : '') + '</span></div>' + (e._pos && e._pos <= 3 ? '<i class="m m--' + e._pos + '">' + MEDAL[e._pos] + '</i>' : '') + '<button class="btn btn--sm btn--quiet" data-squad="' + e.id + '">' + (ed && !b ? 'Team list' : 'View team') + '</button>' + (ed && !b ? '<button class="link" data-remove="' + e.id + '">Remove</button>' : '') + '</li>'; }).join('');
     var bracket = !b ? '' : '<section class="card"><div class="card__head"><h2>Fixtures and results</h2>' + tag(c.status) + '</div><div class="bracket">' + b.rounds.map(function (round, ri) {
       return '<div class="bracket__round"><p class="bracket__title">' + roundName(round.length) + '</p>' + round.map(function (m, mi) { return matchCard(c, m, ri + '-' + mi); }).join('') + (ri === b.rounds.length - 1 && b.third ? matchCard(c, b.third, 'third', 'Third place') : '') + '</div>'; }).join('') + '</div></section>';
     var pending = b ? b.rounds.reduce(function (n, round) { return n + round.filter(function (m) { return !m.bye && !mPlayed(m); }).length; }, 0) + (b.third && !b.third.bye && !mPlayed(b.third) ? 1 : 0) : 0;
-    return head('Competitions', esc(compLabel(c)), (s ? esc(dayOf(s.date).label) + ', ' + t12(s.start) + '. ' : '') + 'Knockout between zone teams. Gold to the winner of the final, silver to the runner-up, bronze to the winner of the third-place match.' + (c.notes ? ' ' + esc(c.notes) : ''),
+    return head('Competitions', esc(compLabel(c)), (s ? esc(dayOf(s.date).label) + ', ' + t12(s.start) + '. ' : '') + koSummary(c) + (c.notes ? ' ' + esc(c.notes) : ''),
       '<a class="btn btn--quiet" href="#/competitions">All competitions</a><button class="btn btn--quiet" id="c-print">Print</button>' + (ed ? '<button class="btn btn--quiet" id="c-edit">Edit</button>' : '')) +
       '<div class="edit"><div class="grid">' + bracket +
       '<section class="card"><div class="card__head"><h2>Teams</h2><span class="tag">' + teams.length + ' zone' + (teams.length === 1 ? '' : 's') + '</span></div>' +
@@ -480,19 +506,20 @@
   function squadModal(c, e) {
     var ed = canEdit() && !c.bracket, pool = db.participants.filter(function (p) { return p.zone === e.zone; }).sort(function (a, b) { return a.name.localeCompare(b.name); }), picked = e.squad || [];
     var list = ed ? pool : pool.filter(function (p) { return picked.indexOf(p.id) > -1; });
-    var m = modal(esc(e.zone) + ' team', (ed ? '<p>Tick the players on this zone’s team list. Only delegates registered at camp from ' + esc(e.zone) + ' are shown.</p>' : '') +
+    var m = modal(esc(e.zone) + ' team', (ed ? '<p>Tick ' + (c.squadMax === 1 ? 'the player representing this zone' : c.squadMax ? 'up to ' + c.squadMax + ' players for this zone’s team list' : 'the players on this zone’s team list') + '. Only delegates registered at camp from ' + esc(e.zone) + ' are shown.</p>' : '') +
       (list.length ? '<ul class="rowlist squad" style="max-height:50vh;overflow:auto;margin:0 -24px">' + list.map(function (p) { return '<li><label class="switch" style="flex:1">' + (ed ? '<input type="checkbox" value="' + p.id + '"' + (picked.indexOf(p.id) > -1 ? ' checked' : '') + '><i></i>' : '') + '<span><b>' + esc(p.name) + '</b> <small>' + esc(p.no) + (p.category ? ' · ' + esc(p.category) : '') + '</small></span></label></li>'; }).join('') + '</ul>'
         : '<div class="empty"><b>' + (ed ? 'No delegates from ' + esc(e.zone) + ' are registered yet' : 'No players listed') + '</b>' + (ed ? 'Add them on the Participants page first, then come back.' : '') + '</div>'),
       (ed ? '<button class="btn btn--quiet" id="sq-new" style="margin-right:auto">' + icon('plus') + 'New participant</button>' : '') + '<button class="btn btn--quiet" data-close>' + (ed ? 'Cancel' : 'Close') + '</button>' + (ed && list.length ? '<button class="btn btn--primary" id="sq-save">Save team list</button>' : ''));
-    var nw = $('#sq-new', m.root); if (nw) nw.addEventListener('click', function () { var ticked = $$('input:checked', m.root).map(function (x) { return x.value; }); m.close(); participantModal(null, { zone: e.zone, lockZone: true, after: function (pid) { var rec = { comp: c.id, zone: e.zone, score: '', squad: ticked.concat([pid]) }; say([{ c: 'entries', id: e.id, v: rec }], 'Added a new player to the ' + e.zone + ' team list for ' + compLabel(c)).then(function () { squadModal(byId('competitions', c.id), byId('entries', e.id)); }); } }); });
-    var sv = $('#sq-save', m.root); if (sv) sv.addEventListener('click', function () { var ids = $$('input:checked', m.root).map(function (x) { return x.value; }), rec = { comp: c.id, zone: e.zone, score: '', squad: ids }; m.close(); say([{ c: 'entries', id: e.id, v: rec }], 'Saved ' + e.zone + ' team list (' + ids.length + ' players) for ' + compLabel(c)).then(function (ok) { if (ok) toast('Team list saved'); }); });
+    var nw = $('#sq-new', m.root); if (nw) nw.addEventListener('click', function () { var ticked = $$('input:checked', m.root).map(function (x) { return x.value; }); m.close(); if (c.squadMax && ticked.length >= c.squadMax) { toast('This team list is full (' + c.squadMax + ' ' + player(c, c.squadMax) + ')'); return; } participantModal(null, { zone: e.zone, lockZone: true, after: function (pid) { var rec = { comp: c.id, zone: e.zone, score: '', squad: ticked.concat([pid]) }; say([{ c: 'entries', id: e.id, v: rec }], 'Added a new player to the ' + e.zone + ' team list for ' + compLabel(c)).then(function () { squadModal(byId('competitions', c.id), byId('entries', e.id)); }); } }); });
+    var sv = $('#sq-save', m.root); if (sv) sv.addEventListener('click', function () { var ids = $$('input:checked', m.root).map(function (x) { return x.value; }); if (c.squadMax && ids.length > c.squadMax) { toast('A team list has at most ' + c.squadMax + ' ' + player(c, c.squadMax) + '. Untick ' + (ids.length - c.squadMax) + '.'); return; } var rec = { comp: c.id, zone: e.zone, score: '', squad: ids }; m.close(); say([{ c: 'entries', id: e.id, v: rec }], 'Saved ' + e.zone + ' team list (' + ids.length + ' players) for ' + compLabel(c)).then(function (ok) { if (ok) toast('Team list saved'); }); });
   }
   function matchModal(c, ref) {
     var b = c.bracket, m = ref === 'third' ? b.third : b.rounds[ref.split('-')[0]][ref.split('-')[1]];
-    var box = modal(esc(m.a) + ' v ' + esc(m.b), '<div class="form-grid">' + fg(esc(m.a), txt('m-sa', m.sa, 'number')) + fg(esc(m.b), txt('m-sb', m.sb, 'number')) + '<div class="fg fg--wide" id="m-pens" hidden><p style="margin:4px 0 8px">The scores are level. Enter the penalty shoot-out result to decide who goes through.</p><div class="form-grid">' + fg(esc(m.a) + ' penalties', txt('m-pa', m.pa, 'number')) + fg(esc(m.b) + ' penalties', txt('m-pb', m.pb, 'number')) + '</div></div></div>',
+    var u = unitOf(c), ul = u === 'goals' ? '' : ' (' + u + ' won)';
+    var box = modal(esc(m.a) + ' v ' + esc(m.b), '<div class="form-grid">' + fg(esc(m.a) + ul, txt('m-sa', m.sa, 'number')) + fg(esc(m.b) + ul, txt('m-sb', m.sb, 'number')) + '<div class="fg fg--wide" id="m-pens" hidden><p style="margin:4px 0 8px">The scores are level. Enter the penalty shoot-out result to decide who goes through.</p><div class="form-grid">' + fg(esc(m.a) + ' penalties', txt('m-pa', m.pa, 'number')) + fg(esc(m.b) + ' penalties', txt('m-pb', m.pb, 'number')) + '</div></div></div>',
       (mPlayed(m) ? '<button class="btn btn--quiet" id="m-clear" style="margin-right:auto">Clear result</button>' : '') + '<button class="btn btn--quiet" data-close>Cancel</button><button class="btn btn--primary" id="m-save">Save result</button>');
     var v = function (id) { return $('#' + id, box.root).value.trim(); }, pens = $('#m-pens', box.root);
-    var sync = function () { pens.hidden = !(v('m-sa') !== '' && v('m-sa') === v('m-sb')); }; sync();
+    var sync = function () { pens.hidden = u !== 'goals' || !(v('m-sa') !== '' && v('m-sa') === v('m-sb')); }; sync();
     $('#m-sa', box.root).addEventListener('input', sync); $('#m-sb', box.root).addEventListener('input', sync);
     var commit = function (clear) {
       var rec = clone(c); delete rec.id; var nb = rec.bracket, nm = ref === 'third' ? nb.third : nb.rounds[ref.split('-')[0]][ref.split('-')[1]];
@@ -500,6 +527,7 @@
       else {
         if (v('m-sa') === '' || v('m-sb') === '' || Number(v('m-sa')) < 0 || Number(v('m-sb')) < 0) { toast('Enter both scores'); return; }
         nm.sa = Number(v('m-sa')); nm.sb = Number(v('m-sb')); nm.pa = ''; nm.pb = '';
+        if (nm.sa === nm.sb && u !== 'goals') { toast('A match is won on ' + u + ', so the two numbers cannot be the same'); return; }
         if (nm.sa === nm.sb) { if (v('m-pa') === '' || v('m-pb') === '' || v('m-pa') === v('m-pb')) { toast('A knockout match needs a winner: enter the penalties'); return; } nm.pa = Number(v('m-pa')); nm.pb = Number(v('m-pb')); }
       }
       settle(nb); box.close();
@@ -516,8 +544,8 @@
     $$('[data-remove]').forEach(function (b) { b.addEventListener('click', function () { var e = byId('entries', b.dataset.remove); confirmBox('Remove this team?', esc(e.zone) + ' and its team list are taken out of ' + esc(compLabel(c)) + '.', 'Remove', function () { say([{ c: 'entries', id: e.id, v: null }], 'Removed ' + e.zone + ' from ' + compLabel(c)); }); }); });
     var dr = $('#ko-draw'); if (dr) dr.addEventListener('click', function () {
       var teams = teamsOf(c), empty = teams.filter(function (e) { return !(e.squad || []).length; });
-      confirmBox('Generate the fixtures?', teams.length + ' zones will be drawn at random into a knockout bracket.' + (empty.length ? ' <b>' + empty.length + ' zone' + (empty.length === 1 ? ' has' : 's have') + ' no team list yet</b> (' + esc(empty.map(function (e) { return e.zone; }).join(', ')) + ').' : '') + ' After this, teams can no longer be added or removed.', 'Generate fixtures', function () {
-        setC(function (rec) { rec.bracket = buildBracket(teams.map(function (e) { return e.zone; })); rec.status = 'In progress'; }, 'Generated the fixtures for ' + compLabel(c) + ' (' + teams.length + ' teams)', 'Fixtures generated'); }); });
+      confirmBox('Generate the fixtures?', teams.length + ' zones will be drawn at random into a knockout bracket.' + (empty.length ? ' <b>' + empty.length + ' zone' + (empty.length === 1 ? ' has' : 's have') + ' no ' + (c.squadMax === 1 ? 'player named' : 'team list') + ' yet</b> (' + esc(empty.map(function (e) { return e.zone; }).join(', ')) + ').' : '') + ' After this, teams can no longer be added or removed.', 'Generate fixtures', function () {
+        setC(function (rec) { rec.bracket = buildBracket(teams.map(function (e) { return e.zone; }), champOnly(c)); rec.status = 'In progress'; }, 'Generated the fixtures for ' + compLabel(c) + ' (' + teams.length + ' teams)', 'Fixtures generated'); }); });
     $$('[data-match]').forEach(function (el) { var open = function () { matchModal(c, el.dataset.match); }; el.addEventListener('click', open); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }); });
     var fin = $('#ko-finish'); if (fin) fin.addEventListener('click', function () { setC(function (rec) { rec.status = 'Completed'; }, compLabel(c) + ' marked as completed', 'Completed. Medals added to the leaderboard'); });
     var ro = $('#ko-reopen'); if (ro) ro.addEventListener('click', function () { setC(function (rec) { rec.status = 'In progress'; }, 'Reopened ' + compLabel(c)); });
@@ -590,7 +618,10 @@
       var ce = $('#c-edit'); if (ce) ce.addEventListener('click', function () { competitionModal(c); });
       if (isKO(c)) return bindKnockout(c);
       $$('[data-cstatus]').forEach(function (b) { b.addEventListener('click', function () { if (c.status === b.dataset.cstatus) return; var rec = clone(c); delete rec.id; rec.status = b.dataset.cstatus; say([{ c: 'competitions', id: c.id, v: rec }], compLabel(c) + ' marked as ' + rec.status.toLowerCase()).then(function (ok) { if (ok) toast('Marked as ' + rec.status.toLowerCase()); }); }); });
-      var addEntry = function (rec, label) { say([{ c: 'entries', id: uid('e'), v: rec }], 'Entered ' + label + ' for ' + compLabel(c)).then(function () { var f = $('#e-find'); if (f) f.focus(); }); };
+      var addEntry = function (rec, label) {
+        var p = rec.participant && byId('participants', rec.participant), lim = c.entrant === 'participant' && c.rank !== 'top3' && c.perZone;
+        if (p && lim && db.entries.filter(function (e) { var q = e.comp === c.id && byId('participants', e.participant); return q && q.zone === p.zone; }).length >= lim) { toast(p.zone + ' already has ' + (lim === 1 ? 'its representative' : lim + ' representatives') + ' in this competition'); return; }
+        say([{ c: 'entries', id: uid('e'), v: rec }], 'Entered ' + label + ' for ' + compLabel(c)).then(function () { var f = $('#e-find'); if (f) f.focus(); }); };
       var ea = $('#e-add'); if (ea) ea.addEventListener('change', function () { if (ea.value) addEntry({ comp: c.id, zone: ea.value, score: '' }, ea.value); });
       var ef = $('#e-find'), eg = $('#e-go');
       if (ef) { var pick = function () { var v = ef.value.trim().toLowerCase(); if (!v) return; var taken = db.entries.filter(function (e) { return e.comp === c.id; }).map(function (e) { return e.participant; }), pool = classPool(c).filter(function (x) { return taken.indexOf(x.id) < 0; });
@@ -600,6 +631,8 @@
         eg.addEventListener('click', pick); ef.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pick(); } }); ef.addEventListener('change', function () { if (/ · .+ · /.test(ef.value)) pick(); }); }
       $$('[data-score]').forEach(function (inp) { inp.addEventListener('change', function () { var e = byId('entries', inp.dataset.score); if (!e) return; var rec = clone(e); delete rec.id; delete rec._pos; rec.score = inp.value === '' ? '' : Number(inp.value); rec.by = me.name; var nextId = (function () { var all = $$('[data-score]'), i = all.indexOf(inp); return document.activeElement && document.activeElement.dataset.score ? document.activeElement.dataset.score : all[i + 1] ? null : null; })();
           store.commit([{ c: 'entries', id: e.id, v: rec }], 'Recorded ' + entrantName(c, e) + (c.entrant === 'zone' ? '' : ' (' + entrantZone(c, e) + ')') + ': ' + (rec.score === '' ? 'cleared' : rec.score) + ' in ' + compLabel(c)).then(function () { render(); if (nextId) { var n = $('[data-score="' + nextId + '"]'); if (n) { n.focus(); n.select(); } } }); }); });
+      $$('[data-tb]').forEach(function (inp) { inp.addEventListener('change', function () { var e = byId('entries', inp.dataset.tb); if (!e) return; var rec = clone(e); delete rec.id; delete rec._pos; rec.tb = inp.value === '' ? '' : Math.max(1, Math.round(Number(inp.value))); rec.by = me.name;
+          say([{ c: 'entries', id: e.id, v: rec }], 'Recorded tie-break place ' + (rec.tb === '' ? 'cleared' : rec.tb) + ' for ' + entrantName(c, e) + ' in ' + compLabel(c)); }); });
       $$('[data-remove]').forEach(function (b) { b.addEventListener('click', function () { var e = byId('entries', b.dataset.remove); confirmBox('Remove this entry?', esc(entrantName(c, e)) + ' is taken out of ' + esc(compLabel(c)) + '.', 'Remove', function () { say([{ c: 'entries', id: e.id, v: null }], 'Removed ' + entrantName(c, e) + ' from ' + compLabel(c)); }); }); });
     }
     if (p[0] === 'leaderboard') { $$('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { lb.tab = b.dataset.lb; render(); }); }); $('#lb-print').addEventListener('click', function () { window.print(); }); }

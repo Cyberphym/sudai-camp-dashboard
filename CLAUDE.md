@@ -6,7 +6,7 @@ Web dashboard for the SUDAI Youth-wing 36th Islamic Training Course camp (24 Dec
 
 - **Schedule** with an activity log per item (held / not held / rescheduled, headcount, actual times, notes).
 - **Participants**: every registered camp delegate. CSV import, paste import, add by hand. Fields: `no` (C001…), `name`, `gender`, `zone`, `cls` (class), `category`, `house`, `phone`, `reg` (registration number).
-- **Competitions**, all between zones. `type`: Qur'an, Quiz, Sport, Class exam, Other. `entrant`: `participant` (named zone representatives) or `zone` (team). `rank`: `high`, `low`, `manual`, `top3` (class exams: only the top three students are entered), `knockout` (random single-elimination bracket, penalties on a level score, third-place match for bronze).
+- **Competitions**, all between zones. `type`: Qur'an, Quiz, Sport, Class exam, Other. `entrant`: `participant` (named zone representatives) or `zone` (team). `rank`: `high`, `low`, `manual`, `top3` (class exams: only the top three students are entered), `knockout` (random single-elimination bracket, penalties on a level score, third-place match for bronze). Knockout options: `medals: 'champion'` (gold to the winner only, no third-place match: football, volleyball), `unit: 'sets'|'games'` (no level scores, no penalties), `squadMax` (most players on a team list; 1 for table tennis). Participant competitions: `perZone` (most representatives per zone), and entries on the same score can carry a tie-break place `tb` (1 beats 2).
 - **Medal table**: 1st/2nd/3rd in each completed competition give the zone gold/silver/bronze. Zones are ranked by gold, then silver, then bronze. No points.
 - **Public page** at `/live`: read-only medal table, results and schedule, refreshing itself.
 
@@ -23,7 +23,7 @@ No dependencies and no build step. Node 18 or newer.
 
 - `server.js`: HTTP server, static files from `public/`, JSON API, storage (`store`: the data file, or Upstash when configured).
 - `public/camp.js`: the whole front end (hash routes, views, bind functions). `public/camp.css`: styles. `public/index.html`: admin app. `public/live.html`: same script with `window.CAMP_PUBLIC = true`.
-- `public/seed.js`: starting data (timetable, 49 zones, 10 classes, 20 competitions). `settings.seedVersion` plus `upgradeSeed()` (in both `server.js` and `camp.js`) add newly seeded items to existing data without touching competitions that already have entries. Bump `seedVersion` when the seed changes.
+- `public/seed.js`: starting data (timetable, 49 zones, 10 classes, 21 competitions; the sports follow the Sports Department proposal of 3 Dec 2026). `settings.seedVersion` plus `upgradeSeed()` (in both `server.js` and `camp.js`) add newly seeded items to existing data, fill in new rule fields and empty notes on competitions not yet started, and take out dropped ones (sisters' table tennis, `c7`) if unused, without touching competitions that already have entries. Bump `seedVersion` when the seed changes.
 - `test/smoke.js`: endpoint checks, restarts in both storage modes (Upstash played by a stand-in server), and refusal to start on unreadable data.
 - `render.yaml`: Render Blueprint for the free hosting set-up.
 
@@ -67,7 +67,7 @@ The live data is real camp data: never test by writing to the live site without 
 - One shared access code; no per-officer accounts or roles.
 - No live link to the website's registration database; the registration number is stored from the CSV only.
 - Another database (SQLite, Postgres) would be another `store` in `server.js` with `read`, `write` and `backup`; the front end only uses the API above.
-- Open product questions: bronze by third-place match vs both semi-final losers; whether one zone may take two medals in one competition; modalities for Table Tennis, Skipping, Spelling Bee, Paper Presentation.
+- Open product questions: whether one zone may take two medals in one competition; modalities for Qur'an, Quiz, Spelling Bee, Paper Presentation and class exams (questions sent to the camp chairman). The sports proposal awaits committee approval; its match timetable (26–31 Dec, 2:00–3:45pm) is not on the schedule.
 
 ## Conventions
 

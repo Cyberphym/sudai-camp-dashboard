@@ -101,12 +101,18 @@ function backup(force) {
 let db;
 
 function upgradeSeed(db, SEED) {
-  /* adds competitions that were put into the starting list after this data was first created */
+  /* adds competitions that were put into the starting list after this data was first created, brings the untouched
+     ones up to date, and takes out untouched ones that were dropped from the list (sisters' table tennis, c7) */
   if ((db.settings.seedVersion || 1) >= (SEED.settings.seedVersion || 1)) return false;
+  var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
+  db.competitions = db.competitions.filter(function (c) { return ['c7'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
   SEED.competitions.forEach(function (sc) {
     var cur = db.competitions.filter(function (c) { return c.id === sc.id; })[0];
-    if (!cur) db.competitions.push(JSON.parse(JSON.stringify(sc)));
-    else if (!db.entries.some(function (e) { return e.comp === sc.id; }) && !cur.bracket && cur.status === 'Upcoming') { cur.name = sc.name; cur.type = sc.type; cur.category = sc.category; cur.entrant = sc.entrant; cur.rank = sc.rank; }
+    if (!cur) { db.competitions.push(JSON.parse(JSON.stringify(sc))); return; }
+    if (!fresh(cur)) return;
+    if (!used(cur)) { cur.name = sc.name; cur.type = sc.type; cur.category = sc.category; cur.entrant = sc.entrant; cur.rank = sc.rank; }
+    ['medals', 'unit', 'squadMax', 'perZone'].forEach(function (k) { if (sc[k] != null && cur[k] == null) cur[k] = sc[k]; });
+    if (!cur.notes && sc.notes) cur.notes = sc.notes;
   });
   if (!db.settings.classes) db.settings.classes = SEED.settings.classes.slice();
   db.settings.seedVersion = SEED.settings.seedVersion; return true;

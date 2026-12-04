@@ -31,7 +31,7 @@ Opening `public/index.html` directly, without the server, also works, but then t
 - **Competitions:** every competition is between zones. Types: Qur'an, Quiz, Sport, Class exam, Other. A zone enters either named representatives or a team. The winner is decided by highest score, lowest result (a race time), positions entered directly, a knockout bracket, or, for class exams, by entering only the top three students. The four on the timetable are set up; add sports and class exams as needed.
 - **Leaderboard:** a medal table. 1st, 2nd and 3rd in each completed competition earn the zone a gold, silver and bronze; zones are ranked by gold, then silver, then bronze. Also shown by house (if used) and by individual.
 
-## Knockout competitions (football)
+## Knockout competitions (football, volleyball, table tennis)
 
 Set "How the winner is decided" to **Knockout**. Then:
 
@@ -39,6 +39,10 @@ Set "How the winner is decided" to **Knockout**. Then:
 2. When every zone is in, press **Generate fixtures** and confirm. The draw is random; if the number of teams is not 2, 4, 8 or 16, some teams get a bye in the first round. After the draw, teams cannot be added or removed (use "Start the draw again" to redo it).
 3. Select a match to enter its score. A level score asks for the penalty shoot-out result. Winners move to the next round on their own.
 4. When every match is played, press **Mark as completed**. Gold goes to the winner of the final, silver to the runner-up, bronze to the winner of the third-place match.
+
+Under **Edit** a knockout can instead give **gold to the champion only**, with no third-place match (football and volleyball), record matches as **sets or games won** (volleyball, table tennis: a match cannot end level, so there are no penalties), and limit how many players a team list may hold (15 for football, 6 for volleyball, 1 for table tennis).
+
+For other competitions, Edit can limit how many representatives each zone enters (one for skipping and the egg/sack race). When two entries have the same score, a **Tie-break place** box appears beside them: after a head-to-head, enter 1 for the winner and 2 for the next.
 
 ## Public page
 
