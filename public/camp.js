@@ -39,9 +39,11 @@
     if (note) { db.activity.unshift({ who: me ? me.name : 'Officer', what: note, when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); }
   }
   function upgradeSeed(db, SEED) {
-    /* adds competitions that were put into the starting list after this data was first created, brings the untouched
+    /* adds competitions (and the sports timetable) that were put into the starting list after this data was first created, brings the untouched
        ones up to date, and takes out untouched ones that were dropped from the list (sisters' table tennis, c7) */
     if ((db.settings.seedVersion || 1) >= (SEED.settings.seedVersion || 1)) return false;
+    /* the sports timetable (items sp01, sp02 ...) arrived with starting list 6; added once, so an item an officer deletes stays deleted */
+    if ((db.settings.seedVersion || 1) < 6) SEED.sessions.forEach(function (ss) { if (/^sp\d/.test(ss.id) && !db.sessions.some(function (x) { return x.id === ss.id; })) db.sessions.push(JSON.parse(JSON.stringify(ss))); });
     var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
     db.competitions = db.competitions.filter(function (c) { return ['c7'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
     SEED.competitions.forEach(function (sc) {

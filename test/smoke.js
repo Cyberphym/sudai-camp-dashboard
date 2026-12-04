@@ -93,6 +93,7 @@ function fakeUpstash() {
     /* data made from an older starting list: the sports set-up is brought up to date without touching used competitions */
     const old = JSON.parse(JSON.stringify(require('../public/seed.js')));
     old.settings.seedVersion = 4; old.competitions = old.competitions.filter((c) => !['c11', 'c12'].includes(c.id));
+    old.sessions = old.sessions.filter((s) => !/^sp/.test(s.id));
     old.competitions.forEach((c) => { delete c.medals; delete c.unit; delete c.squadMax; delete c.perZone; c.notes = ''; });
     old.competitions.push({ id: 'c7', name: 'Table Tennis', type: 'Sport', category: 'Female', entrant: 'zone', rank: 'knockout', status: 'Upcoming', session: '', notes: '' });
     old.competitions.find((c) => c.id === 'c6').notes = 'Kept by an officer';
@@ -103,7 +104,14 @@ function fakeUpstash() {
     check('older data: unused sisters’ table tennis taken out', !comp('c7'));
     check('older data: football gets champion-only medals and a 15-player limit', comp('c5').medals === 'champion' && comp('c5').squadMax === 15 && comp('c5').notes.length > 0);
     check('older data: notes an officer wrote are kept', comp('c6').notes === 'Kept by an officer' && comp('c6').unit === 'games');
+    const sp = up4.sessions.filter((s) => /^sp/.test(s.id));
+    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 6);
+    /* an item an officer deletes after the upgrade does not come back on the next start */
+    await u.call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'delete', ops: [{ c: 'sessions', id: 'sp01', v: null }] });
     await u.stop();
+    const u2 = await start(); running.push(u2);
+    check('a deleted timetable item stays deleted after a restart', !JSON.parse((await u2.call('GET', '/api/state')).body).sessions.some((s) => s.id === 'sp01'));
+    await u2.stop();
     fs.writeFileSync(DATA, '{ this is not json');
     const c = await start(); running.push(c);
     check('damaged data file: server refuses to start', c.exitCode === 1 && /Could not read the camp data/.test(c.output));

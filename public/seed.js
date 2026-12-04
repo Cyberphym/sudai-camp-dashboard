@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 5,
+  "seedVersion": 6,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -1571,6 +1571,286 @@
    "kind": "Logistics",
    "facilitator": "",
    "competition": ""
+  },
+  {
+   "id": "sp01",
+   "date": "2026-12-26",
+   "start": "14:00",
+   "end": "14:20",
+   "title": "Football: round of 16, match 1 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp02",
+   "date": "2026-12-26",
+   "start": "14:00",
+   "end": "15:00",
+   "title": "Table tennis: round of 16 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c6"
+  },
+  {
+   "id": "sp03",
+   "date": "2026-12-26",
+   "start": "14:00",
+   "end": "14:30",
+   "title": "Volleyball: quarter-final 1 (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c11"
+  },
+  {
+   "id": "sp04",
+   "date": "2026-12-26",
+   "start": "14:25",
+   "end": "14:45",
+   "title": "Football: round of 16, match 2 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp05",
+   "date": "2026-12-26",
+   "start": "14:50",
+   "end": "15:10",
+   "title": "Football: round of 16, match 3 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp06",
+   "date": "2026-12-26",
+   "start": "14:50",
+   "end": "15:20",
+   "title": "Volleyball: quarter-final 2 (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c11"
+  },
+  {
+   "id": "sp07",
+   "date": "2026-12-26",
+   "start": "15:15",
+   "end": "15:35",
+   "title": "Football: round of 16, match 4 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp08",
+   "date": "2026-12-27",
+   "start": "14:00",
+   "end": "14:20",
+   "title": "Football: round of 16, match 5 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp09",
+   "date": "2026-12-27",
+   "start": "14:00",
+   "end": "14:30",
+   "title": "Table tennis: quarter-finals (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c6"
+  },
+  {
+   "id": "sp10",
+   "date": "2026-12-27",
+   "start": "14:00",
+   "end": "14:30",
+   "title": "Volleyball: quarter-final 3 (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c11"
+  },
+  {
+   "id": "sp11",
+   "date": "2026-12-27",
+   "start": "14:00",
+   "end": "14:50",
+   "title": "Skipping (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c8"
+  },
+  {
+   "id": "sp12",
+   "date": "2026-12-27",
+   "start": "14:25",
+   "end": "14:45",
+   "title": "Football: round of 16, match 6 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp13",
+   "date": "2026-12-27",
+   "start": "14:50",
+   "end": "15:10",
+   "title": "Football: round of 16, match 7 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp14",
+   "date": "2026-12-27",
+   "start": "14:50",
+   "end": "15:20",
+   "title": "Volleyball: quarter-final 4 (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c11"
+  },
+  {
+   "id": "sp15",
+   "date": "2026-12-27",
+   "start": "15:15",
+   "end": "15:35",
+   "title": "Football: round of 16, match 8 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp16",
+   "date": "2026-12-28",
+   "start": "14:00",
+   "end": "14:20",
+   "title": "Football: quarter-final 1 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp17",
+   "date": "2026-12-28",
+   "start": "14:00",
+   "end": "14:45",
+   "title": "Table tennis: semi-finals and third-place match (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c6"
+  },
+  {
+   "id": "sp18",
+   "date": "2026-12-28",
+   "start": "14:00",
+   "end": "14:30",
+   "title": "Volleyball: semi-final 1 (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c11"
+  },
+  {
+   "id": "sp19",
+   "date": "2026-12-28",
+   "start": "14:25",
+   "end": "14:45",
+   "title": "Football: quarter-final 2 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp20",
+   "date": "2026-12-28",
+   "start": "14:50",
+   "end": "15:10",
+   "title": "Football: quarter-final 3 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp21",
+   "date": "2026-12-28",
+   "start": "14:50",
+   "end": "15:20",
+   "title": "Volleyball: semi-final 2 (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c11"
+  },
+  {
+   "id": "sp22",
+   "date": "2026-12-28",
+   "start": "15:15",
+   "end": "15:35",
+   "title": "Football: quarter-final 4 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp23",
+   "date": "2026-12-29",
+   "start": "14:00",
+   "end": "14:30",
+   "title": "Football: semi-final 1 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp24",
+   "date": "2026-12-29",
+   "start": "14:00",
+   "end": "14:50",
+   "title": "Egg/sack race: heats to final (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c12"
+  },
+  {
+   "id": "sp25",
+   "date": "2026-12-29",
+   "start": "14:40",
+   "end": "15:10",
+   "title": "Football: semi-final 2 (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
+  },
+  {
+   "id": "sp26",
+   "date": "2026-12-30",
+   "start": "14:00",
+   "end": "14:45",
+   "title": "Volleyball final (sisters)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c11"
+  },
+  {
+   "id": "sp27",
+   "date": "2026-12-31",
+   "start": "14:00",
+   "end": "14:20",
+   "title": "Table tennis final (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c6"
+  },
+  {
+   "id": "sp28",
+   "date": "2026-12-31",
+   "start": "14:30",
+   "end": "15:00",
+   "title": "Football final (brothers)",
+   "kind": "Competition",
+   "facilitator": "Sports Department",
+   "competition": "c5"
   }
  ],
  "logs": [],

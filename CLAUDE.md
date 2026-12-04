@@ -23,7 +23,7 @@ No dependencies and no build step. Node 18 or newer.
 
 - `server.js`: HTTP server, static files from `public/`, JSON API, storage (`store`: the data file, or Upstash when configured).
 - `public/camp.js`: the whole front end (hash routes, views, bind functions). `public/camp.css`: styles. `public/index.html`: admin app. `public/live.html`: same script with `window.CAMP_PUBLIC = true`.
-- `public/seed.js`: starting data (timetable, 49 zones, 10 classes, 21 competitions; the sports follow the Sports Department proposal of 3 Dec 2026). `settings.seedVersion` plus `upgradeSeed()` (in both `server.js` and `camp.js`) add newly seeded items to existing data, fill in new rule fields and empty notes on competitions not yet started, and take out dropped ones (sisters' table tennis, `c7`) if unused, without touching competitions that already have entries. Bump `seedVersion` when the seed changes.
+- `public/seed.js`: starting data (timetable, 49 zones, 10 classes, 21 competitions, the sports timetable; the sports follow the Sports Department proposal of 3 Dec 2026). `settings.seedVersion` plus `upgradeSeed()` (in both `server.js` and `camp.js`) add newly seeded items to existing data, fill in new rule fields and empty notes on competitions not yet started, and take out dropped ones (sisters' table tennis, `c7`) if unused, without touching competitions that already have entries. Bump `seedVersion` when the seed changes.
 - `test/smoke.js`: endpoint checks, restarts in both storage modes (Upstash played by a stand-in server), and refusal to start on unreadable data.
 - `render.yaml`: Render Blueprint for the free hosting set-up.
 
@@ -67,7 +67,7 @@ The live data is real camp data: never test by writing to the live site without 
 - One shared access code; no per-officer accounts or roles.
 - No live link to the website's registration database; the registration number is stored from the CSV only.
 - Another database (SQLite, Postgres) would be another `store` in `server.js` with `read`, `write` and `backup`; the front end only uses the API above.
-- Open product questions: whether one zone may take two medals in one competition; modalities for Qur'an, Quiz, Spelling Bee, Paper Presentation and class exams (questions sent to the camp chairman). The sports proposal awaits committee approval; its match timetable (26–31 Dec, 2:00–3:45pm) is not on the schedule.
+- Open product questions: whether one zone may take two medals in one competition; modalities for Qur'an, Quiz, Spelling Bee, Paper Presentation and class exams (questions sent to the camp chairman). The sports proposal awaits committee approval; its match timetable (26–31 Dec, 2:00–3:45pm) is on the schedule as items `sp01`–`sp28` (added once by seed version 6; the 29 and 30 Dec slots clash with Sisters' Circle / Brothers' Triangle and the excursion).
 
 ## Conventions
 
