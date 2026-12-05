@@ -29,7 +29,7 @@ Opening `public/index.html` directly, without the server, also works, but then t
 - **Schedule:** the 36th ITC timetable, day by day. Select an item to log what happened (held / not held / rescheduled, number present, actual times, notes). Signed-in officers can edit items and add new ones.
 - **Participants:** every registered camp delegate. Import the registration list as a CSV file (headings such as Name or First name/Last name, Gender, Zone, Class, Category, House, Phone, Registration number are recognised), paste rows, or add people one by one, including from a competition page. Each gets a camp number (C001, C002 ...).
 - **Competitions:** every competition is between zones. Types: Qur'an, Quiz, Sport, Class exam, Other. A zone enters either named representatives or a team. The winner is decided by highest score, lowest result (a race time), positions entered directly, a knockout bracket, or, for class exams, by entering only the top three students. The four on the timetable are set up; add sports and class exams as needed.
-- **Leaderboard:** a medal table. 1st, 2nd and 3rd in each completed competition earn the zone a gold, silver and bronze; zones are ranked by gold, then silver, then bronze. Also shown by house (if used) and by individual.
+- **Leaderboard:** a medal table. 1st, 2nd and 3rd in each completed competition earn the zone a gold, silver and bronze; zones are ranked by points, where 1 gold is worth 2 silver and 1 silver is worth 2 bronze (gold 4, silver 2, bronze 1). On equal points, the zone with more golds goes first, then more silvers. Also shown by house (if used) and by individual.
 
 ## Knockout competitions (football, volleyball, table tennis)
 
