@@ -78,6 +78,13 @@ function fakeUpstash() {
     const after = await call('POST', '/api/op', delegate('p2', 'Second Delegate', '08022222222'));
     check('saving works after that restore', after.status === 200 && JSON.parse(after.body).activity.length === 1);
 
+    /* removing 20 or more participants at once keeps a copy of the data from just before */
+    const many = Array.from({ length: 22 }, (_, i) => ({ c: 'participants', id: 'm' + i, v: { no: 'C1' + i, name: 'Many ' + i, gender: 'Male', zone: 'Agege' } }));
+    await call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'add many', ops: many });
+    const cleared = await call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'remove all', ops: many.map((o) => ({ c: 'participants', id: o.id, v: null })) });
+    const preCopy = fs.readdirSync(path.join(dir, 'backups')).find((f) => /-before-removal\.json$/.test(f));
+    check('removing many participants saves a copy first', cleared.status === 200 && !JSON.parse(cleared.body).participants.some((p) => /^m\d/.test(p.id)) && !!preCopy && JSON.parse(fs.readFileSync(path.join(dir, 'backups', preCopy), 'utf8')).participants.filter((p) => /^m\d/.test(p.id)).length === 22);
+
     /* keep this last for this server: it locks out 127.0.0.1 */
     let locked = 0;
     for (let i = 0; i < 12 && !locked; i++) if ((await call('POST', '/api/check', { code: 'guess' + i })).status === 429) locked = i + 1;

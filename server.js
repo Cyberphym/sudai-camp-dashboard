@@ -206,6 +206,11 @@ const server = http.createServer(async (req, res) => {
       if (ok === null) return send(res, 429, { error: TOO_MANY });
       if (!ok) return send(res, 403, { error: 'Wrong access code' });
       if (!Array.isArray(body.ops)) return send(res, 400, { error: 'Nothing to save' });
+      /* removing many participants at once (Settings → Remove all participants): keep a separate copy of the data first */
+      if (body.ops.filter((o) => o && o.c === 'participants' && o.v === null).length >= 20) {
+        try { await store.backup(JSON.stringify(db), new Date().toISOString().slice(0, 10) + '-before-removal'); }
+        catch (e) { console.error('Could not save the copy before removal: ' + e.message); return send(res, 503, { error: 'Could not save a safety copy first, so nothing was removed. Try again in a minute.' }); }
+      }
       apply(body.ops, body.by);
       if (body.note) { db.activity.unshift({ who: String(body.by || 'Officer').slice(0, 60), what: String(body.note).slice(0, 200), when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); }
       await settle(save());

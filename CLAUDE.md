@@ -31,6 +31,7 @@ No dependencies and no build step. Node 18 or newer.
 
 - `GET /api/state?v=N` → whole database with `access: 'full'` when the `X-Camp-Code` header (URI-encoded) carries the right code; otherwise `access: 'public'`, with participants' `phone` and `reg` left out (`locked: true` if that device is locked out). `{ same: true }` if the version is unchanged. Clients poll every 4 seconds; signed-in clients send the header and reload with `v=0` on sign-in and sign-out. Any new personal field on participants must be added to `publicView()` in `server.js`.
 - `POST /api/op` `{ code, by, note, ops: [{ c, id, v }] }` → applies upserts (`v` object) or deletes (`v: null`) to `sessions`, `logs`, `participants`, `competitions`, `entries`; `{ settings: {...} }` merges settings. Returns the whole database (`access: 'full'`).
+- An op that deletes 20 or more participants first saves a copy under the backup name `YYYY-MM-DD-before-removal` (file `backups/camp-data-…-before-removal.json` or Upstash key `sudai-camp:data:backup:…-before-removal`), and refuses with 503 if it cannot. Settings → Remove all participants uses this.
 - `POST /api/check` `{ code }`, `POST /api/restore` `{ code, data }`, `GET /healthz` → `{ ok, version, storage: 'file'|'upstash', saved, commit }` (`saved: false` while a write is being retried; `commit` is the deployed commit from Render's `RENDER_GIT_COMMIT`, `null` elsewhere).
 
 ## Environment

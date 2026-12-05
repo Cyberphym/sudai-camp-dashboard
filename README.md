@@ -20,7 +20,7 @@ Keep the server window open and the laptop awake and on power. No internet is ne
 
 ## Where the data lives
 
-Everything is in one file beside the server, `camp-data.json` (the "local database"). The server writes one dated copy per day into `backups/`. Settings → Download backup saves a copy to any device; Settings → Restore loads one back.
+Everything is in one file beside the server, `camp-data.json` (the "local database"). The server writes one dated copy per day into `backups/`. Settings → Download backup saves a copy to any device; Settings → Restore loads one back. Settings → Remove all participants clears the participant list (for example test data before the real import); the server keeps a copy from just before.
 
 Opening `public/index.html` directly, without the server, also works, but then the data stays in that one browser and is not shared.
 
