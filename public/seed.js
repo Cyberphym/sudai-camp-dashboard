@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 6,
+  "seedVersion": 7,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -1902,6 +1902,7 @@
   },
   {
    "id": "c5",
+   "gender": "Male",
    "name": "Football",
    "type": "Sport",
    "category": "Male",
@@ -1916,6 +1917,7 @@
   },
   {
    "id": "c6",
+   "gender": "Male",
    "name": "Table Tennis",
    "type": "Sport",
    "category": "Male",
@@ -1930,6 +1932,7 @@
   },
   {
    "id": "c11",
+   "gender": "Female",
    "name": "Volleyball",
    "type": "Sport",
    "category": "Female",
@@ -1944,6 +1947,7 @@
   },
   {
    "id": "c8",
+   "gender": "Female",
    "name": "Skipping",
    "type": "Sport",
    "category": "Female",
@@ -1956,6 +1960,7 @@
   },
   {
    "id": "c12",
+   "gender": "Female",
    "name": "Egg/Sack Race",
    "type": "Sport",
    "category": "Female",

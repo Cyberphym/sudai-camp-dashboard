@@ -113,7 +113,7 @@ function upgradeSeed(db, SEED) {
     if (!cur) { db.competitions.push(JSON.parse(JSON.stringify(sc))); return; }
     if (!fresh(cur)) return;
     if (!used(cur)) { cur.name = sc.name; cur.type = sc.type; cur.category = sc.category; cur.entrant = sc.entrant; cur.rank = sc.rank; }
-    ['medals', 'unit', 'squadMax', 'perZone'].forEach(function (k) { if (sc[k] != null && cur[k] == null) cur[k] = sc[k]; });
+    ['medals', 'unit', 'squadMax', 'perZone', 'gender'].forEach(function (k) { if (sc[k] != null && cur[k] == null) cur[k] = sc[k]; });
     if (!cur.notes && sc.notes) cur.notes = sc.notes;
   });
   if (!db.settings.classes) db.settings.classes = SEED.settings.classes.slice();

@@ -42,6 +42,10 @@ Set "How the winner is decided" to **Knockout**. Then:
 
 Under **Edit** a knockout can instead give **gold to the champion only**, with no third-place match (football and volleyball), record matches as **sets or games won** (volleyball, table tennis: a match cannot end level, so there are no penalties), and limit how many players a team list may hold (15 for football, 6 for volleyball, 1 for table tennis).
 
+Under **Edit → Who can enter**, a competition can be limited to brothers or sisters, to some participant categories (for example Junior or Senior, once the committee defines them) and to some classes. When an officer adds a representative or a team member who does not fit, the dashboard says why and asks before adding them anyway.
+
+Zone-team competitions such as the quiz also keep each zone's team list: select **Team list** beside the zone.
+
 For other competitions, Edit can limit how many representatives each zone enters (one for skipping and the egg/sack race). When two entries have the same score, a **Tie-break place** box appears beside them: after a head-to-head, enter 1 for the winner and 2 for the next.
 
 ## Public page
