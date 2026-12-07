@@ -70,14 +70,40 @@
   /* ---------------------------------------------------------------- shared bits */
   var ord = C.ord;
   var liveLink = function () { return C.mode() === 'server' ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'live' : 'live.html'; };
+  /* a link that opens Play with the game code filled in */
+  var joinLink = function (pin) { var l = liveLink(); return (/^https?:/.test(l) ? l : location.href.replace(/[^/]*(#.*)?$/, '') + l) + '#/play/' + pin; };
+  function copy(text, done) {
+    var ok = function () { toast(done); }, old = function () {
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      var r = false; try { r = document.execCommand('copy'); } catch (e) {} document.body.removeChild(t);
+      if (r) ok(); else toast('Could not copy. ' + text);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old();
+  }
   var zones = function () { return (C.db().zones || []).map(function (z) { return typeof z === 'string' ? z : z.name; }).filter(Boolean); };
+  /* the top three on steps: 2nd, 1st, 3rd from left to right; players on the same score share a place */
+  var CROWN = '<svg class="gm-pod__crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M6 34L2 8l17 13L32 2l13 19 17-13-4 26z" fill="#f2c94c" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="2.5" r="2.5" fill="#fff4c2"/></svg>';
+  /* how many players stand on the podium: the first three who scored at least one point */
+  var podCount = function (top) { var n = 0; while (n < 3 && top[n] && top[n].score > 0) n++; return n; };
+  function podium(top, opts) {
+    opts = opts || {};
+    var pos = [], i, n = podCount(top);
+    for (i = 0; i < n; i++) pos[i] = i && top[i].score === top[i - 1].score ? pos[i - 1] : i + 1;
+    return '<div class="gm-pod' + (opts.small ? ' gm-pod--sm' : '') + '">' + [1, 0, 2].map(function (i) {
+      var p = i < n ? top[i] : null; if (!p) return '<div class="gm-pod__col gm-pod__col--' + (i + 1) + ' is-empty"><div class="gm-pod__step"></div></div>';
+      var me = opts.me && p.name === opts.me, initials = p.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+      return '<div class="gm-pod__col gm-pod__col--' + (i + 1) + ' gm-pod__col--m' + pos[i] + (me ? ' is-me' : '') + '">' +
+        '<div class="gm-pod__who">' + (pos[i] === 1 ? CROWN : '') + '<span class="gm-pod__face">' + esc(initials) + '</span><b>' + esc(p.name) + (me ? ' <em>(you)</em>' : '') + '</b>' + (p.zone ? '<small>' + esc(p.zone) + '</small>' : '') + '<span class="gm-pod__score">' + p.score + '</span></div>' +
+        '<div class="gm-pod__step"><span>' + pos[i] + '</span><small>' + ['', 'Gold', 'Silver', 'Bronze'][pos[i]] + '</small></div></div>';
+    }).join('') + '</div>';
+  }
   function topList(list, opts) {
     opts = opts || {};
     var rows = list.slice(0, opts.max || list.length), pos = 0;
     return '<ol class="gm-top">' + rows.map(function (p, i) {
       if (i === 0 || p.score !== rows[i - 1].score) pos = i + 1;
       if (i < (opts.from || 0)) return '';
-      return '<li class="' + (pos <= 3 ? 'is-' + pos : '') + (opts.me && p.name === opts.me ? ' is-me' : '') + '"><span class="gm-top__pos">' + pos + '</span><span class="gm-top__name">' + esc(p.name) + (p.zone ? '<small>' + esc(p.zone) + '</small>' : '') + '</span><span class="gm-top__score">' + p.score + '</span></li>';
+      return '<li class="' + (pos <= 3 && p.score > 0 ? 'is-' + pos : '') + (opts.me && p.name === opts.me ? ' is-me' : '') + '"><span class="gm-top__pos">' + pos + '</span><span class="gm-top__name">' + esc(p.name) + (p.zone ? '<small>' + esc(p.zone) + '</small>' : '') + '</span><span class="gm-top__score">' + p.score + '</span></li>';
     }).join('') + '</ol>';
   }
   function answers(v, opts) {
@@ -103,10 +129,13 @@
   C.view.play = function () {
     return '<div class="gm gm--play" id="gm"><p class="gm-wait">Connecting to the game…</p></div>';
   };
+  /* the code from a shared join link (#/play/1234); dropped from the address once the player is in */
+  var linkPin = function () { var m = /^#\/play\/(\d{4})/.exec(location.hash); return m ? m[1] : ''; };
+  var dropLinkPin = function () { if (linkPin() && history.replaceState) history.replaceState(null, '', location.href.replace(/#.*$/, '#/play')); };
   function joinForm(el) {
     var zs = zones();
     el.innerHTML = '<section class="gm-card gm-join"><p class="gm-eyebrow">Virtual games</p><h1>Join the game</h1><p>Enter the code on the screen and your name. You only play for tonight’s game: no account needed.</p>' +
-      '<div class="stack">' + C.fg('Game code', '<input class="input gm-pin" id="gj-pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000">') + C.fg('Your name', C.txt('gj-name', player.name || '', 'text', 'As your friends know you')) +
+      '<div class="stack">' + C.fg('Game code', '<input class="input gm-pin" id="gj-pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" value="' + esc(linkPin()) + '">') + C.fg('Your name', C.txt('gj-name', player.name || '', 'text', 'As your friends know you')) +
       C.fg('Zone', C.sel('gj-zone', zs, player.zone || '', 'Choose your zone')) + '<button class="btn btn--primary gm-go" id="gj-go">Join</button></div></section>';
     var go = function () {
       var pin = $('#gj-pin').value.replace(/\D/g, ''), name = $('#gj-name').value.trim(), zone = $('#gj-zone').value;
@@ -114,7 +143,7 @@
       if (name.length < 2) { $('#gj-name').classList.add('is-invalid'); toast('Enter your name'); return; }
       player = { name: name, zone: zone }; try { localStorage.setItem(PKEY, JSON.stringify(player)); } catch (e) {}
       $('#gj-go').disabled = true;
-      post('join', { pin: pin, name: name, zone: zone, t: mine.t }).then(function (d) { mine = { t: d.t }; keepMine(); st.sig = ''; take(d.view); }, function (e) { $('#gj-go').disabled = false; offline(e); });
+      post('join', { pin: pin, name: name, zone: zone, t: mine.t }).then(function (d) { mine = { t: d.t }; keepMine(); st.sig = ''; dropLinkPin(); take(d.view); }, function (e) { $('#gj-go').disabled = false; offline(e); });
     };
     $('#gj-go').addEventListener('click', go);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.closest('.gm-join')) go(); });
@@ -123,6 +152,9 @@
   var ICON = {
     right: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 25l7 7 15-16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     wrong: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 15l18 18M33 15L15 33" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     time: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 18v8l5 4M20 7h8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'
   };
   var calm = function () { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
@@ -186,14 +218,14 @@
         (right ? '' : '<p class="gm-result__ans">The right answer: <b>' + LETTERS[v.right] + '. ' + esc(v.q.a[v.right]) + '</b></p>') + '<p class="gm-big">' + me.score + ' points</p><p>You are ' + ord(me.rank) + ' of ' + v.players + '.</p>' + autoNext(v) + '</section>' +
         '<section class="gm-card"><p class="gm-eyebrow">Top five</p>' + topList(v.top || [], { me: me.name }) + '</section>';
     } else if (v.phase === 'final') {
-      var podium = me.rank > 0 && me.rank <= 3;
-      out = '<section class="gm-card gm-center gm-end ' + (podium ? 'is-podium' : 'is-off') + '"><p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p>' + (podium ? '<p class="gm-end__medal gm-end__medal--' + me.rank + '">' + ['', 'Gold', 'Silver', 'Bronze'][me.rank] + '</p>' : '') +
-        '<h1>' + (podium ? 'You made the top three!' : 'You finished ' + ord(me.rank)) + '</h1>' + (podium ? '<p>You finished ' + ord(me.rank) + ' of ' + v.players + '.</p>' : '<p>Not on the podium tonight. Try again tomorrow!</p>') + '<p class="gm-big">' + me.score + ' points</p><p>' + me.correct + ' of ' + (v.idx + 1) + ' answers right.</p>' +
+      var onPod = me.score > 0 && me.rank > 0 && me.rank <= 3;
+      out = '<section class="gm-card gm-center gm-end ' + (onPod ? 'is-podium' : 'is-off') + '"><p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p>' + (onPod ? '<p class="gm-end__medal gm-end__medal--' + me.rank + '">' + ['', 'Gold', 'Silver', 'Bronze'][me.rank] + '</p>' : '') +
+        '<h1>' + (onPod ? 'You made the top three!' : me.score ? 'You finished ' + ord(me.rank) : 'No points this time') + '</h1>' + (onPod ? '<p>You finished ' + ord(me.rank) + ' of ' + v.players + '.</p>' : '<p>Not on the podium tonight. Try again tomorrow!</p>') + '<p class="gm-big">' + me.score + ' points</p><p>' + me.correct + ' of ' + (v.idx + 1) + ' answers right.</p>' +
         '<div class="gm-row"><button class="btn btn--primary" id="gp-img">Download leaderboard image</button><button class="btn btn--quiet" id="gp-done">Done</button></div></section>' +
-        '<section class="gm-card"><p class="gm-eyebrow">Top five</p>' + topList(v.top || [], { me: me.name, max: 5 }).replace(/<\/ol>$/, me.rank > 5 ? '<li class="is-me"><span class="gm-top__pos">' + me.rank + '</span><span class="gm-top__name">' + esc(me.name) + (me.zone ? '<small>' + esc(me.zone) + '</small>' : '') + '</span><span class="gm-top__score">' + me.score + '</span></li></ol>' : '</ol>') + '</section>';
+        '<section class="gm-card"><p class="gm-eyebrow">Podium</p>' + podium(v.top || [], { me: me.name, small: 1 }) + ((v.top || []).length > podCount(v.top || []) ? topList(v.top || [], { me: me.name, max: 5, from: podCount(v.top || []) }) : '').replace(/<\/ol>$/, me.rank > 5 ? '<li class="is-me"><span class="gm-top__pos">' + me.rank + '</span><span class="gm-top__name">' + esc(me.name) + (me.zone ? '<small>' + esc(me.zone) + '</small>' : '') + '</span><span class="gm-top__score">' + me.score + '</span></li></ol>' : '</ol>') + '</section>';
     }
     el.innerHTML = out;
-    if (v.phase === 'final' && once('f' + v.game)) { fx(podium ? 'win' : 'lose'); buzz(podium ? [80, 60, 80, 60, 160] : 120); }
+    if (v.phase === 'final' && once('f' + v.game)) { fx(onPod ? 'win' : 'lose'); buzz(onPod ? [80, 60, 80, 60, 160] : 120); }
     var r = $('#gp-ready'); if (r) r.addEventListener('click', function () { r.disabled = true; post('ready', { t: mine.t }).then(take, offline); });
     var lv = $('#gp-leave'); if (lv) lv.addEventListener('click', function (e) { e.preventDefault(); post('leave', { t: mine.t }).then(null, function () {}); mine = {}; keepMine(); st.sig = ''; joinForm(el); });
     $$('[data-ans]', el).forEach(function (b) { b.addEventListener('click', function () {
@@ -231,7 +263,9 @@
     var stage = '', ctl = '';
     if (v.phase === 'lobby') {
       var list = v.list || [];
-      stage = '<div class="gm-lobby"><div class="gm-joinat"><p>Join at <b>' + esc(liveLink().replace(/^https?:\/\//, '')) + '</b> → Play</p><p class="gm-eyebrow">Game code</p><p class="gm-code">' + esc(v.pin) + '</p><p>' + esc(v.category) + ' · ' + v.total + ' questions</p></div>' +
+      stage = '<div class="gm-lobby"><div class="gm-joinat"><p>Join at <b>' + esc(liveLink().replace(/^https?:\/\//, '')) + '</b> → Play</p><p class="gm-eyebrow">Game code</p><p class="gm-code">' + esc(v.pin) + '</p>' +
+        '<div class="gm-share"><button class="gm-share__b" data-copy="code">' + ICON.copy + '<span>Copy code</span></button><button class="gm-share__b" data-copy="link">' + ICON.link + '<span>Copy link</span></button>' + (navigator.share ? '<button class="gm-share__b" data-share>' + ICON.share + '<span>Share</span></button>' : '') + '</div>' +
+        '<p>' + esc(v.category) + ' · ' + v.total + ' questions</p></div>' +
         '<div class="gm-players"><p class="gm-eyebrow">' + v.players + ' joined · ' + v.ready + ' ready</p><ul>' + list.map(function (p) { return '<li class="' + (p.ready ? 'is-ready' : '') + '" data-pl="' + esc(p.id) + '" title="Select to remove">' + esc(p.name) + (p.zone ? ' <small>' + esc(p.zone) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (list.length ? '' : '<p>Waiting for players…</p>') + '</div></div>';
       ctl = '<button class="btn btn--primary" data-h="start"' + (v.players ? '' : ' disabled') + '>Start the game</button><button class="btn btn--quiet" data-h="end" data-confirm="Cancel this game? Everyone who joined is sent back.">Cancel game</button>';
     } else if (v.phase === 'countdown') {
@@ -244,12 +278,19 @@
       ctl += '<button class="btn btn--quiet" data-h="end" data-confirm="End the game now? The leaderboard so far becomes the final result.">End game</button>';
     } else {
       var top = v.top || [];
-      stage = '<p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p><div class="gm-podium">' + [1, 0, 2].map(function (i) { var p = top[i]; return p ? '<div class="gm-podium__s gm-podium__s--' + (i + 1) + '"><b>' + esc(p.name) + '</b><small>' + esc(p.zone || '') + '</small><span>' + p.score + '</span><i>' + ord(i + 1) + '</i></div>' : ''; }).join('') + '</div>' + topList(top, { from: 3, max: 50 });
+      stage = '<p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p>' + podium(top) + (top.length > podCount(top) ? '<div class="gm-reveal-top">' + topList(top, { from: podCount(top), max: 50 }) + '</div>' : '');
       ctl = '<button class="btn btn--primary" id="gh-img">Download leaderboard image</button><button class="btn btn--quiet" data-h="close">Close game</button>';
     }
     if (v.phase === 'final' && once('h' + v.game)) fx('win');
     el.innerHTML = '<div class="gm-stage" id="gm-stage">' + stage + '</div><div class="gm-ctl">' + ctl + '<button class="btn btn--quiet" id="gh-full">Full screen</button></div>';
     $$('[data-h]', el).forEach(function (b) { b.addEventListener('click', function () { var a = b.dataset.h; if (b.dataset.confirm) C.confirmBox('Are you sure?', b.dataset.confirm, a === 'end' && v.phase === 'lobby' ? 'Cancel game' : 'End game', function () { host(a); }); else host(a); }); });
+    var invite = function () { return 'Join tonight\u2019s SUDAI Youth-wing virtual game (' + v.category + '). Game code: ' + v.pin + '. Open ' + joinLink(v.pin) + ' on your phone.'; };
+    $$('[data-copy]', el).forEach(function (b) { b.addEventListener('click', function () {
+      var what = b.dataset.copy; copy(what === 'code' ? String(v.pin) : joinLink(v.pin), what === 'code' ? 'Game code copied' : 'Join link copied: it opens the game with the code filled in');
+    }); });
+    $$('[data-share]', el).forEach(function (b) { b.addEventListener('click', function () {
+      navigator.share({ title: 'SUDAI virtual game', text: invite().replace(/ Open .*$/, ''), url: joinLink(v.pin) }).then(null, function (e) { if (!e || e.name !== 'AbortError') copy(invite(), 'Invitation copied'); });
+    }); });
     $$('[data-pl]', el).forEach(function (li) { li.addEventListener('click', function () { C.confirmBox('Remove this player?', esc(li.textContent) + ' is taken out of the game.', 'Remove', function () { host('remove', { player: li.dataset.pl }); }); }); });
     var im = $('#gh-img'); if (im) im.addEventListener('click', function () { boardImage({ category: v.category, date: new Date().toISOString(), questions: v.idx + 1, players: v.top || [] }); });
     $('#gh-full').addEventListener('click', function () { var s = $('#gm'); var f = s.requestFullscreen || s.webkitRequestFullscreen; if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else if (f) f.call(s); });
