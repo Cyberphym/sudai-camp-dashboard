@@ -220,6 +220,8 @@
   var compLabel = function (c) { return c.name + (!c.category ? '' : /\(/.test(c.category) ? ': ' + c.category : ' (' + c.category + ')'); };
   var KINDS = ['Session', 'Lecture', 'Class', 'Competition', 'Activity', 'Ceremony', 'Prayer', 'Meal', 'Routine', 'Logistics', 'CBS'];
   var minor = function (s) { return /Prayer|Meal|Routine/.test(s.kind); };
+  /* a sports match: linked to a Sport competition, or run by the Sports Department */
+  var isSport = function (s) { var c = s.competition && byId('competitions', s.competition); return (c && c.type === 'Sport') || s.facilitator === 'Sports Department'; };
 
   function sessionRow(s) {
     var l = logOf(s.id), now = isNow(s);
@@ -244,11 +246,11 @@
       '<section class="card"><div class="card__head"><h2>Recent activity</h2></div>' + (db.activity.length ? '<ul class="rowlist">' + db.activity.slice(0, 7).map(function (a) { return '<li><div class="rowlist__main"><span class="rowlist__title" style="white-space:normal">' + esc(a.what) + '</span><span class="rowlist__meta">' + esc(a.who) + ' · ' + fmtWhen(a.when) + '</span></div></li>'; }).join('') + '</ul>' : '<div class="empty"><b>Nothing logged yet</b>Changes made by officers are listed here.</div>') + '</section></div></div>';
   };
 
-  var sched = { all: false, cbs: true };
+  var sched = { all: false, cbs: true, sport: true };
   view.schedule = function (date) {
-    var day = dayOf(date) || dayOf(today()) || db.days[0], list = sessionsOn(day.date), shown = list.filter(function (s) { return (sched.all || !minor(s)) && (sched.cbs || s.kind !== 'CBS'); });
+    var day = dayOf(date) || dayOf(today()) || db.days[0], list = sessionsOn(day.date), shown = list.filter(function (s) { return (sched.all || !minor(s)) && (sched.cbs || s.kind !== 'CBS') && (sched.sport || !isSport(s)); });
     var logged = list.filter(function (s) { var l = logOf(s.id); return l && l.status; }).length;
-    return head('Schedule', esc(day.label), list.length + ' items · ' + logged + ' logged. Select an item to record what happened.', '<label class="switch"><input type="checkbox" id="showall"' + (sched.all ? ' checked' : '') + '><i></i><span>Show prayers, meals and routine</span></label><label class="switch"><input type="checkbox" id="showcbs"' + (sched.cbs ? ' checked' : '') + '><i></i><span>Show CBS programs</span></label>' + (canEdit() ? '<button class="btn btn--primary" id="add-session">' + icon('plus') + 'Add item</button>' : '')) +
+    return head('Schedule', esc(day.label), list.length + ' items · ' + logged + ' logged. Select an item to record what happened.', '<label class="switch"><input type="checkbox" id="showall"' + (sched.all ? ' checked' : '') + '><i></i><span>Show prayers, meals and routine</span></label><label class="switch"><input type="checkbox" id="showcbs"' + (sched.cbs ? ' checked' : '') + '><i></i><span>Show CBS programs</span></label><label class="switch"><input type="checkbox" id="showsport"' + (sched.sport ? ' checked' : '') + '><i></i><span>Show sports matches</span></label>' + (canEdit() ? '<button class="btn btn--primary" id="add-session">' + icon('plus') + 'Add item</button>' : '')) +
       '<div class="tabs">' + db.days.map(function (d) { return '<a class="tab' + (d.date === day.date ? ' is-active' : '') + '" href="#/schedule/' + d.date + '">' + esc(d.label) + (d.date === today() ? ' · Today' : '') + '</a>'; }).join('') + '</div>' +
       '<section class="card"><ul class="rowlist rowlist--click">' + (shown.map(sessionRow).join('') || '<li><div class="rowlist__main"><span class="rowlist__meta">Nothing scheduled.</span></div></li>') + '</ul></section>';
   };
@@ -637,6 +639,7 @@
     if (p[0] === 'schedule') {
       $('#showall').addEventListener('change', function (e) { sched.all = e.target.checked; render(); });
       $('#showcbs').addEventListener('change', function (e) { sched.cbs = e.target.checked; render(); });
+      $('#showsport').addEventListener('change', function (e) { sched.sport = e.target.checked; render(); });
       var as = $('#add-session'); if (as) as.addEventListener('click', function () { var d = dayOf(p[1]) || dayOf(today()) || db.days[0]; sessionModal({ id: uid('s'), title: '', date: d.date, kind: 'Session', start: '', end: '', facilitator: '' }, true); });
     }
     if (p[0] === 'participants') {
