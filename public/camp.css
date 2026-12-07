@@ -533,3 +533,28 @@ button.gm-ans__b.is-mine.is-miss { background: rgba(230,40,75,.6); }
 .gm-fb--bar .gm-fb__wait { margin-top: 2px; }
 body.is-play .gm-fill .gm-fb--bar { flex: none; }
 body.is-play .gm-fb--bar .gm-fb__icon { width: 46px; height: 46px; } body.is-play .gm-fb--bar .gm-fb__icon svg { width: 32px; height: 32px; } body.is-play .gm-fb--bar .gm-fb__h { font-size: 22px; }
+
+/* the join QR code on the officer's lobby screen */
+.gm-qr { display: inline-block; padding: 10px; border-radius: 12px; background: var(--white); box-shadow: 0 8px 24px rgba(10,20,60,.35); line-height: 0; }
+.gm-qr svg { display: block; width: clamp(170px, 20vw, 280px); height: auto; }
+.gm-qr__cap { margin: 10px 0 4px; font: 800 18px/1.2 var(--head); letter-spacing: .04em; }
+
+/* sound on/off for the virtual games: in the page header beside "Live", and beside the officer's controls */
+.gm-mute { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; margin-right: 10px; border: 1px solid var(--grey-400); border-radius: 999px; background: transparent; color: var(--navy-800); font: 700 13px/1 var(--head); cursor: pointer; flex: none; }
+.gm-mute svg { width: 20px; height: 20px; flex: none; }
+.gm-mute:hover { background: rgba(20,20,34,.06); }
+.gm-mute.is-off { color: var(--grey-600); }
+.pub__top .gm-mute { margin-left: auto; color: var(--white); border-color: rgba(255,255,255,.4); }
+.pub__top .gm-mute:hover { background: rgba(255,255,255,.12); }
+.pub__top .gm-mute.is-off { color: rgba(255,255,255,.6); }
+.pub__top .gm-mute + #net { margin-left: 0; }
+.gm-ctl .gm-mute { height: auto; margin-right: 0; padding: 0 16px; border-radius: 4px; }
+@media (max-width: 640px) { .gm-mute--head { width: 36px; height: 36px; padding: 0; justify-content: center; margin-right: 8px; } .gm-mute--head span { display: none; } }
+.gm-joinat:has(.gm-qrbox) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 28px; align-items: center; }
+.gm-qrbox { text-align: center; }
+.gm-codebox .gm-code { margin-bottom: 8px; }
+.gm-joinat__cat { margin-top: 8px; opacity: .85; font-size: 17px; }
+@media (max-width: 1100px) { .gm-joinat:has(.gm-qrbox) { grid-template-columns: 1fr; } }
+.gm-lobby:has(.gm-qrbox) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.gm-codebox .gm-code { font-size: clamp(56px, 6vw, 124px); letter-spacing: .08em; }
+@media (max-width: 760px) { .gm-lobby:has(.gm-qrbox) { grid-template-columns: 1fr; } }

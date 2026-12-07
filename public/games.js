@@ -17,6 +17,100 @@
   var keepMine = function () { try { localStorage.setItem(TKEY, JSON.stringify(mine)); } catch (e) {} };
   var player = (function () { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } })();   /* last name and zone, to fill in next time */
 
+  /* ---------------------------------------------------------------- sound
+     Made in the browser with the Web Audio API, no sound files. No music or instruments: short tones, a soft clock tick
+     while a question is open, and a quiet wind-like background in the lobby and between questions. The mute button
+     (in the header, and beside the officer's controls) is remembered on this device. */
+  var SKEY = 'sudai-game-sound';
+  var muted = (function () { try { return localStorage.getItem(SKEY) === 'off'; } catch (e) { return false; } })();
+  var AC = null, master = null, wind = null;
+  function ctx() {
+    if (!AC) {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+      try { AC = new A(); master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination); } catch (e) { return null; }
+      /* sound is allowed a moment after the first tap: start the background then */
+      AC.onstatechange = function () { if (AC.state === 'running') cue(null, st.v); };
+    }
+    if (AC.state === 'suspended' && AC.resume) AC.resume();
+    return AC;
+  }
+  /* browsers only allow sound after the person has touched the page */
+  ['pointerdown', 'touchend', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (st.route) ctx(); }, true); });
+  var live = function () { return !muted && AC && AC.state === 'running' ? AC : null; };
+  function tone(f, d, o) {
+    o = o || {}; var c = live(); if (!c) return;
+    var t = c.currentTime + (o.at || 0), osc = c.createOscillator(), g = c.createGain();
+    osc.type = o.type || 'sine'; osc.frequency.setValueAtTime(f, t); if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol || 0.2, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    osc.connect(g); g.connect(master); osc.start(t); osc.stop(t + d + 0.05);
+  }
+  function noiseBuf(c, secs) { var b = c.createBuffer(1, Math.floor(c.sampleRate * secs), c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+  function whoosh(d, o) {
+    o = o || {}; var c = live(); if (!c) return;
+    var t = c.currentTime + (o.at || 0), src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = noiseBuf(c, d + 0.1); f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(o.f1 || 400, t); f.frequency.exponentialRampToValueAtTime(o.f2 || 3000, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol || 0.1, t + d * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    src.connect(f); f.connect(g); g.connect(master); src.start(t); src.stop(t + d + 0.1);
+  }
+  var sfx = {
+    count: function () { tone(740, 0.12, { vol: 0.18 }); },
+    go: function () { tone(988, 0.16, { vol: 0.2 }); tone(1480, 0.24, { at: 0.08, vol: 0.14 }); },
+    clock: function (last) { tone(last ? 1500 : 1200, 0.035, { type: 'triangle', vol: last ? 0.12 : 0.05 }); },
+    tap: function () { tone(420, 0.08, { to: 700, vol: 0.15 }); },
+    right: function () { tone(880, 0.14, { vol: 0.2 }); tone(1318, 0.3, { at: 0.11, vol: 0.2 }); },
+    wrong: function () { tone(240, 0.32, { to: 150, type: 'triangle', vol: 0.22 }); },
+    timeUp: function () { tone(330, 0.28, { to: 220, type: 'triangle', vol: 0.15 }); },
+    reveal: function () { whoosh(0.4, { f1: 400, f2: 3000, vol: 0.12 }); tone(1047, 0.4, { at: 0.25, vol: 0.15 }); },
+    join: function () { tone(660, 0.07, { vol: 0.1 }); tone(990, 0.09, { at: 0.06, vol: 0.1 }); },
+    win: function () { [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, 0.24, { at: i * 0.11, vol: 0.18 }); }); whoosh(0.7, { at: 0.4, f1: 5000, f2: 9000, vol: 0.05 }); },
+    lose: function () { tone(392, 0.26, { type: 'triangle', vol: 0.14 }); tone(311, 0.5, { at: 0.22, type: 'triangle', vol: 0.12 }); }
+  };
+  /* the quiet background: soft noise through a slowly moving low-pass filter, like wind */
+  function ambient(on) {
+    if (!(on && live())) {
+      if (wind) { var w = wind; wind = null; try { w.g.gain.setTargetAtTime(0.0001, AC.currentTime, 0.4); setTimeout(function () { try { w.src.stop(); w.lfo.stop(); } catch (e) {} }, 1500); } catch (e) {} }
+      return;
+    }
+    if (wind) return;
+    var c = AC, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+    src.buffer = noiseBuf(c, 4); src.loop = true; f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 0.8;
+    lfo.frequency.value = 0.08; lg.gain.value = 220; lfo.connect(lg); lg.connect(f.frequency);
+    g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.setTargetAtTime(0.05, c.currentTime, 1.2);
+    src.connect(f); f.connect(g); g.connect(master); src.start(); lfo.start();
+    wind = { src: src, g: g, lfo: lfo };
+  }
+  var SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>';
+  function muteBtn(extra) {
+    return '<button type="button" class="gm-mute' + (extra ? ' ' + extra : '') + (muted ? ' is-off' : '') + '" aria-pressed="' + muted + '" title="' + (muted ? 'Sound is off: select to turn it on' : 'Sound is on: select to mute') + '">' +
+      SPK + (muted ? '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') +
+      '</svg><span>' + (muted ? 'Sound off' : 'Sound on') + '</span></button>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.gm-mute'); if (!b) return;
+    muted = !muted; try { localStorage.setItem(SKEY, muted ? 'off' : 'on'); } catch (x) {}
+    $$('.gm-mute').forEach(function (x) { x.outerHTML = muteBtn(x.classList.contains('gm-mute--ctl') ? 'gm-mute--ctl' : 'gm-mute--head'); });
+    if (muted) ambient(false); else { ctx(); setTimeout(function () { sfx.tap(); cue(null, st.v); }, 60); }
+  });
+  /* the mute button in the page header, beside "Live", on the game pages only */
+  function headMute(on) {
+    var old = $('.gm-mute--head'); if (old) old.parentNode.removeChild(old);
+    if (!on) return;
+    var net = $('#net'), wrap = document.createElement('div'); wrap.innerHTML = muteBtn('gm-mute--head');
+    if (net) net.parentNode.insertBefore(wrap.firstChild, net); else { var h = $('header'); if (h) h.appendChild(wrap.firstChild); }
+  }
+  /* what to play when a new answer comes from the server */
+  function cue(prev, v) {
+    if (!v || !v.game || !st.route) { ambient(false); return; }
+    ambient(v.phase === 'lobby' || v.phase === 'reveal');
+    if (!prev || prev.game !== v.game) return;
+    var moved = prev.phase !== v.phase || prev.idx !== v.idx, host = st.route === 'games';
+    if (moved) st.lastSec = null;
+    if (moved && v.phase === 'question') sfx.go();
+    if (moved && v.phase === 'reveal') { if (host) sfx.reveal(); else if (v.me && v.me.answer == null) sfx.timeUp(); }
+    if (!host && v.me && v.me.got != null && !(prev.me && prev.me.got != null && prev.idx === v.idx)) (v.me.got ? sfx.right : sfx.wrong)();
+    if (host && v.phase === 'lobby' && prev.phase === 'lobby' && v.players > prev.players) sfx.join();
+  }
+
   /* ---------------------------------------------------------------- talking to the server */
   var hostHeader = function () { var me = C.me(); return me && me.code ? { 'X-Camp-Code': encodeURIComponent(me.code) } : {}; };
   function get(host) {
@@ -38,7 +132,8 @@
   /* a new answer from the server; draws again only when something changed */
   function take(v) {
     if (!v || v.same) { tickTimer(); return; }
-    st.v = v; st.at = Date.now();
+    var prev = st.v; st.v = v; st.at = Date.now();
+    cue(prev, v);
     if (v.gone && mine.t) { mine = {}; keepMine(); }
     var sig = JSON.stringify(v, function (k, x) { return k === 'left' ? undefined : x; });
     if (sig === st.sig) { tickTimer(); return; }
@@ -58,6 +153,9 @@
     var v = st.v; if (!v || !v.left) return;
     var ms = leftMs(), n = $('#gm-secs'), bar = $('#gm-bar');
     if (n) n.textContent = Math.ceil(ms / 1000);
+    /* a tick for each second: 3, 2, 1 before a question, then a soft clock while it is open (louder in the last five seconds) */
+    var sec = Math.ceil(ms / 1000);
+    if (sec !== st.lastSec) { st.lastSec = sec; if (v.phase === 'countdown' && sec >= 1 && sec <= 3) sfx.count(); else if (v.phase === 'question' && sec > 0 && sec < v.seconds) sfx.clock(sec <= 5); }
     if (bar && v.phase === 'question') bar.style.width = (100 * ms / (v.seconds * 1000)) + '%';
     /* the countdown or the answer pause has run out here: ask the server straight away rather than at the next poll */
     if (ms === 0 && v.phase !== 'question' && st.go && Date.now() - st.at > 300) st.go();
@@ -224,11 +322,11 @@
         '<section class="gm-card"><p class="gm-eyebrow">Podium</p>' + podium(v.top || [], { me: me.name, small: 1 }) + ((v.top || []).length > podCount(v.top || []) ? topList(v.top || [], { me: me.name, max: 5, from: podCount(v.top || []) }) : '').replace(/<\/ol>$/, me.rank > 5 ? '<li class="is-me"><span class="gm-top__pos">' + me.rank + '</span><span class="gm-top__name">' + esc(me.name) + (me.zone ? '<small>' + esc(me.zone) + '</small>' : '') + '</span><span class="gm-top__score">' + me.score + '</span></li></ol>' : '</ol>') + '</section>';
     }
     el.innerHTML = out;
-    if (v.phase === 'final' && once('f' + v.game)) { fx(onPod ? 'win' : 'lose'); buzz(onPod ? [80, 60, 80, 60, 160] : 120); }
+    if (v.phase === 'final' && once('f' + v.game)) { fx(onPod ? 'win' : 'lose'); (onPod ? sfx.win : sfx.lose)(); buzz(onPod ? [80, 60, 80, 60, 160] : 120); }
     var r = $('#gp-ready'); if (r) r.addEventListener('click', function () { r.disabled = true; post('ready', { t: mine.t }).then(take, offline); });
     var lv = $('#gp-leave'); if (lv) lv.addEventListener('click', function (e) { e.preventDefault(); post('leave', { t: mine.t }).then(null, function () {}); mine = {}; keepMine(); st.sig = ''; joinForm(el); });
     $$('[data-ans]', el).forEach(function (b) { b.addEventListener('click', function () {
-      var c = Number(b.dataset.ans); $$('[data-ans]', el).forEach(function (x) { x.disabled = true; }); b.classList.add('is-mine');
+      sfx.tap(); var c = Number(b.dataset.ans); $$('[data-ans]', el).forEach(function (x) { x.disabled = true; }); b.classList.add('is-mine');
       post('answer', { t: mine.t, idx: v.idx, c: c }).then(take, function (e) { if (e && e.view) take(e.view); offline(e); });
     }); });
     var im = $('#gp-img'); if (im) im.addEventListener('click', function () { boardImage({ category: v.category, date: new Date().toISOString(), questions: v.idx + 1, players: v.top || [] }, me.name); });
@@ -262,9 +360,9 @@
     var stage = '', ctl = '';
     if (v.phase === 'lobby') {
       var list = v.list || [];
-      stage = '<div class="gm-lobby"><div class="gm-joinat"><p>Join at <b>' + esc(liveLink().replace(/^https?:\/\//, '')) + '</b> → Play</p><p class="gm-eyebrow">Game code</p><p class="gm-code">' + esc(v.pin) + '</p>' +
+      stage = '<div class="gm-lobby"><div class="gm-joinat">' + (window.CAMP_QR ? '<div class="gm-qrbox"><div class="gm-qr">' + window.CAMP_QR.svg(joinLink(v.pin)) + '</div><p class="gm-qr__cap">Scan to join</p></div>' : '') + '<div class="gm-codebox"><p class="gm-eyebrow">Game code</p><p class="gm-code">' + esc(v.pin) + '</p>' +
         '<div class="gm-share"><button class="gm-share__b" data-copy="code">' + ICON.copy + '<span>Copy code</span></button><button class="gm-share__b" data-copy="link">' + ICON.link + '<span>Copy link</span></button>' + (navigator.share ? '<button class="gm-share__b" data-share>' + ICON.share + '<span>Share</span></button>' : '') + '</div>' +
-        '<p>' + esc(v.category) + ' · ' + v.total + ' questions</p></div>' +
+        '<p>or go to <b>' + esc(liveLink().replace(/^https?:\/\//, '')) + '</b> → Play</p><p class="gm-joinat__cat">' + esc(v.category) + ' · ' + v.total + ' questions</p></div></div>' +
         '<div class="gm-players"><p class="gm-eyebrow">' + v.players + ' joined · ' + v.ready + ' ready</p><ul>' + list.map(function (p) { return '<li class="' + (p.ready ? 'is-ready' : '') + '" data-pl="' + esc(p.id) + '" title="Select to remove">' + esc(p.name) + (p.zone ? ' <small>' + esc(p.zone) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (list.length ? '' : '<p>Waiting for players…</p>') + '</div></div>';
       ctl = '<button class="btn btn--primary" data-h="start"' + (v.players ? '' : ' disabled') + '>Start the game</button><button class="btn btn--quiet" data-h="end" data-confirm="Cancel this game? Everyone who joined is sent back.">Cancel game</button>';
     } else if (v.phase === 'countdown') {
@@ -280,8 +378,8 @@
       stage = '<p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p>' + podium(top) + (top.length > podCount(top) ? '<div class="gm-reveal-top">' + topList(top, { from: podCount(top), max: 50 }) + '</div>' : '');
       ctl = '<button class="btn btn--primary" id="gh-img">Download leaderboard image</button><button class="btn btn--quiet" data-h="close">Close game</button>';
     }
-    if (v.phase === 'final' && once('h' + v.game)) fx('win');
-    el.innerHTML = '<div class="gm-stage" id="gm-stage">' + stage + '</div><div class="gm-ctl">' + ctl + '<button class="btn btn--quiet" id="gh-full">Full screen</button></div>';
+    if (v.phase === 'final' && once('h' + v.game)) { fx('win'); sfx.win(); }
+    el.innerHTML = '<div class="gm-stage" id="gm-stage">' + stage + '</div><div class="gm-ctl">' + ctl + '<button class="btn btn--quiet" id="gh-full">Full screen</button>' + muteBtn('gm-mute--ctl') + '</div>';
     $$('[data-h]', el).forEach(function (b) { b.addEventListener('click', function () { var a = b.dataset.h; if (b.dataset.confirm) C.confirmBox('Are you sure?', b.dataset.confirm, a === 'end' && v.phase === 'lobby' ? 'Cancel game' : 'End game', function () { host(a); }); else host(a); }); });
     var invite = function () { return 'Join tonight\u2019s SUDAI Youth-wing virtual game (' + v.category + '). Game code: ' + v.pin + '. Open ' + joinLink(v.pin) + ' on your phone.'; };
     $$('[data-copy]', el).forEach(function (b) { b.addEventListener('click', function () {
@@ -362,7 +460,8 @@
       var route = p[0] === 'play' ? 'play' : p[0] === 'games' && C.canEdit() ? 'games' : '';
       document.body.classList.toggle('is-play', p[0] === 'play');
       if (p[0] === 'games') bindPast();
-      if (!route) { stopPolling(); return; }
+      headMute(!!route);
+      if (!route) { stopPolling(); ambient(false); return; }
       if (st.route !== route) { st.v = null; st.sig = ''; }
       st.sig = ''; startPolling(route);
       if (st.v) draw();
