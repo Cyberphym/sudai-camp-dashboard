@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 9,
+  "seedVersion": 10,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -2185,7 +2185,11 @@
    "rank": "high",
    "status": "Upcoming",
    "session": "s038",
-   "notes": ""
+   "notes": "Senior: SS 1 to SS 3.",
+   "classes": [
+    "Upper 1 (JSS 3 & SS 1)",
+    "Upper 2 (SS 2 & SS 3)"
+   ]
   },
   {
    "id": "c2",
@@ -2196,7 +2200,15 @@
    "rank": "high",
    "status": "Upcoming",
    "session": "s055",
-   "notes": ""
+   "notes": "Junior: JS 3 and below.",
+   "classes": [
+    "KG",
+    "Lower C (Pry 1 & 2)",
+    "Lower B (Pry 3 & 4)",
+    "Lower A (Pry 5 & 6)",
+    "Middle Class (JSS 1 & 2)",
+    "Upper 1 (JSS 3 & SS 1)"
+   ]
   },
   {
    "id": "c3",
@@ -2207,7 +2219,15 @@
    "rank": "high",
    "status": "Upcoming",
    "session": "s073",
-   "notes": ""
+   "notes": "Junior: JS 3 and below.",
+   "classes": [
+    "KG",
+    "Lower C (Pry 1 & 2)",
+    "Lower B (Pry 3 & 4)",
+    "Lower A (Pry 5 & 6)",
+    "Middle Class (JSS 1 & 2)",
+    "Upper 1 (JSS 3 & SS 1)"
+   ]
   },
   {
    "id": "c4",
@@ -2218,7 +2238,11 @@
    "rank": "high",
    "status": "Upcoming",
    "session": "s091",
-   "notes": ""
+   "notes": "Senior: SS 1 to SS 3.",
+   "classes": [
+    "Upper 1 (JSS 3 & SS 1)",
+    "Upper 2 (SS 2 & SS 3)"
+   ]
   },
   {
    "id": "c5",

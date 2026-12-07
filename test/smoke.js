@@ -146,6 +146,7 @@ function fakeUpstash() {
     old.competitions.forEach((c) => { delete c.medals; delete c.unit; delete c.squadMax; delete c.perZone; delete c.gender; delete c.classes; c.notes = ''; });
     old.competitions.push({ id: 'c7', name: 'Table Tennis', type: 'Sport', category: 'Female', entrant: 'zone', rank: 'knockout', status: 'Upcoming', session: '', notes: '' });
     old.competitions.find((c) => c.id === 'c6').notes = 'Kept by an officer';
+    old.competitions.find((c) => c.id === 'c1').status = 'Completed';
     old.competitions.forEach((c) => { if (c.category === 'Brothers') c.category = 'Male'; if (c.category === 'Sisters') c.category = 'Female'; });
     fs.writeFileSync(DATA, JSON.stringify(old));
     const u = await start(); running.push(u);
@@ -155,10 +156,11 @@ function fakeUpstash() {
     check('older data: football gets champion-only medals and a 15-player limit', comp('c5').medals === 'champion' && comp('c5').squadMax === 15 && comp('c5').notes.length > 0);
     check('older data: notes an officer wrote are kept', comp('c6').notes === 'Kept by an officer' && comp('c6').unit === 'games');
     const sp = up4.sessions.filter((s) => /^sp/.test(s.id));
-    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 9);
+    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 10);
     const cbs = up4.sessions.filter((s) => /^cbs\d/.test(s.id));
     check('older data: the CBS programs are added, and the unlogged Radio ITC placeholder gives way to them', cbs.length === 36 && cbs.every((s) => s.kind === 'CBS') && !up4.sessions.some((s) => s.id === 's022') && up4.sessions.some((s) => s.id === 's040'));
     check('older data: the sports categories Male and Female read Brothers and Sisters', comp('c5').category === 'Brothers' && comp('c6').category === 'Brothers' && comp('c8').category === 'Sisters' && !up4.competitions.some((c) => /^(Male|Female)$/.test(c.category)));
+    check('older data: Qur’an and Quiz get the Junior and Senior classes, even when already marked completed', comp('c2').classes.includes('KG') && comp('c3').classes.includes('Upper 1 (JSS 3 & SS 1)') && comp('c1').classes.join() === 'Upper 1 (JSS 3 & SS 1),Upper 2 (SS 2 & SS 3)' && comp('c4').notes === 'Senior: SS 1 to SS 3.' && comp('c1').status === 'Completed');
     check("older data: brothers' and sisters' sports get their gender rule", comp("c5").gender === "Male" && comp("c8").gender === "Female" && !comp("c1").gender);
     check('older data: the unused mixed spelling bee gives way to junior and senior, one representative per zone', !comp('c9') && comp('c13').category === 'Junior' && comp('c14').category === 'Senior' && comp('c13').perZone === 1 && comp('c14').classes.includes('Upper 2 (SS 2 & SS 3)'));
     check("older data: class exams KG to Upper 2 split into brothers' and sisters', Dawah and Abaahu/Ummuat stay combined", comp('x01').category === 'KG, Brothers' && comp('x01').gender === 'Male' && comp('x11').gender === 'Female' && comp('x17').classes[0] === 'Upper 2 (SS 2 & SS 3)' && !comp('x08').gender && comp('x08').classes[0] === 'Dawah 1' && up4.competitions.filter((c) => c.type === 'Class exam').length === 17);

@@ -52,6 +52,12 @@
     }
     /* starting list 9 shows gender as brothers and sisters: the sports categories "Male" and "Female" are renamed (a label only, so also where results exist) */
     if ((db.settings.seedVersion || 1) < 9) db.competitions.forEach(function (c) { if (c.category === 'Male') c.category = 'Brothers'; else if (c.category === 'Female') c.category = 'Sisters'; });
+    /* starting list 10 gives the Qur'an and Quiz competitions their Junior (JS 3 and below) or Senior (SS 1 to SS 3) classes: a rule that only
+       warns, so it is added whatever their status, but never over classes an officer has set, nor a note they wrote */
+    if ((db.settings.seedVersion || 1) < 10) ['c1', 'c2', 'c3', 'c4'].forEach(function (id) {
+      var cur = db.competitions.filter(function (c) { return c.id === id; })[0], sc = SEED.competitions.filter(function (c) { return c.id === id; })[0];
+      if (!cur || !sc) return; if (!(cur.classes || []).length) cur.classes = sc.classes.slice(); if (!cur.notes) cur.notes = sc.notes;
+    });
     var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
     db.competitions = db.competitions.filter(function (c) { return ['c7', 'c9'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
     SEED.competitions.forEach(function (sc, i) {
