@@ -111,6 +111,8 @@ function upgradeSeed(db, SEED) {
     SEED.sessions.forEach(function (ss) { if (/^cbs\d/.test(ss.id) && !db.sessions.some(function (x) { return x.id === ss.id; })) db.sessions.push(JSON.parse(JSON.stringify(ss))); });
     db.sessions = db.sessions.filter(function (x) { return !(x.title === 'Radio ITC / Crew session / CBS' && !db.logs.some(function (l) { return l.id === x.id; })); });
   }
+  /* starting list 9 shows gender as brothers and sisters: the sports categories "Male" and "Female" are renamed (a label only, so also where results exist) */
+  if ((db.settings.seedVersion || 1) < 9) db.competitions.forEach(function (c) { if (c.category === 'Male') c.category = 'Brothers'; else if (c.category === 'Female') c.category = 'Sisters'; });
   var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
   db.competitions = db.competitions.filter(function (c) { return ['c7', 'c9'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
   SEED.competitions.forEach(function (sc, i) {
