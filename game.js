@@ -7,13 +7,15 @@
      { "category": "General Islam", "questions": [ { "q": "...", "a": ["right answer", "wrong", "wrong", "wrong"] } ] }
    The first answer is the right one; the game shuffles the answers once per question, the same for everyone.
 
-   Flow: lobby (players join and tap "I'm ready") → question (timer) → reveal (right answer, top five)
-   → next question ... → final (leaderboard). The officer moves the game on; a question closes by itself when
-   time is up or everyone has answered. */
+   Flow: lobby (players join and tap "I'm ready") → countdown (3 seconds) → question (timer) → reveal (right
+   answer, top five) → countdown → next question ... → final (leaderboard). A question closes by itself when time
+   is up or everyone has answered. Two modes:
+     classic  the game moves on by itself: the answer shows for a few seconds, then the next countdown starts
+     host     the officer moves on to the next question */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 
 const QUIZ = path.join(__dirname, 'quiz');
-const MAX_PLAYERS = 300, MIXED = 'mixed';
+const MAX_PLAYERS = 300, MIXED = 'mixed', COUNTDOWN = 3000, SHOW_ANSWER = 5000;
 
 function loadBank() {
   const bank = {};
@@ -64,12 +66,12 @@ module.exports = function (getDb, save) {
   function newPin() { let p; do { p = String(crypto.randomInt(1000, 10000)); } while (G && G.pin === p); return p; }
 
   function create(o) {
-    const count = Math.min(Math.max(Number(o.count) || 15, 3), 50), seconds = Math.min(Math.max(Number(o.seconds) || 20, 10), 90);
+    const count = Math.min(Math.max(Number(o.count) || 15, 3), 50), seconds = Math.min(Math.max(Number(o.seconds) || 15, 10), 90), mode = o.mode === 'host' ? 'host' : 'classic';
     const cats = categories(), cat = cats.filter((c) => c.id === o.category)[0];
     if (!cat) return 'Choose a category';
     const qs = pick(cat.id, count);
     if (!qs) return 'That category has no questions';
-    G = { id: 'g' + Date.now().toString(36), pin: newPin(), category: cat.id, name: cat.name, qs, seconds, idx: -1, phase: 'lobby', deadline: 0, players: new Map(), rev: 1, by: clean(o.by, 60), created: new Date().toISOString(), saved: false };
+    G = { id: 'g' + Date.now().toString(36), pin: newPin(), category: cat.id, name: cat.name, qs, seconds, mode, idx: -1, phase: 'lobby', deadline: 0, players: new Map(), rev: 1, by: clean(o.by, 60), created: new Date().toISOString(), saved: false };
     return null;
   }
 
@@ -78,8 +80,12 @@ module.exports = function (getDb, save) {
   const ranked = () => live().slice().sort((a, b) => b.score - a.score || b.correct - a.correct || a.time - b.time || a.joined - b.joined);
   function rankOf(p) { const r = ranked(); let pos = 0; for (let i = 0; i < r.length; i++) { if (i === 0 || r[i].score !== r[i - 1].score) pos = i + 1; if (r[i] === p) return pos; } return 0; }
 
-  function ask(i) { G.idx = i; G.phase = 'question'; G.deadline = Date.now() + G.seconds * 1000; G.shown = Date.now(); bump(); }
-  function reveal() { if (G.phase !== 'question') return; G.phase = 'reveal'; G.deadline = 0; bump(); }
+  /* a 3-second countdown, then the question */
+  function ask(i) { G.idx = i; G.phase = 'countdown'; G.deadline = Date.now() + COUNTDOWN; bump(); }
+  function show() { G.phase = 'question'; G.shown = Date.now(); G.deadline = G.shown + G.seconds * 1000; bump(); }
+  /* in classic mode the answer stays up for SHOW_ANSWER, then the game moves on by itself */
+  function reveal() { if (G.phase !== 'question') return; G.phase = 'reveal'; G.deadline = G.mode === 'classic' ? Date.now() + SHOW_ANSWER : 0; bump(); }
+  function next() { if (G.idx + 1 < G.qs.length) ask(G.idx + 1); else finish(); }
   function finish() {
     G.phase = 'final'; G.deadline = 0; bump();
     if (G.saved) return;
@@ -92,11 +98,14 @@ module.exports = function (getDb, save) {
     db.version += 1;
     save();
   }
-  /* close a question when time is up or every player has answered */
+  /* moves the game on: countdown → question; a question closes when time is up or every player has answered;
+     in classic mode, the answer → the next countdown */
   function tick() {
-    if (!G || G.phase !== 'question') return;
-    const ps = live();
-    if (Date.now() >= G.deadline || (ps.length && ps.every((p) => p.answers[G.idx]))) reveal();
+    if (!G) return;
+    const now = Date.now();
+    if (G.phase === 'countdown' && now >= G.deadline) show();
+    else if (G.phase === 'question') { const ps = live(); if (now >= G.deadline || (ps.length && ps.every((p) => p.answers[G.idx]))) reveal(); }
+    else if (G.phase === 'reveal' && G.deadline && now >= G.deadline) next();
   }
   setInterval(tick, 250).unref();
 
@@ -105,9 +114,9 @@ module.exports = function (getDb, save) {
     if (!G) return { game: null };
     const q = G.qs[G.idx], ps = live(), showAnswer = G.phase === 'reveal' || G.phase === 'final';
     /* the game code goes only to the host and to players already in: it is shown on the screen in the hall */
-    const v = { game: G.id, rev: G.rev, pin: me || host ? G.pin : undefined, category: G.name, phase: G.phase, idx: G.idx, total: G.qs.length, seconds: G.seconds,
-      left: G.phase === 'question' ? Math.max(0, G.deadline - Date.now()) : 0, players: ps.length, ready: ps.filter((p) => p.ready).length };
-    if (q && G.phase !== 'lobby') {
+    const v = { game: G.id, rev: G.rev, pin: me || host ? G.pin : undefined, category: G.name, phase: G.phase, mode: G.mode, idx: G.idx, total: G.qs.length, seconds: G.seconds,
+      left: G.deadline ? Math.max(0, G.deadline - Date.now()) : 0, players: ps.length, ready: ps.filter((p) => p.ready).length };
+    if (q && G.phase !== 'lobby' && G.phase !== 'countdown') {
       v.q = { text: q.text, a: q.a, cat: q.cat };
       v.answered = ps.filter((p) => p.answers[G.idx]).length;
       if (showAnswer || host) { v.right = q.right; v.counts = [0, 1, 2, 3].map((i) => ps.filter((p) => p.answers[G.idx] && p.answers[G.idx].c === i).length); }
@@ -115,7 +124,7 @@ module.exports = function (getDb, save) {
     if (G.phase === 'reveal' || G.phase === 'final' || host) v.top = ranked().slice(0, G.phase === 'final' || host ? 1000 : 5).map((p) => ({ name: p.name, zone: p.zone, score: p.score, correct: p.correct }));
     if (host) v.list = Array.from(G.players.values()).filter((p) => !p.left).map((p) => ({ id: p.id, name: p.name, zone: p.zone, ready: p.ready, answered: !!(G.idx > -1 && p.answers[G.idx]) }));
     if (me) {
-      const a = G.idx > -1 ? me.answers[G.idx] : null;
+      const a = G.idx > -1 && G.phase !== 'countdown' ? me.answers[G.idx] : null;
       v.me = { name: me.name, zone: me.zone, ready: me.ready, score: me.score, correct: me.correct, rank: rankOf(me), answer: a ? a.c : null, pts: a && showAnswer ? a.pts : null };
     }
     return v;
@@ -135,7 +144,7 @@ module.exports = function (getDb, save) {
       if (host === null) return h.send(res, 429, { error: h.TOO_MANY }), true;
       if (url.searchParams.get('host') && !host) return h.send(res, 403, { error: 'Wrong access code' }), true;
       const me = byToken(url.searchParams.get('t'));
-      if (!host && G && Number(url.searchParams.get('r')) === G.rev && G.phase !== 'question' && me) return h.send(res, 200, { same: true }), true;
+      if (!host && G && Number(url.searchParams.get('r')) === G.rev && !G.deadline && me) return h.send(res, 200, { same: true }), true;
       const v = view(me, host);
       if (host) v.categories = categories();
       if (url.searchParams.get('t') && !me) v.gone = true;   /* this device's player is not in the current game */
@@ -155,8 +164,8 @@ module.exports = function (getDb, save) {
       else if (!G) err = 'There is no game running';
       else if (act === 'start') { if (G.phase !== 'lobby') err = 'The game has already started'; else if (!live().length) err = 'Nobody has joined yet'; else ask(0); }
       else if (act === 'reveal') reveal();
-      else if (act === 'next') { if (G.phase === 'question') reveal(); else if (G.phase === 'reveal') { if (G.idx + 1 < G.qs.length) ask(G.idx + 1); else finish(); } }
-      else if (act === 'end') { if (G.phase === 'lobby') { G = null; } else { reveal(); finish(); } }
+      else if (act === 'next') { if (G.phase === 'question') reveal(); else if (G.phase === 'reveal') next(); else if (G.phase === 'countdown') show(); }
+      else if (act === 'end') { if (G.phase === 'lobby') { G = null; } else { if (G.phase === 'countdown') G.idx -= 1; reveal(); finish(); } }
       else if (act === 'close') G = null;
       else if (act === 'remove') { const pl = Array.from(G.players.values()).filter((x) => x.id === body.player)[0]; if (pl) { pl.left = true; bump(); tick(); } }
       else err = 'Unknown action';

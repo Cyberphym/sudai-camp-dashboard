@@ -47,19 +47,25 @@
   function startPolling(route) {
     st.route = route;
     if (st.poll) return;
-    var go = function () { if (document.hidden || !st.route) return; get(st.route === 'games').then(take, function (e) { if (e && e.error) { stopPolling(); toast(e.error); } }); };
+    var go = st.go = function () { if (document.hidden || !st.route || st.fetching) return; st.fetching = true; get(st.route === 'games').then(function (v) { st.fetching = false; take(v); }, function (e) { st.fetching = false; if (e && e.error) { stopPolling(); toast(e.error); } }); };
     go(); st.poll = setInterval(go, 1000); st.tick = setInterval(tickTimer, 200);
   }
   function stopPolling() { clearInterval(st.poll); clearInterval(st.tick); st.poll = st.tick = null; st.route = ''; st.sig = ''; }
 
   /* seconds left in the question, counted on this device between answers from the server */
-  var leftMs = function () { var v = st.v; return v && v.phase === 'question' ? Math.max(0, v.left - (Date.now() - st.at)) : 0; };
+  var leftMs = function () { var v = st.v; return v && v.left ? Math.max(0, v.left - (Date.now() - st.at)) : 0; };
   function tickTimer() {
-    var v = st.v; if (!v || v.phase !== 'question') return;
+    var v = st.v; if (!v || !v.left) return;
     var ms = leftMs(), n = $('#gm-secs'), bar = $('#gm-bar');
     if (n) n.textContent = Math.ceil(ms / 1000);
-    if (bar) bar.style.width = (100 * ms / (v.seconds * 1000)) + '%';
+    if (bar && v.phase === 'question') bar.style.width = (100 * ms / (v.seconds * 1000)) + '%';
+    /* the countdown or the answer pause has run out here: ask the server straight away rather than at the next poll */
+    if (ms === 0 && v.phase !== 'question' && st.go && Date.now() - st.at > 300) st.go();
   }
+  /* "Question 3 is coming": the 3-second countdown before each question */
+  var countdown = function (v) { return '<div class="gm-count"><p class="gm-eyebrow">' + (v.idx === 0 ? 'Get ready' : 'Next question') + '</p><p class="gm-count__q">Question ' + (v.idx + 1) + ' of ' + v.total + '</p><span id="gm-secs">' + Math.max(1, Math.ceil(leftMs() / 1000)) + '</span></div>'; };
+  /* classic mode moves on by itself after showing the answer */
+  var autoNext = function (v) { return v.mode === 'classic' && v.phase === 'reveal' ? '<p class="gm-note">' + (v.idx + 1 < v.total ? 'Next question' : 'Final results') + ' in <b id="gm-secs">' + Math.ceil(leftMs() / 1000) + '</b></p>' : ''; };
 
   /* ---------------------------------------------------------------- shared bits */
   var ord = C.ord;
@@ -120,18 +126,20 @@
       out = '<section class="gm-card gm-center"><p class="gm-eyebrow">' + esc(v.category) + ' · game ' + esc(v.pin) + '</p><h1>You’re in, ' + esc(me.name) + '!</h1>' + (me.zone ? '<p>' + esc(me.zone) + '</p>' : '') +
         (me.ready ? '<p class="gm-big">Ready</p><p>Waiting for the host to start. ' + v.ready + ' of ' + v.players + ' players are ready.</p>' : '<button class="btn btn--primary gm-go" id="gp-ready">I’m ready</button><p>' + v.players + ' player' + (v.players === 1 ? '' : 's') + ' in the game so far.</p>') +
         '<p><a class="link" href="#" id="gp-leave">Leave the game</a></p></section>';
+    } else if (v.phase === 'countdown') {
+      out = '<section class="gm-card gm-center gm-fill">' + countdown(v) + '<p>' + me.score + ' points so far</p></section>';
     } else if (v.phase === 'question') {
-      out = '<section class="gm-card">' + qhead(v) + timer(v) + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + answers(v, { tap: 1, mine: me.answer }) +
+      out = '<section class="gm-card gm-fill">' + qhead(v) + timer(v) + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + answers(v, { tap: 1, mine: me.answer }) +
         (me.answer != null ? '<p class="gm-note">Answer locked in. ' + v.answered + ' of ' + v.players + ' have answered.</p>' : '') + '</section>';
     } else if (v.phase === 'reveal') {
       var right = me.answer === v.right, none = me.answer == null;
       out = '<section class="gm-card gm-center gm-result ' + (right ? 'is-right' : 'is-wrong') + '"><p class="gm-eyebrow">Question ' + (v.idx + 1) + ' of ' + v.total + '</p><h1>' + (right ? 'Correct! +' + me.pts : none ? 'Time up' : 'Not this time') + '</h1>' +
-        (right ? '' : '<p>The answer was <b>' + esc(v.q.a[v.right]) + '</b></p>') + '<p class="gm-big">' + me.score + ' points</p><p>You are ' + ord(me.rank) + ' of ' + v.players + '.</p></section>' +
+        (right ? '' : '<p>The answer was <b>' + esc(v.q.a[v.right]) + '</b></p>') + '<p class="gm-big">' + me.score + ' points</p><p>You are ' + ord(me.rank) + ' of ' + v.players + '.</p>' + autoNext(v) + '</section>' +
         '<section class="gm-card"><p class="gm-eyebrow">Top five</p>' + topList(v.top || [], { me: me.name }) + '</section>';
     } else if (v.phase === 'final') {
       out = '<section class="gm-card gm-center"><p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p><h1>You finished ' + ord(me.rank) + '</h1><p class="gm-big">' + me.score + ' points</p><p>' + me.correct + ' of ' + (v.idx + 1) + ' answers right.</p>' +
         '<div class="gm-row"><button class="btn btn--primary" id="gp-img">Download leaderboard image</button><button class="btn btn--quiet" id="gp-done">Done</button></div></section>' +
-        '<section class="gm-card"><p class="gm-eyebrow">Leaderboard</p>' + topList(v.top || [], { me: me.name, max: 50 }) + '</section>';
+        '<section class="gm-card"><p class="gm-eyebrow">Top five</p>' + topList(v.top || [], { me: me.name, max: 5 }).replace(/<\/ol>$/, me.rank > 5 ? '<li class="is-me"><span class="gm-top__pos">' + me.rank + '</span><span class="gm-top__name">' + esc(me.name) + (me.zone ? '<small>' + esc(me.zone) + '</small>' : '') + '</span><span class="gm-top__score">' + me.score + '</span></li></ol>' : '</ol>') + '</section>';
     }
     el.innerHTML = out;
     var r = $('#gp-ready'); if (r) r.addEventListener('click', function () { r.disabled = true; post('ready', { t: mine.t }).then(take, offline); });
@@ -149,20 +157,22 @@
     var past = (C.db().games || []);
     return C.head('Virtual games', 'Virtual games', 'A live quiz on phones, shown on the projector. Pick a category, share the code, and start when everyone is ready.', '<a class="btn btn--quiet" href="#/play">Join as a player</a>') +
       (C.canEdit() ? '<div class="gm gm--host" id="gm"><p class="gm-wait">Loading…</p></div>' : '<section class="card"><div class="card__body"><p>Sign in to run a game. Players join at <b>' + esc(liveLink()) + '</b>, under Play.</p><p style="margin-top:12px"><button class="btn btn--primary" data-signin>Sign in to run a game</button></p></div></section>') +
-      '<section class="card" style="margin-top:24px"><div class="card__head"><h2>Past games</h2></div>' + (past.length ? '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Players</th><th>Winner</th><th></th></tr></thead><tbody>' + past.map(function (g) {
+      '<section class="card" style="margin-top:24px"><div class="card__head"><h2>Past games</h2></div>' + (past.length ? '<div class="table-wrap gm-past"><table><thead><tr><th>Date</th><th>Category</th><th>Players</th><th>Winner</th><th></th></tr></thead><tbody>' + past.map(function (g) {
         var w = g.players[0];
         return '<tr><td>' + esc(C.fmtWhen(g.date)) + '</td><td>' + esc(g.category) + '<br><small>' + g.questions + ' questions</small></td><td>' + g.players.length + '</td><td>' + (w ? esc(w.name) + (w.zone ? ', ' + esc(w.zone) : '') + ' (' + w.score + ')' : '') + '</td>' +
-          '<td style="white-space:nowrap"><button class="btn btn--sm" data-gimg="' + esc(g.id) + '">Leaderboard image</button>' + (C.canEdit() ? ' <button class="btn btn--sm btn--quiet" data-gdel="' + esc(g.id) + '">Delete</button>' : '') + '</td></tr>';
+          '<td class="gm-past__act"><button class="btn btn--sm" data-gimg="' + esc(g.id) + '">Leaderboard image</button>' + (C.canEdit() ? ' <button class="btn btn--sm btn--quiet" data-gdel="' + esc(g.id) + '">Delete</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<div class="empty"><b>No games yet</b>Finished games are kept here with their leaderboard.</div>') + '</section>';
   };
   function setup(el, v) {
     var cats = v.categories || [];
     el.innerHTML = '<section class="card"><div class="card__head"><h2>Start a game</h2></div><div class="card__body"><div class="form-grid">' +
       C.fg('Category', C.sel('gh-cat', cats.map(function (c) { return [c.id, c.name + ' (' + c.count + ' questions)']; }), cats[0] && cats[0].id), true) +
-      C.fg('Questions', C.sel('gh-count', [10, 15, 20, 25, 30], 15)) + C.fg('Seconds for each question', C.sel('gh-secs', [15, 20, 30, 45], 20)) +
+      C.fg('How the game moves on', C.sel('gh-mode', [['classic', 'Classic: the next question comes by itself'], ['host', 'Officer-paced: you move to the next question']], 'classic'), true,
+        'Classic: a question closes when everyone has answered or time runs out, the answer shows for 5 seconds, then the next question. Officer-paced: the answer stays on screen until you select Next question. Every question starts with a 3-second countdown.') +
+      C.fg('Questions', C.sel('gh-count', [10, 15, 20, 25, 30], 15)) + C.fg('Seconds for each question', C.sel('gh-secs', [10, 15, 20, 30, 45], 15)) +
       '</div><p style="margin-top:16px">' + (cats.length ? '<button class="btn btn--primary" id="gh-create">Create game</button>' : 'No questions are installed yet (the quiz folder on the server is empty).') + '</p>' +
       '<p class="gm-note">Questions not asked in an earlier game come first, so each night gets new ones until a category runs out.</p></div></section>';
-    var b = $('#gh-create'); if (b) b.addEventListener('click', function () { host('create', { category: $('#gh-cat').value, count: Number($('#gh-count').value), seconds: Number($('#gh-secs').value) }); });
+    var b = $('#gh-create'); if (b) b.addEventListener('click', function () { host('create', { category: $('#gh-cat').value, count: Number($('#gh-count').value), seconds: Number($('#gh-secs').value), mode: $('#gh-mode').value }); });
   }
   function drawHost(el, v) {
     if (!v.game) return setup(el, v);
@@ -172,10 +182,13 @@
       stage = '<div class="gm-lobby"><div class="gm-joinat"><p>Join at <b>' + esc(liveLink().replace(/^https?:\/\//, '')) + '</b> → Play</p><p class="gm-eyebrow">Game code</p><p class="gm-code">' + esc(v.pin) + '</p><p>' + esc(v.category) + ' · ' + v.total + ' questions</p></div>' +
         '<div class="gm-players"><p class="gm-eyebrow">' + v.players + ' joined · ' + v.ready + ' ready</p><ul>' + list.map(function (p) { return '<li class="' + (p.ready ? 'is-ready' : '') + '" data-pl="' + esc(p.id) + '" title="Select to remove">' + esc(p.name) + (p.zone ? ' <small>' + esc(p.zone) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (list.length ? '' : '<p>Waiting for players…</p>') + '</div></div>';
       ctl = '<button class="btn btn--primary" data-h="start"' + (v.players ? '' : ' disabled') + '>Start the game</button><button class="btn btn--quiet" data-h="end" data-confirm="Cancel this game? Everyone who joined is sent back.">Cancel game</button>';
+    } else if (v.phase === 'countdown') {
+      stage = countdown(v);
+      ctl = '<button class="btn btn--quiet" data-h="end" data-confirm="End the game now? The leaderboard so far becomes the final result.">End game</button>';
     } else if (v.phase === 'question' || v.phase === 'reveal') {
       stage = qhead(v) + (v.phase === 'question' ? timer(v) : '') + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + answers(v) +
-        (v.phase === 'question' ? '<p class="gm-note">' + v.answered + ' of ' + v.players + ' have answered</p>' : '<div class="gm-reveal-top"><p class="gm-eyebrow">Top five</p>' + topList((v.top || []).slice(0, 5)) + '</div>');
-      ctl = v.phase === 'question' ? '<button class="btn btn--primary" data-h="reveal">Show the answer now</button>' : '<button class="btn btn--primary" data-h="next">' + (v.idx + 1 < v.total ? 'Next question' : 'Show final results') + '</button>';
+        (v.phase === 'question' ? '<p class="gm-note">' + v.answered + ' of ' + v.players + ' have answered</p>' : autoNext(v) + '<div class="gm-reveal-top"><p class="gm-eyebrow">Top five</p>' + topList((v.top || []).slice(0, 5)) + '</div>');
+      ctl = v.phase === 'question' ? '<button class="btn btn--primary" data-h="reveal">Show the answer now</button>' : '<button class="btn ' + (v.mode === 'classic' ? 'btn--quiet' : 'btn--primary') + '" data-h="next">' + (v.mode === 'classic' ? 'Go on now' : v.idx + 1 < v.total ? 'Next question' : 'Show final results') + '</button>';
       ctl += '<button class="btn btn--quiet" data-h="end" data-confirm="End the game now? The leaderboard so far becomes the final result.">End game</button>';
     } else {
       var top = v.top || [];
@@ -254,6 +267,7 @@
   window.CAMP_GAMES = {
     bind: function (p) {
       var route = p[0] === 'play' ? 'play' : p[0] === 'games' && C.canEdit() ? 'games' : '';
+      document.body.classList.toggle('is-play', p[0] === 'play');
       if (p[0] === 'games') bindPast();
       if (!route) { stopPolling(); return; }
       if (st.route !== route) { st.v = null; st.sig = ''; }

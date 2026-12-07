@@ -89,7 +89,7 @@ function fakeUpstash() {
     const G = async (p, b) => { const r = await call('POST', '/api/game/' + p, b); return { status: r.status, d: JSON.parse(r.body) }; };
     const host = (action, extra) => G('host', Object.assign({ code: 'testcode', by: 'Test', action }, extra));
     check('games: a wrong code cannot run a game', (await G('host', { code: 'nope', action: 'create' })).status === 403);
-    const hv = (await host('create', { category: 'mathematics', count: 3, seconds: 20 })).d;
+    const hv = (await host('create', { category: 'mathematics', count: 3, seconds: 20, mode: 'host' })).d;
     check('games: an officer creates a game with a 4-digit code', hv.phase === 'lobby' && /^\d{4}$/.test(hv.pin) && hv.total === 3 && hv.categories.some((c) => c.id === 'mathematics'));
     const outside = JSON.parse((await call('GET', '/api/game')).body);
     check('games: the code is not shown to people outside the game', outside.game && outside.pin === undefined);
@@ -98,17 +98,20 @@ function fakeUpstash() {
     check('games: players join with a name only', !!p1.t && p1.view.me.name === 'Ali Musa' && p1.view.pin === hv.pin);
     check('games: two players cannot share a name', (await G('join', { pin: hv.pin, name: 'ali musa' })).status === 400);
     await G('ready', { t: p1.t });
-    await host('start');
+    const cd = (await host('start')).d;
+    check('games: each question starts with a 3-second countdown, question hidden', cd.phase === 'countdown' && !cd.q && cd.left > 2000 && cd.left <= 3000);
+    await host('next');   /* skip the countdown */
     const q = JSON.parse((await call('GET', '/api/game?t=' + p1.t)).body);
     check('games: players do not get the right answer during a question', q.phase === 'question' && q.q.a.length === 4 && q.right === undefined && q.left > 0);
-    const right = (await host('reveal', {})).d.right; await host('next');   /* host sees the answer; move to question 2 */
+    const right = (await host('reveal', {})).d.right; await host('next'); await host('next');   /* host sees the answer; countdown, then question 2 */
     const hq = JSON.parse((await call('GET', '/api/game?host=1', null, officer)).body);
     await G('answer', { t: p1.t, idx: hq.idx, c: hq.right }); const a2 = await G('answer', { t: p2.t, idx: hq.idx, c: (hq.right + 1) % 4 });
     check('games: the question closes once everyone has answered', a2.d.phase === 'reveal' && a2.d.me.pts === 0 && right >= 0);
     const r1 = JSON.parse((await call('GET', '/api/game?t=' + p1.t)).body);
     check('games: a right answer scores 500 to 1000 points', r1.me.pts >= 500 && r1.me.pts <= 1000 && r1.me.rank === 1);
     check('games: a late answer is refused', (await G('answer', { t: p1.t, idx: hq.idx, c: 0 })).status === 400);
-    await host('next'); await host('reveal'); const fin = (await host('next')).d;
+    check('games: in officer-paced mode the answer stays until the officer moves on', JSON.parse((await call('GET', '/api/game?host=1', null, officer)).body).phase === 'reveal');
+    await host('next'); await host('next'); await host('reveal'); const fin = (await host('next')).d;
     const gsaved = JSON.parse((await call("GET", "/api/state")).body).games[0];
     check('games: the final leaderboard is saved in the camp data', fin.phase === "final" && gsaved && gsaved.players[0].name === "Ali Musa" && gsaved.players.length === 2 && gsaved.questions === 3);
     await host('close');

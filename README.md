@@ -58,9 +58,12 @@ The link works for anyone who can reach the server. On the camp laptop that mean
 
 A live quiz for the nights at Radio ITC, played on phones instead of Wayground.
 
-1. An officer signs in, opens **Virtual games**, picks a category (or Mixed), the number of questions and the seconds for each, and selects **Create game**. Put that screen on the projector (**Full screen**).
+1. An officer signs in, opens **Virtual games**, picks a category (or Mixed), how the game moves on, the number of questions and the seconds for each (15 by default), and selects **Create game**.
+   - **Classic**: once everyone has answered or the time runs out, the right answer shows for 5 seconds and the next question comes by itself.
+   - **Officer-paced**: the right answer stays on screen until the officer selects **Next question**.
+   Either way, each question starts with a 3-second countdown. Put that screen on the projector (**Full screen**).
 2. Delegates open the public page, choose **Play**, and enter the 4-digit game code from the screen, their name and their zone. Nobody needs an account. They tap **I’m ready**.
-3. When enough people are ready, select **Start the game**. Each question closes when the time runs out or everyone has answered. Then the screen shows the right answer and the top five. Select **Next question** to go on.
+3. When enough people are ready, select **Start the game**. Each question closes when the time runs out or everyone has answered. Then the screen shows the right answer and the top five.
 4. At the end, everyone sees the final leaderboard. The officer and every player can select **Download leaderboard image** to get a picture in the camp flyer style. Finished games stay under **Past games**.
 
 A right answer earns 500 points, plus up to 500 more for answering quickly. The questions are in the `quiz` folder, one file per category. Questions not used in an earlier game come up first. Run `node quiz/check.js` after editing them.
