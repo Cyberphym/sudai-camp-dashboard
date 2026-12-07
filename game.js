@@ -109,7 +109,8 @@ module.exports = function (getDb, save) {
   }
   setInterval(tick, 250).unref();
 
-  /* what everyone sees; the host also gets the right answer during the question and the player list */
+  /* what everyone sees; the host also gets the right answer during the question and the player list.
+     A player learns at once whether their own answer was right (got, pts), but not which answer is right until the reveal. */
   function view(me, host) {
     if (!G) return { game: null };
     const q = G.qs[G.idx], ps = live(), showAnswer = G.phase === 'reveal' || G.phase === 'final';
@@ -125,7 +126,7 @@ module.exports = function (getDb, save) {
     if (host) v.list = Array.from(G.players.values()).filter((p) => !p.left).map((p) => ({ id: p.id, name: p.name, zone: p.zone, ready: p.ready, answered: !!(G.idx > -1 && p.answers[G.idx]) }));
     if (me) {
       const a = G.idx > -1 && G.phase !== 'countdown' ? me.answers[G.idx] : null;
-      v.me = { name: me.name, zone: me.zone, ready: me.ready, score: me.score, correct: me.correct, rank: rankOf(me), answer: a ? a.c : null, pts: a && showAnswer ? a.pts : null };
+      v.me = { name: me.name, zone: me.zone, ready: me.ready, score: me.score, correct: me.correct, rank: rankOf(me), answer: a ? a.c : null, pts: a ? a.pts : null, got: a ? a.pts > 0 : null };
     }
     return v;
   }

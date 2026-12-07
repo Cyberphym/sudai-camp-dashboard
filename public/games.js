@@ -119,6 +119,54 @@
     $('#gj-go').addEventListener('click', go);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.closest('.gm-join')) go(); });
   }
+  /* ---------------------------------------------------------------- effects: right/wrong mark, buzz, confetti */
+  var ICON = {
+    right: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 25l7 7 15-16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    wrong: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 15l18 18M33 15L15 33" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+    time: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 18v8l5 4M20 7h8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'
+  };
+  var calm = function () { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  /* once per moment (key): a short buzz on phones that have one */
+  function once(key) { if (st.once === key) return false; st.once = key; return true; }
+  function buzz(p) { try { if (navigator.vibrate && !calm()) navigator.vibrate(p); } catch (e) {} }
+  /* kind 'win': confetti in the camp colours falls over the screen; 'lose': a few soft grey drops drift down */
+  function fx(kind) {
+    if (calm()) return;
+    var old = $('#gm-fx'); if (old) old.parentNode.removeChild(old);
+    var cv = document.createElement('canvas'), ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = window.innerWidth, H = window.innerHeight, win = kind === 'win';
+    cv.id = 'gm-fx'; cv.className = 'gm-fx'; cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+    document.body.appendChild(cv);
+    var cols = win ? ['#e6284b', '#f2c94c', '#2f9e6b', '#3aa0e6', '#ffffff', '#c9a227'] : ['#8a8fa3', '#a9adbd', '#6f7487'];
+    var ps = [], n = win ? 160 : 26, i;
+    for (i = 0; i < n; i++) ps.push(win ? {
+      x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35, vx: (Math.random() - .5) * 16, vy: -6 - Math.random() * 12,
+      w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length], d: Math.random() * 400
+    } : { x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: 0, vy: 1.5 + Math.random() * 1.5, w: 3, h: 10 + Math.random() * 8, r: 0, vr: 0, c: cols[i % cols.length], d: 0 });
+    var t0 = Date.now(), life = win ? 4200 : 3000;
+    (function frame() {
+      var t = Date.now() - t0; if (t > life || !cv.parentNode) { if (cv.parentNode) cv.parentNode.removeChild(cv); return; }
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = Math.min(1, (life - t) / 800) * (win ? 1 : .45);
+      ps.forEach(function (p) {
+        if (t < p.d) return;
+        if (win) { p.vx *= .985; p.vy = Math.min(p.vy + .32, 5); p.x += p.vx + Math.sin((t + p.d) / 300); p.r += p.vr; } else p.vy += .02;
+        p.y += p.vy;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+        if (win) { ctx.scale(1, Math.cos(p.r * 2)); ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); } else { ctx.beginPath(); ctx.ellipse ? ctx.ellipse(0, 0, p.w, p.h / 2, 0, 0, 7) : ctx.rect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.fill(); }
+        ctx.restore();
+      });
+      (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(frame);
+    })();
+  }
+  /* the big right/wrong panel a player sees as soon as they answer */
+  function feedback(v, me) {
+    var got = me.got, k = got ? 'right' : 'wrong';
+    return '<div class="gm-fb gm-fb--' + k + '"><span class="gm-fb__icon">' + ICON[k] + '</span><p class="gm-fb__h">' + (got ? 'Correct!' : 'Wrong answer') + '</p>' +
+      (got ? '<p class="gm-fb__pts">+' + me.pts + ' points</p>' : '<p class="gm-fb__pts">No points this time</p>') +
+      '<p class="gm-fb__you">You chose <b>' + LETTERS[me.answer] + '. ' + esc(v.q.a[me.answer]) + '</b></p>' +
+      '<p class="gm-fb__wait">' + v.answered + ' of ' + v.players + ' have answered.' + (got ? '' : ' The right answer shows when the question closes.') + '</p></div>';
+  }
   function drawPlay(el, v) {
     if (!mine.t || !v.me || !v.game) { if (!$('.gm-join', el)) joinForm(el); return; }
     var me = v.me, out = '';
@@ -129,19 +177,23 @@
     } else if (v.phase === 'countdown') {
       out = '<section class="gm-card gm-center gm-fill">' + countdown(v) + '<p>' + me.score + ' points so far</p></section>';
     } else if (v.phase === 'question') {
-      out = '<section class="gm-card gm-fill">' + qhead(v) + timer(v) + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + answers(v, { tap: 1, mine: me.answer }) +
-        (me.answer != null ? '<p class="gm-note">Answer locked in. ' + v.answered + ' of ' + v.players + ' have answered.</p>' : '') + '</section>';
+      out = '<section class="gm-card gm-fill">' + qhead(v) + timer(v) + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + (me.answer != null && me.got != null ? feedback(v, me) : answers(v, { tap: 1, mine: me.answer })) + '</section>';
+      if (me.got != null && once('a' + v.game + ':' + v.idx)) buzz(me.got ? 40 : [60, 60, 60]);
     } else if (v.phase === 'reveal') {
       var right = me.answer === v.right, none = me.answer == null;
-      out = '<section class="gm-card gm-center gm-result ' + (right ? 'is-right' : 'is-wrong') + '"><p class="gm-eyebrow">Question ' + (v.idx + 1) + ' of ' + v.total + '</p><h1>' + (right ? 'Correct! +' + me.pts : none ? 'Time up' : 'Not this time') + '</h1>' +
-        (right ? '' : '<p>The answer was <b>' + esc(v.q.a[v.right]) + '</b></p>') + '<p class="gm-big">' + me.score + ' points</p><p>You are ' + ord(me.rank) + ' of ' + v.players + '.</p>' + autoNext(v) + '</section>' +
+      out = '<section class="gm-card gm-center gm-result ' + (right ? 'is-right' : none ? 'is-none' : 'is-wrong') + '"><p class="gm-eyebrow">Question ' + (v.idx + 1) + ' of ' + v.total + '</p>' +
+        '<span class="gm-fb__icon">' + ICON[right ? 'right' : none ? 'time' : 'wrong'] + '</span><h1>' + (right ? 'Correct! +' + me.pts : none ? 'Time up' : 'Wrong answer') + '</h1>' +
+        (right ? '' : '<p class="gm-result__ans">The right answer: <b>' + LETTERS[v.right] + '. ' + esc(v.q.a[v.right]) + '</b></p>') + '<p class="gm-big">' + me.score + ' points</p><p>You are ' + ord(me.rank) + ' of ' + v.players + '.</p>' + autoNext(v) + '</section>' +
         '<section class="gm-card"><p class="gm-eyebrow">Top five</p>' + topList(v.top || [], { me: me.name }) + '</section>';
     } else if (v.phase === 'final') {
-      out = '<section class="gm-card gm-center"><p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p><h1>You finished ' + ord(me.rank) + '</h1><p class="gm-big">' + me.score + ' points</p><p>' + me.correct + ' of ' + (v.idx + 1) + ' answers right.</p>' +
+      var podium = me.rank > 0 && me.rank <= 3;
+      out = '<section class="gm-card gm-center gm-end ' + (podium ? 'is-podium' : 'is-off') + '"><p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p>' + (podium ? '<p class="gm-end__medal gm-end__medal--' + me.rank + '">' + ['', 'Gold', 'Silver', 'Bronze'][me.rank] + '</p>' : '') +
+        '<h1>' + (podium ? 'You made the top three!' : 'You finished ' + ord(me.rank)) + '</h1>' + (podium ? '<p>You finished ' + ord(me.rank) + ' of ' + v.players + '.</p>' : '<p>Not on the podium tonight. Try again tomorrow!</p>') + '<p class="gm-big">' + me.score + ' points</p><p>' + me.correct + ' of ' + (v.idx + 1) + ' answers right.</p>' +
         '<div class="gm-row"><button class="btn btn--primary" id="gp-img">Download leaderboard image</button><button class="btn btn--quiet" id="gp-done">Done</button></div></section>' +
         '<section class="gm-card"><p class="gm-eyebrow">Top five</p>' + topList(v.top || [], { me: me.name, max: 5 }).replace(/<\/ol>$/, me.rank > 5 ? '<li class="is-me"><span class="gm-top__pos">' + me.rank + '</span><span class="gm-top__name">' + esc(me.name) + (me.zone ? '<small>' + esc(me.zone) + '</small>' : '') + '</span><span class="gm-top__score">' + me.score + '</span></li></ol>' : '</ol>') + '</section>';
     }
     el.innerHTML = out;
+    if (v.phase === 'final' && once('f' + v.game)) { fx(podium ? 'win' : 'lose'); buzz(podium ? [80, 60, 80, 60, 160] : 120); }
     var r = $('#gp-ready'); if (r) r.addEventListener('click', function () { r.disabled = true; post('ready', { t: mine.t }).then(take, offline); });
     var lv = $('#gp-leave'); if (lv) lv.addEventListener('click', function (e) { e.preventDefault(); post('leave', { t: mine.t }).then(null, function () {}); mine = {}; keepMine(); st.sig = ''; joinForm(el); });
     $$('[data-ans]', el).forEach(function (b) { b.addEventListener('click', function () {
@@ -195,6 +247,7 @@
       stage = '<p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p><div class="gm-podium">' + [1, 0, 2].map(function (i) { var p = top[i]; return p ? '<div class="gm-podium__s gm-podium__s--' + (i + 1) + '"><b>' + esc(p.name) + '</b><small>' + esc(p.zone || '') + '</small><span>' + p.score + '</span><i>' + ord(i + 1) + '</i></div>' : ''; }).join('') + '</div>' + topList(top, { from: 3, max: 50 });
       ctl = '<button class="btn btn--primary" id="gh-img">Download leaderboard image</button><button class="btn btn--quiet" data-h="close">Close game</button>';
     }
+    if (v.phase === 'final' && once('h' + v.game)) fx('win');
     el.innerHTML = '<div class="gm-stage" id="gm-stage">' + stage + '</div><div class="gm-ctl">' + ctl + '<button class="btn btn--quiet" id="gh-full">Full screen</button></div>';
     $$('[data-h]', el).forEach(function (b) { b.addEventListener('click', function () { var a = b.dataset.h; if (b.dataset.confirm) C.confirmBox('Are you sure?', b.dataset.confirm, a === 'end' && v.phase === 'lobby' ? 'Cancel game' : 'End game', function () { host(a); }); else host(a); }); });
     $$('[data-pl]', el).forEach(function (li) { li.addEventListener('click', function () { C.confirmBox('Remove this player?', esc(li.textContent) + ' is taken out of the game.', 'Remove', function () { host('remove', { player: li.dataset.pl }); }); }); });

@@ -105,7 +105,9 @@ function fakeUpstash() {
     check('games: players do not get the right answer during a question', q.phase === 'question' && q.q.a.length === 4 && q.right === undefined && q.left > 0);
     const right = (await host('reveal', {})).d.right; await host('next'); await host('next');   /* host sees the answer; countdown, then question 2 */
     const hq = JSON.parse((await call('GET', '/api/game?host=1', null, officer)).body);
-    await G('answer', { t: p1.t, idx: hq.idx, c: hq.right }); const a2 = await G('answer', { t: p2.t, idx: hq.idx, c: (hq.right + 1) % 4 });
+    const a1 = await G('answer', { t: p1.t, idx: hq.idx, c: hq.right });
+    check('games: a player learns at once that their answer was right, but not which answer is right', a1.d.phase === 'question' && a1.d.me.got === true && a1.d.me.pts >= 500 && a1.d.right === undefined);
+    const a2 = await G('answer', { t: p2.t, idx: hq.idx, c: (hq.right + 1) % 4 });
     check('games: the question closes once everyone has answered', a2.d.phase === 'reveal' && a2.d.me.pts === 0 && right >= 0);
     const r1 = JSON.parse((await call('GET', '/api/game?t=' + p1.t)).body);
     check('games: a right answer scores 500 to 1000 points', r1.me.pts >= 500 && r1.me.pts <= 1000 && r1.me.rank === 1);
