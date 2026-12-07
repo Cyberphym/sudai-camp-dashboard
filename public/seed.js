@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 7,
+  "seedVersion": 8,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -473,16 +473,6 @@
    "competition": ""
   },
   {
-   "id": "s022",
-   "date": "2026-12-25",
-   "start": "20:30",
-   "end": "21:20",
-   "title": "Radio ITC / Crew session / CBS",
-   "kind": "Session",
-   "facilitator": "",
-   "competition": ""
-  },
-  {
    "id": "s023",
    "date": "2026-12-25",
    "start": "21:20",
@@ -649,16 +639,6 @@
    "end": "20:30",
    "title": "Solatul Isha",
    "kind": "Prayer",
-   "facilitator": "",
-   "competition": ""
-  },
-  {
-   "id": "s040",
-   "date": "2026-12-26",
-   "start": "20:30",
-   "end": "21:20",
-   "title": "Radio ITC / Crew session / CBS",
-   "kind": "Session",
    "facilitator": "",
    "competition": ""
   },
@@ -1343,16 +1323,6 @@
    "competition": ""
   },
   {
-   "id": "s109",
-   "date": "2026-12-30",
-   "start": "20:30",
-   "end": "21:20",
-   "title": "Radio ITC / Crew session / CBS",
-   "kind": "Session",
-   "facilitator": "",
-   "competition": ""
-  },
-  {
    "id": "s110",
    "date": "2026-12-30",
    "start": "21:20",
@@ -1519,16 +1489,6 @@
    "end": "20:30",
    "title": "Solatul Isha",
    "kind": "Prayer",
-   "facilitator": "",
-   "competition": ""
-  },
-  {
-   "id": "s127",
-   "date": "2026-12-31",
-   "start": "20:30",
-   "end": "21:20",
-   "title": "Radio ITC / Crew session / CBS",
-   "kind": "Session",
    "facilitator": "",
    "competition": ""
   },
@@ -1851,6 +1811,366 @@
    "kind": "Competition",
    "facilitator": "Sports Department",
    "competition": "c5"
+  },
+  {
+   "id": "cbs01",
+   "date": "2026-12-24",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC opening night: welcome, nasheed, camp news and the CBS compilation video",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs02",
+   "date": "2026-12-24",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "CBS at dinner: animated story of the Prophets and the Sahabah (episode 1) and WhatsApp discussion question",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs03",
+   "date": "2026-12-25",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "CBS recording at exercise: Giration, Iroyin and the Qur'an memory verse",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs04",
+   "date": "2026-12-25",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "CBS at breakfast: camp news, the day's schedule and Learn a Du'a",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs05",
+   "date": "2026-12-25",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "CBS at lunch: Qur'an and ruqyah playback, Delegate Spotlight and vox pop",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs06",
+   "date": "2026-12-25",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC: Pictures of the day, Delegate Spotlight, storytelling, virtual games and film show",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs07",
+   "date": "2026-12-25",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "CBS at dinner: animated story of the Prophets and the Sahabah (episode 2) and WhatsApp discussion question",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs08",
+   "date": "2026-12-26",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "CBS recording at exercise: Giration, Iroyin and the Qur'an memory verse",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs09",
+   "date": "2026-12-26",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "CBS at breakfast: national news, the day's schedule, Sports gist and Learn a Du'a",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs10",
+   "date": "2026-12-26",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "CBS at lunch: Qur'an and ruqyah playback, Sports gist, Delegate Spotlight and Kiddies program",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs11",
+   "date": "2026-12-26",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC: Pictures of the day, Delegate Spotlight, Hadith challenge, night talk, virtual games and film show",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs12",
+   "date": "2026-12-26",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "CBS at dinner: animated story of the Prophets and the Sahabah (episode 3) and WhatsApp discussion question",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs13",
+   "date": "2026-12-27",
+   "start": "06:00",
+   "end": "08:00",
+   "title": "CBS at community service: ITC documentary recording and Every department on record",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs14",
+   "date": "2026-12-27",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "CBS at breakfast: world news, the day's schedule, Sports gist and Learn a Du'a",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs15",
+   "date": "2026-12-27",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "CBS at lunch: Qur'an and ruqyah playback, Sports gist and Halal brand session",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs16",
+   "date": "2026-12-27",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC: Pictures of the day, Delegate Spotlight, Kiddies program, storytelling, virtual games and film show",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs17",
+   "date": "2026-12-27",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "CBS at dinner: animated story of the Prophets and the Sahabah (episode 4) and WhatsApp discussion question",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs18",
+   "date": "2026-12-28",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "CBS recording at exercise: Giration, Iroyin and the Qur'an memory verse",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs19",
+   "date": "2026-12-28",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "CBS at breakfast: camp news, the day's schedule, Sports gist and \"The Ameer once said\"",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs20",
+   "date": "2026-12-28",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "CBS at lunch: Qur'an and ruqyah playback, Sports gist, podcast and Kiddies program",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs21",
+   "date": "2026-12-28",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC: Pictures of the day, Delegate Spotlight, round-table discussion, night talk, virtual games and film show",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs22",
+   "date": "2026-12-28",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "CBS at dinner: animated story of the Prophets and the Sahabah (episode 5) and WhatsApp discussion question",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs23",
+   "date": "2026-12-29",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "CBS recording at exercise: Giration, Iroyin and the Qur'an memory verse",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs24",
+   "date": "2026-12-29",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "CBS at breakfast: national news, the day's schedule, Sports gist and Learn a Du'a",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs25",
+   "date": "2026-12-29",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC: Pictures of the day, Delegate Spotlight, Hadith challenge, Kiddies program, virtual games and film show",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs26",
+   "date": "2026-12-29",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "CBS at dinner: animated story of the Prophets and the Sahabah (episode 6) and WhatsApp discussion question",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs27",
+   "date": "2026-12-30",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "CBS recording at exercise: Giration, Iroyin and the Qur'an memory verse",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs28",
+   "date": "2026-12-30",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "CBS at breakfast: world news, the day's schedule, Sports gist and Learn a Du'a",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs29",
+   "date": "2026-12-30",
+   "start": "13:50",
+   "end": "18:50",
+   "title": "CBS at the excursion: ITC documentary recording and Pictures of the day",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs30",
+   "date": "2026-12-30",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC: Pictures of the day, Delegate Spotlight, round-table discussion, greeting cards, virtual games and film show",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs31",
+   "date": "2026-12-30",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "CBS at dinner: animated story of the Prophets and the Sahabah (episode 7), WhatsApp discussion question and greeting cards",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs32",
+   "date": "2026-12-31",
+   "start": "07:00",
+   "end": "08:00",
+   "title": "CBS recording at exercise: Giration, Iroyin and the Qur'an memory verse",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs33",
+   "date": "2026-12-31",
+   "start": "08:20",
+   "end": "09:00",
+   "title": "CBS at breakfast: camp news, Sports gist and \"The Ameer once said\"",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs34",
+   "date": "2026-12-31",
+   "start": "13:50",
+   "end": "16:00",
+   "title": "CBS at lunch: Qur'an and ruqyah playback, sports finals, the last Delegate Spotlight and vox pop",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs35",
+   "date": "2026-12-31",
+   "start": "20:30",
+   "end": "21:20",
+   "title": "Radio ITC: ITC documentary, pictures of the week and greeting cards",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
+  },
+  {
+   "id": "cbs36",
+   "date": "2026-12-31",
+   "start": "21:20",
+   "end": "21:50",
+   "title": "CBS at dinner: animated story of the Prophets and the Sahabah (episode 8), WhatsApp discussion question and greeting cards",
+   "kind": "CBS",
+   "facilitator": "CBS Department",
+   "competition": ""
   }
  ],
  "logs": [],

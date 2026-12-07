@@ -106,6 +106,11 @@ function upgradeSeed(db, SEED) {
   if ((db.settings.seedVersion || 1) >= (SEED.settings.seedVersion || 1)) return false;
   /* the sports timetable (items sp01, sp02 ...) arrived with starting list 6; added once, so an item an officer deletes stays deleted */
   if ((db.settings.seedVersion || 1) < 6) SEED.sessions.forEach(function (ss) { if (/^sp\d/.test(ss.id) && !db.sessions.some(function (x) { return x.id === ss.id; })) db.sessions.push(JSON.parse(JSON.stringify(ss))); });
+  /* the CBS programs (items cbs01, cbs02 ...) arrived with starting list 8, also added once; they replace the placeholder "Radio ITC / Crew session / CBS" items where those were never logged or changed */
+  if ((db.settings.seedVersion || 1) < 8) {
+    SEED.sessions.forEach(function (ss) { if (/^cbs\d/.test(ss.id) && !db.sessions.some(function (x) { return x.id === ss.id; })) db.sessions.push(JSON.parse(JSON.stringify(ss))); });
+    db.sessions = db.sessions.filter(function (x) { return !(x.title === 'Radio ITC / Crew session / CBS' && !db.logs.some(function (l) { return l.id === x.id; })); });
+  }
   var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
   db.competitions = db.competitions.filter(function (c) { return ['c7'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
   SEED.competitions.forEach(function (sc) {

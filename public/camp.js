@@ -45,6 +45,11 @@
     if ((db.settings.seedVersion || 1) >= (SEED.settings.seedVersion || 1)) return false;
     /* the sports timetable (items sp01, sp02 ...) arrived with starting list 6; added once, so an item an officer deletes stays deleted */
     if ((db.settings.seedVersion || 1) < 6) SEED.sessions.forEach(function (ss) { if (/^sp\d/.test(ss.id) && !db.sessions.some(function (x) { return x.id === ss.id; })) db.sessions.push(JSON.parse(JSON.stringify(ss))); });
+    /* the CBS programs (items cbs01, cbs02 ...) arrived with starting list 8, also added once; they replace the placeholder "Radio ITC / Crew session / CBS" items where those were never logged or changed */
+    if ((db.settings.seedVersion || 1) < 8) {
+      SEED.sessions.forEach(function (ss) { if (/^cbs\d/.test(ss.id) && !db.sessions.some(function (x) { return x.id === ss.id; })) db.sessions.push(JSON.parse(JSON.stringify(ss))); });
+      db.sessions = db.sessions.filter(function (x) { return !(x.title === 'Radio ITC / Crew session / CBS' && !db.logs.some(function (l) { return l.id === x.id; })); });
+    }
     var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
     db.competitions = db.competitions.filter(function (c) { return ['c7'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
     SEED.competitions.forEach(function (sc) {
@@ -213,12 +218,12 @@
   var sessionsOn = function (date) { return db.sessions.filter(function (s) { return s.date === date; }).sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; }); };
   var logOf = function (sid) { return db.logs.filter(function (l) { return l.id === sid; })[0]; };
   var compLabel = function (c) { return c.name + (!c.category ? '' : /\(/.test(c.category) ? ': ' + c.category : ' (' + c.category + ')'); };
-  var KINDS = ['Session', 'Lecture', 'Class', 'Competition', 'Activity', 'Ceremony', 'Prayer', 'Meal', 'Routine', 'Logistics'];
+  var KINDS = ['Session', 'Lecture', 'Class', 'Competition', 'Activity', 'Ceremony', 'Prayer', 'Meal', 'Routine', 'Logistics', 'CBS'];
   var minor = function (s) { return /Prayer|Meal|Routine/.test(s.kind); };
 
   function sessionRow(s) {
     var l = logOf(s.id), now = isNow(s);
-    return '<li data-session="' + s.id + '" class="srow' + (now ? ' is-now' : '') + (minor(s) ? ' is-minor' : '') + '"><span class="srow__time">' + t12(s.start) + '<small>' + t12(s.end) + '</small></span><div class="rowlist__main"><span class="rowlist__title" style="white-space:normal">' + esc(s.title) + '</span><span class="rowlist__meta">' + esc(s.kind) + (s.facilitator ? ' · ' + esc(s.facilitator) : '') + (l && l.headcount ? ' · ' + esc(l.headcount) + ' present' : '') + '</span></div>' + (now ? '<span class="tag tag--info">Now</span>' : '') + (l && l.status ? tag(l.status) : '') + '</li>';
+    return '<li data-session="' + s.id + '" class="srow' + (now ? ' is-now' : '') + (minor(s) ? ' is-minor' : '') + (s.kind === 'CBS' ? ' is-cbs' : '') + '"><span class="srow__time">' + t12(s.start) + '<small>' + t12(s.end) + '</small></span><div class="rowlist__main"><span class="rowlist__title" style="white-space:normal">' + esc(s.title) + '</span><span class="rowlist__meta">' + (s.kind === 'CBS' ? '<span class="cbs-mark">CBS</span>' + (s.facilitator && s.facilitator !== 'CBS Department' ? esc(s.facilitator) : 'Camp Broadcasting Service') : esc(s.kind) + (s.facilitator ? ' · ' + esc(s.facilitator) : '')) + (l && l.headcount ? ' · ' + esc(l.headcount) + ' present' : '') + '</span></div>' + (now ? '<span class="tag tag--info">Now</span>' : '') + (l && l.status ? tag(l.status) : '') + '</li>';
   }
   function isNow(s) { if (s.date !== today()) return false; var d = new Date(), t = pad(d.getHours()) + ':' + pad(d.getMinutes()); return s.end > s.start ? t >= s.start && t < s.end : t >= s.start; }
 
@@ -239,11 +244,11 @@
       '<section class="card"><div class="card__head"><h2>Recent activity</h2></div>' + (db.activity.length ? '<ul class="rowlist">' + db.activity.slice(0, 7).map(function (a) { return '<li><div class="rowlist__main"><span class="rowlist__title" style="white-space:normal">' + esc(a.what) + '</span><span class="rowlist__meta">' + esc(a.who) + ' · ' + fmtWhen(a.when) + '</span></div></li>'; }).join('') + '</ul>' : '<div class="empty"><b>Nothing logged yet</b>Changes made by officers are listed here.</div>') + '</section></div></div>';
   };
 
-  var sched = { all: false };
+  var sched = { all: false, cbs: true };
   view.schedule = function (date) {
-    var day = dayOf(date) || dayOf(today()) || db.days[0], list = sessionsOn(day.date), shown = sched.all ? list : list.filter(function (s) { return !minor(s); });
+    var day = dayOf(date) || dayOf(today()) || db.days[0], list = sessionsOn(day.date), shown = list.filter(function (s) { return (sched.all || !minor(s)) && (sched.cbs || s.kind !== 'CBS'); });
     var logged = list.filter(function (s) { var l = logOf(s.id); return l && l.status; }).length;
-    return head('Schedule', esc(day.label), list.length + ' items · ' + logged + ' logged. Select an item to record what happened.', '<label class="switch"><input type="checkbox" id="showall"' + (sched.all ? ' checked' : '') + '><i></i><span>Show prayers, meals and routine</span></label>' + (canEdit() ? '<button class="btn btn--primary" id="add-session">' + icon('plus') + 'Add item</button>' : '')) +
+    return head('Schedule', esc(day.label), list.length + ' items · ' + logged + ' logged. Select an item to record what happened.', '<label class="switch"><input type="checkbox" id="showall"' + (sched.all ? ' checked' : '') + '><i></i><span>Show prayers, meals and routine</span></label><label class="switch"><input type="checkbox" id="showcbs"' + (sched.cbs ? ' checked' : '') + '><i></i><span>Show CBS programs</span></label>' + (canEdit() ? '<button class="btn btn--primary" id="add-session">' + icon('plus') + 'Add item</button>' : '')) +
       '<div class="tabs">' + db.days.map(function (d) { return '<a class="tab' + (d.date === day.date ? ' is-active' : '') + '" href="#/schedule/' + d.date + '">' + esc(d.label) + (d.date === today() ? ' · Today' : '') + '</a>'; }).join('') + '</div>' +
       '<section class="card"><ul class="rowlist rowlist--click">' + (shown.map(sessionRow).join('') || '<li><div class="rowlist__main"><span class="rowlist__meta">Nothing scheduled.</span></div></li>') + '</ul></section>';
   };
@@ -631,6 +636,7 @@
 
     if (p[0] === 'schedule') {
       $('#showall').addEventListener('change', function (e) { sched.all = e.target.checked; render(); });
+      $('#showcbs').addEventListener('change', function (e) { sched.cbs = e.target.checked; render(); });
       var as = $('#add-session'); if (as) as.addEventListener('click', function () { var d = dayOf(p[1]) || dayOf(today()) || db.days[0]; sessionModal({ id: uid('s'), title: '', date: d.date, kind: 'Session', start: '', end: '', facilitator: '' }, true); });
     }
     if (p[0] === 'participants') {
