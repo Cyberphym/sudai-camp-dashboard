@@ -110,7 +110,7 @@
     opts = opts || {};
     var shown = v.right != null && (v.phase === 'reveal' || v.phase === 'final'), most = Math.max.apply(null, (v.counts || [0]).concat(1));
     return '<div class="gm-ans' + (shown ? ' is-shown' : '') + '">' + v.q.a.map(function (a, i) {
-      var cls = 'gm-ans__b gm-ans__b--' + i + (shown && i === v.right ? ' is-right' : '') + (shown && i !== v.right ? ' is-wrong' : '') + (opts.mine === i ? ' is-mine' : '');
+      var cls = 'gm-ans__b gm-ans__b--' + i + (shown && i === v.right ? ' is-right' : '') + (shown && i !== v.right ? ' is-wrong' : '') + (opts.mine === i ? ' is-mine' + (opts.got === true ? ' is-got' : opts.got === false ? ' is-miss' : '') : '');
       var count = shown && v.counts ? '<span class="gm-ans__count"><i style="width:' + (100 * v.counts[i] / most) + '%"></i>' + v.counts[i] + '</span>' : '';
       var inner = '<span class="gm-ans__l">' + LETTERS[i] + '</span><span class="gm-ans__t">' + esc(a) + '</span>' + count;
       return opts.tap ? '<button class="' + cls + '" data-ans="' + i + '"' + (opts.mine != null ? ' disabled' : '') + '>' + inner + '</button>' : '<div class="' + cls + '">' + inner + '</div>';
@@ -194,10 +194,9 @@
   /* the big right/wrong panel a player sees as soon as they answer */
   function feedback(v, me) {
     var got = me.got, k = got ? 'right' : 'wrong';
-    return '<div class="gm-fb gm-fb--' + k + '"><span class="gm-fb__icon">' + ICON[k] + '</span><p class="gm-fb__h">' + (got ? 'Correct!' : 'Wrong answer') + '</p>' +
-      (got ? '<p class="gm-fb__pts">+' + me.pts + ' points</p>' : '<p class="gm-fb__pts">No points this time</p>') +
-      '<p class="gm-fb__you">You chose <b>' + LETTERS[me.answer] + '. ' + esc(v.q.a[me.answer]) + '</b></p>' +
-      '<p class="gm-fb__wait">' + v.answered + ' of ' + v.players + ' have answered.' + (got ? '' : ' The right answer shows when the question closes.') + '</p></div>';
+    /* a bold strip above the answers, which stay on screen with the player's pick outlined */
+    return '<div class="gm-fb gm-fb--bar gm-fb--' + k + '"><span class="gm-fb__icon">' + ICON[k] + '</span><div><p class="gm-fb__h">' + (got ? 'Correct! +' + me.pts : 'Wrong answer') + '</p>' +
+      '<p class="gm-fb__wait">' + (got ? '' : 'The right answer shows when the question closes. ') + v.answered + ' of ' + v.players + ' have answered.</p></div></div>';
   }
   function drawPlay(el, v) {
     if (!mine.t || !v.me || !v.game) { if (!$('.gm-join', el)) joinForm(el); return; }
@@ -209,7 +208,7 @@
     } else if (v.phase === 'countdown') {
       out = '<section class="gm-card gm-center gm-fill">' + countdown(v) + '<p>' + me.score + ' points so far</p></section>';
     } else if (v.phase === 'question') {
-      out = '<section class="gm-card gm-fill">' + qhead(v) + timer(v) + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + (me.answer != null && me.got != null ? feedback(v, me) : answers(v, { tap: 1, mine: me.answer })) + '</section>';
+      out = '<section class="gm-card gm-card--stage gm-fill">' + qhead(v) + timer(v) + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + (me.answer != null && me.got != null ? feedback(v, me) : '') + answers(v, { tap: 1, mine: me.answer, got: me.got }) + '</section>';
       if (me.got != null && once('a' + v.game + ':' + v.idx)) buzz(me.got ? 40 : [60, 60, 60]);
     } else if (v.phase === 'reveal') {
       var right = me.answer === v.right, none = me.answer == null;

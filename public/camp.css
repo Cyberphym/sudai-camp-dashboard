@@ -502,3 +502,34 @@ body.is-play .gm-fill .gm-fb { flex: 1; min-height: 0; }
 .srow.is-cbs { box-shadow: inset 4px 0 0 #2b5fbf; }
 .srow.is-cbs.is-now { box-shadow: inset 4px 0 0 var(--red); }
 .cbs-mark { display: inline-block; margin-right: 6px; padding: 2px 6px; border-radius: 4px; background: var(--blue-soft); color: var(--blue); font: 800 11px/1.3 var(--head); letter-spacing: .06em; vertical-align: 1px; }
+
+/* answers: one frosted-glass style for all four (no colour coding); the player's pick gets a thick white outline.
+   They sit on the blue stage: the projector, and the question card on phones (.gm-card--stage). */
+.gm-card--stage { color: var(--white); background: radial-gradient(ellipse at 50% 20%, #1072ba 0%, #1f61ae 45%, #2b2a7e 100%); box-shadow: none; }
+.gm-card--stage .gm-eyebrow { color: #cfeafb; }
+.gm-card--stage .gm-q { color: var(--white); }
+.gm-card--stage .gm-timer span { background: var(--white); color: var(--navy-800); }
+.gm-card--stage .gm-timer__track { background: rgba(255,255,255,.2); }
+.gm-ans__b, .gm-ans__b--1, .gm-ans__b--2, .gm-ans__b--3 {
+  color: var(--white); background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 10px;
+  -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 4px 14px rgba(10,20,60,.18);
+  transition: background-color .15s, box-shadow .15s, opacity .2s, transform .1s;
+}
+button.gm-ans__b { cursor: pointer; }
+button.gm-ans__b:not(:disabled):hover { background: rgba(255,255,255,.2); }
+button.gm-ans__b:not(:disabled):active { transform: scale(.98); }
+.gm-ans__l { border-radius: 50%; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); }
+button.gm-ans__b:disabled { opacity: .4; }
+button.gm-ans__b.is-mine, button.gm-ans__b.is-mine:disabled { opacity: 1; background: rgba(255,255,255,.24); border-color: var(--white); box-shadow: 0 0 0 4px var(--white), 0 6px 18px rgba(10,20,60,.3); }
+.gm-ans.is-shown .is-wrong { opacity: .35; }
+.gm-ans.is-shown .is-right { opacity: 1; background: rgba(31,138,91,.6); border-color: #7fe0b2; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px #7fe0b2; }
+button.gm-ans__b.is-mine.is-got { background: rgba(31,138,91,.65); }
+button.gm-ans__b.is-mine.is-miss { background: rgba(230,40,75,.6); }
+.gm-fb--bar { flex-direction: row; justify-content: flex-start; text-align: left; gap: 12px; padding: 10px 14px; margin-bottom: clamp(8px, 1.4vh, 12px); border-radius: 10px; }
+.gm-fb--bar .gm-fb__icon { width: 46px; height: 46px; }
+.gm-fb--bar .gm-fb__icon svg { width: 32px; height: 32px; }
+.gm-fb--bar .gm-fb__h { font-size: 22px; margin: 0; }
+.gm-fb--bar .gm-fb__wait { margin-top: 2px; }
+body.is-play .gm-fill .gm-fb--bar { flex: none; }
+body.is-play .gm-fb--bar .gm-fb__icon { width: 46px; height: 46px; } body.is-play .gm-fb--bar .gm-fb__icon svg { width: 32px; height: 32px; } body.is-play .gm-fb--bar .gm-fb__h { font-size: 22px; }
