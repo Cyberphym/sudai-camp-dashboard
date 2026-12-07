@@ -17,17 +17,19 @@ const PORT = Number(process.env.PORT) || 8080;
 const CODE = String(process.env.CAMP_CODE || 'itc36');
 const FILE = process.env.DATA_FILE || path.join(__dirname, 'camp-data.json');
 const PUBLIC = path.join(__dirname, 'public');
-const COLLECTIONS = ['sessions', 'logs', 'participants', 'competitions', 'entries', 'games'];
+const COLLECTIONS = ['sessions', 'logs', 'participants', 'competitions', 'entries', 'games', 'nominations'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 
 const SEED = require('./public/seed.js');
+const zones = require('./zones.js');
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 /* Fill in anything a data file or backup is missing, so one incomplete file cannot stop every later save. */
 function normalise(d) {
-  for (const k of ['sessions', 'logs', 'participants', 'competitions', 'entries', 'activity', 'games']) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ['sessions', 'logs', 'participants', 'competitions', 'entries', 'activity', 'games', 'nominations']) if (!Array.isArray(d[k])) d[k] = [];
   if (!Array.isArray(d.days) || !d.days.length) d.days = clone(SEED.days);
   if (!Array.isArray(d.zones) || !d.zones.length) d.zones = clone(SEED.zones);
+  zones.ensureCodes(d);   /* each zone's code for the zone page (zones.js) */
   if (!d.settings || typeof d.settings !== 'object' || Array.isArray(d.settings)) d.settings = {};
   if (!Array.isArray(d.settings.categories)) d.settings.categories = SEED.settings.categories.slice();
   if (!d.settings.campName) d.settings.campName = SEED.settings.campName;
@@ -147,25 +149,29 @@ function clientIp(req) {
   }
   return req.socket.remoteAddress || '';
 }
-/* true: right code; false: wrong code; null: this address is locked out for now */
-function checkCode(req, code) {
+/* test() says whether the code sent is right (and what it opens, for a zone code).
+   Returns that answer when right; false: wrong code; null: this address is locked out for now.
+   Officers' and zones' codes share one limit, so neither can be guessed faster through the other. */
+function attempt(req, test) {
   const ip = clientIp(req), now = Date.now();
   let f = fails.get(ip);
   if (f && now - f.first > WINDOW) { fails.delete(ip); f = null; }
   if (f && f.count >= MAX_FAILS) return null;
-  if (String(code || '').trim().toLowerCase() === CODE.toLowerCase()) { fails.delete(ip); return true; }
+  const right = test(); if (right) { fails.delete(ip); return right; }
   if (!f) fails.set(ip, (f = { count: 0, first: now }));
   f.count += 1;
   return false;
 }
+function checkCode(req, code) { return attempt(req, () => String(code || '').trim().toLowerCase() === CODE.toLowerCase()); }
 setInterval(() => { const now = Date.now(); for (const [ip, f] of fails) if (now - f.first > WINDOW) fails.delete(ip); }, WINDOW).unref();
 
-/* what anyone without the access code receives: everything except delegates' phone and registration numbers.
+/* what anyone without the access code receives: everything except delegates' phone and registration numbers,
+   the zones' codes and what zones have put forward (zone submissions, which only officers and that zone see).
    locked: the device sent a code but is locked out for too many wrong ones, so it should not be signed out. */
 function publicView(locked) {
   return Object.assign({}, db, {
     participants: db.participants.map((p) => { const q = Object.assign({}, p); delete q.phone; delete q.reg; return q; }),
-    access: 'public', locked: !!locked,
+    access: 'public', locked: !!locked, nominations: [], zoneCodes: {},
   });
 }
 
@@ -187,6 +193,7 @@ function readBody(req) {
 function apply(ops, by) {
   for (const op of ops) {
     if (op.settings && typeof op.settings === 'object') { Object.assign(db.settings, op.settings); continue; }
+    if (typeof op.zoneCode === 'string') { zones.renewCode(db, op.zoneCode); continue; }   /* a new code for one zone */
     if (!COLLECTIONS.includes(op.c) || typeof op.id !== 'string') continue;
     const list = db[op.c], i = list.findIndex((r) => r.id === op.id);
     if (op.v === null) { if (i > -1) list.splice(i, 1); }
@@ -197,11 +204,14 @@ function apply(ops, by) {
 
 /* virtual games (game.js): the live quiz, kept in memory; finished games are saved in db.games */
 const game = require('./game.js')(() => db, () => save());
+/* zone submissions (zones.js): each zone's coordinator puts forward its representatives */
+const zonePage = zones(() => db, () => save(), settle);
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
     if (url.pathname.startsWith('/api/game') && await game(req, res, url, { send, readBody, checkCode, TOO_MANY })) return;
+    if (url.pathname.startsWith('/api/zone') && await zonePage(req, res, url, { send, readBody, attempt, TOO_MANY })) return;
     /* commit: the deployed git commit, which Render provides, so an update can be confirmed as live */
     if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version, storage: UPSTASH_URL && UPSTASH_TOKEN ? 'upstash' : 'file', saved: !dirty, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null });
     if (url.pathname === '/api/state' && req.method === 'GET') {
@@ -265,9 +275,11 @@ async function start() {
     console.error('\nCould not read the camp data from the ' + store.name + ':\n  ' + e.message + '\nNothing has been changed. Fix the problem (or restore a backup) and start the server again.\n');
     process.exit(1);
   }
-  db = data ? normalise(data) : clone(SEED);
-  if (upgradeSeed(db, SEED)) db.version += 1;
-  if (!data || db.version !== Number(data.version)) await settle(save());
+  const hadCodes = data && data.zoneCodes ? Object.keys(data.zoneCodes).length : -1;
+  db = normalise(data ? data : clone(SEED));
+  const upgraded = upgradeSeed(db, SEED); if (upgraded) db.version += 1;
+  /* save straight away when the starting list or the zone codes added anything, so new zone codes stay the same after a restart */
+  if (!data || upgraded || hadCodes !== Object.keys(db.zoneCodes).length) await settle(save());
   backup(); setInterval(backup, 60 * 60 * 1000).unref();
   server.listen(PORT, '0.0.0.0', announce);
 }

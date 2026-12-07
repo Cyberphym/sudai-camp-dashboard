@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 10,
+  "seedVersion": 11,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -2355,12 +2355,23 @@
    "id": "c10",
    "name": "Paper Presentation",
    "type": "Other",
-   "category": "Mixed",
+   "category": "English",
    "entrant": "participant",
    "rank": "high",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Presented in English."
+  },
+  {
+   "id": "c15",
+   "name": "Paper Presentation",
+   "type": "Other",
+   "category": "Arabic",
+   "entrant": "participant",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "Presented in Arabic."
   },
   {
    "id": "x01",

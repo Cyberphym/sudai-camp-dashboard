@@ -19,7 +19,7 @@
     star: 'M12 17.270L18.180 21l-1.640-7.030L22 9.240l-7.190-.610L12 2 9.190 8.630 2 9.240l5.460 4.730L5.820 21z', chart: 'M5 9.200h3V19H5V9.200zM10.600 5h2.800v14h-2.800V5zm5.600 8H19v6h-2.800v-6z',
     cog: 'M19.140 12.940a7.070 7.070 0 0 0 0-1.880l2.030-1.580a.500.500 0 0 0 .120-.610l-1.920-3.320a.500.500 0 0 0-.590-.220l-2.390.960a7 7 0 0 0-1.620-.940l-.360-2.540A.490.490 0 0 0 13.920 2h-3.840a.490.490 0 0 0-.480.410l-.360 2.540a7 7 0 0 0-1.620.940l-2.390-.960a.490.490 0 0 0-.590.220L2.720 8.470a.480.480 0 0 0 .120.610l2.030 1.580a7.070 7.070 0 0 0 0 1.880l-2.030 1.580a.500.500 0 0 0-.120.610l1.920 3.320c.120.220.370.290.590.220l2.390-.960c.500.380 1.030.700 1.620.940l.360 2.540c.050.240.240.410.480.410h3.840c.240 0 .440-.170.470-.410l.360-2.540a7 7 0 0 0 1.620-.940l2.390.960c.220.080.470 0 .590-.220l1.920-3.320a.480.480 0 0 0-.120-.610l-2.010-1.580zM12 15.600A3.600 3.600 0 1 1 12 8.400a3.600 3.600 0 0 1 0 7.200z',
     plus: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z', search: 'M9.500 3a6.500 6.500 0 0 1 4.940 10.730l.270.270h.790l5 5-1.500 1.500-5-5v-.790l-.270-.270A6.500 6.500 0 1 1 9.500 3zm0 2a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z',
-    menu: 'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z',
+    menu: 'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z', inbox: 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 12h-4a3 3 0 0 1-6 0H5V5h14v10z',
     game: 'M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.500 2a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm4-3a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z'
   };
   var icon = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[k] + '"/></svg>'; };
@@ -29,10 +29,11 @@
   var db = null, mode = 'local', me = null;
   try { me = JSON.parse(localStorage.getItem(MEKEY)); } catch (e) {}
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
-  var COLLECTIONS = ['sessions', 'logs', 'participants', 'competitions', 'entries', 'games'];
+  var COLLECTIONS = ['sessions', 'logs', 'participants', 'competitions', 'entries', 'games', 'nominations'];
   function applyLocal(ops, note) {
     ops.forEach(function (op) {
       if (op.settings) { for (var k in op.settings) db.settings[k] = op.settings[k]; return; }
+      if (!Array.isArray(db[op.c])) return;   /* changes only the server makes, such as a new zone code */
       var list = db[op.c], i = list.map(function (r) { return r.id; }).indexOf(op.id);
       if (op.v === null) { if (i > -1) list.splice(i, 1); }
       else { var rec = clone(op.v); rec.id = op.id; if (i > -1) list[i] = rec; else list.push(rec); }
@@ -75,7 +76,7 @@
   /* fill in anything a saved copy or backup is missing (same rules as normalise() in server.js) */
   function normalise(d) {
     var S = window.CAMP_SEED;
-    ['sessions', 'logs', 'participants', 'competitions', 'entries', 'activity', 'games'].forEach(function (k) { if (!Array.isArray(d[k])) d[k] = []; });
+    ['sessions', 'logs', 'participants', 'competitions', 'entries', 'activity', 'games', 'nominations'].forEach(function (k) { if (!Array.isArray(d[k])) d[k] = []; });
     if (!Array.isArray(d.days) || !d.days.length) d.days = clone(S.days);
     if (!Array.isArray(d.zones) || !d.zones.length) d.zones = clone(S.zones);
     if (!d.settings || typeof d.settings !== 'object' || Array.isArray(d.settings)) d.settings = {};
@@ -172,7 +173,7 @@
   var medals = function (r) { return '<span class="medals"><i class="m m--1">' + r.g + '</i><i class="m m--2">' + r.s + '</i><i class="m m--3">' + r.b + '</i></span>'; };
 
   /* ---------------------------------------------------------------- shell */
-  var MENU = [['#/overview', 'Overview', 'home'], ['#/schedule', 'Schedule', 'cal'], ['#/participants', 'Participants', 'people'], ['#/competitions', 'Competitions', 'star'], ['#/leaderboard', 'Leaderboard', 'chart'], ['#/games', 'Virtual games', 'game'], ['#/settings', 'Settings', 'cog']];
+  var MENU = [['#/overview', 'Overview', 'home'], ['#/schedule', 'Schedule', 'cal'], ['#/participants', 'Participants', 'people'], ['#/competitions', 'Competitions', 'star'], ['#/leaderboard', 'Leaderboard', 'chart'], ['#/submissions', 'Zone submissions', 'inbox'], ['#/games', 'Virtual games', 'game'], ['#/settings', 'Settings', 'cog']];
   var PUBNAV = [['#/leaderboard', 'Medal table'], ['#/competitions', 'Results'], ['#/schedule', 'Schedule'], ['#/play', 'Play']];
   function shell(crumb, inner) {
     var hash = location.hash || (PUBLIC ? '#/leaderboard' : '#/overview');
@@ -305,7 +306,7 @@
   /* opts (when adding from a competition): { zone, lockZone, after: function (id, record) } */
   function participantModal(p, opts) {
     opts = opts || {};
-    var isNew = !p; p = p || { name: '', gender: opts.gender || '', zone: opts.zone || '', cls: opts.cls || '', category: '', house: '', phone: '' };
+    var isNew = !p; p = p || { name: opts.name || '', reg: opts.reg || '', gender: opts.gender || '', zone: opts.zone || '', cls: opts.cls || '', category: '', house: '', phone: '' };
     var zones = db.zones.map(function (z) { return z.name; }).sort(), ed = canEdit();
     var entries = isNew ? [] : db.entries.filter(function (e) { return e.participant === p.id; });
     var m = modal(isNew ? 'Add participant' : esc(p.name), '<div class="form-grid">' + fg('Full name', txt('p-name', p.name), true) + fg('Gender', sel('p-g', GENDERS, p.gender, 'Choose…')) + fg('Category', sel('p-c', db.settings.categories, p.category, 'Choose…')) + fg('Zone', sel('p-z', zones, p.zone, 'Choose…')) + fg('Class', sel('p-k', db.settings.classes || [], p.cls, 'Choose…')) + fg('House or group', txt('p-h', p.house, 'text', 'Optional')) + fg('Phone', txt('p-ph', p.phone, 'tel', 'Optional'), true) + '</div>' +
@@ -629,9 +630,9 @@
   /* ---------------------------------------------------------------- router and events */
   function render() {
     var hash = location.hash.replace(/^#\/?/, '') || (PUBLIC ? 'leaderboard' : 'overview'), p = hash.split('/'), inner, crumb;
-    if (PUBLIC && ['leaderboard', 'competitions', 'competition', 'schedule', 'play'].indexOf(p[0]) < 0) { p = ['leaderboard']; hash = 'leaderboard'; }
+    if (PUBLIC && ['leaderboard', 'competitions', 'competition', 'schedule', 'play', 'zone'].indexOf(p[0]) < 0) { p = ['leaderboard']; hash = 'leaderboard'; }
     if (p[0] === 'competition') { inner = view.competition(p[1]); crumb = 'Competitions / <b>Results</b>'; }
-    else if (view[p[0]]) { inner = view[p[0]](p[1]); crumb = '<b>' + ({ overview: 'Overview', schedule: 'Schedule', participants: 'Participants', competitions: 'Competitions', leaderboard: 'Leaderboard', settings: 'Settings', games: 'Virtual games', play: 'Play a game' }[p[0]]) + '</b>'; }
+    else if (view[p[0]]) { inner = view[p[0]](p[1]); crumb = '<b>' + ({ overview: 'Overview', schedule: 'Schedule', participants: 'Participants', competitions: 'Competitions', leaderboard: 'Leaderboard', settings: 'Settings', games: 'Virtual games', play: 'Play a game', zone: 'Zone representatives', submissions: 'Zone submissions' }[p[0]]) + '</b>'; }
     else { inner = head('Not found', 'This page does not exist', '', '<a class="btn" href="#/overview">Go to overview</a>'); crumb = ''; }
     var y = window.scrollY, same = render.last === hash; render.last = hash; pending = false;
     $('#app').innerHTML = shell(crumb, inner); document.body.classList.remove('nav-open');
@@ -646,6 +647,7 @@
     var out = function (e) { if (e) e.preventDefault(); me = null; try { localStorage.removeItem(MEKEY); } catch (x) {} toast('Signed out'); store.refresh(true).then(render); };
     var so = $('#signout'); if (so) so.addEventListener('click', out);
     if (window.CAMP_GAMES) window.CAMP_GAMES.bind(p);
+    if (window.CAMP_ZONE) window.CAMP_ZONE.bind(p);
     $$('[data-session]').forEach(function (li) { li.addEventListener('click', function () { sessionModal(byId('sessions', li.dataset.session)); }); });
 
     if (p[0] === 'schedule') {
@@ -721,7 +723,9 @@
 
   /* virtual games (games.js) draws its own pages with these */
   window.CAMP = { view: view, esc: esc, toast: toast, modal: modal, confirmBox: confirmBox, fg: fg, sel: sel, txt: txt, head: head, signIn: signIn, canEdit: canEdit, say: say, ord: ord, fmtWhen: fmtWhen, icon: icon,
-    db: function () { return db; }, me: function () { return me; }, mode: function () { return mode; }, PUBLIC: PUBLIC };
+    db: function () { return db; }, me: function () { return me; }, mode: function () { return mode; }, PUBLIC: PUBLIC,
+    /* zone submissions (zone.js) also uses these */
+    whyNot: whyNot, eligText: eligText, compLabel: compLabel, gName: gName, uid: uid, byId: byId, participantModal: participantModal, render: render, tag: tag };
 
   window.addEventListener('hashchange', render);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#modal-root').innerHTML) { $('#modal-root').innerHTML = ''; if (pending) render(); } });

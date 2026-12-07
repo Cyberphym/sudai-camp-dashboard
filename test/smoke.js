@@ -119,6 +119,34 @@ function fakeUpstash() {
     await host('close');
     check('games: closing the game forgets its players', JSON.parse((await call('GET', '/api/game?t=' + p1.t)).body).game === null);
 
+    /* ---- zone submissions (zones.js), on the full starting data with two Agege delegates */
+    const zdata = JSON.parse(JSON.stringify(require('../public/seed.js')));
+    zdata.participants = [{ id: 'p1', no: 'C001', name: 'Test Delegate', gender: 'Male', zone: 'Agege', phone: '08012345678', reg: 'REG-p1' }, { id: 'p2', no: 'C002', name: 'Second Delegate', gender: 'Male', zone: 'Agege', phone: '08022222222', reg: 'REG-p2' }];
+    await call('POST', '/api/restore', { code: 'testcode', data: zdata });
+    const full0 = JSON.parse((await call('GET', '/api/state', null, officer)).body), pub0 = JSON.parse((await call('GET', '/api/state')).body);
+    const zcode = full0.zoneCodes.Agege, codesA = full0.zoneCodes;
+    check('zones: every zone has a code, which only officers receive', Object.keys(codesA).length === full0.zones.length && /^[A-Z2-9]{6}$/.test(zcode) && Object.keys(pub0.zoneCodes).length === 0);
+    const Z = async (p, b) => { const r = await call('POST', '/api/zone/' + p, Object.assign({ zcode }, b)); return { status: r.status, d: JSON.parse(r.body) }; };
+    check('zones: a wrong zone code is refused', (await call('GET', '/api/zone', null, { 'X-Zone-Code': 'AAAAAA' })).status === 403);
+    const zv = JSON.parse((await call('GET', '/api/zone', null, { 'X-Zone-Code': zcode.toLowerCase() })).body);
+    check('zones: the zone page lists every competition except class exams and paper presentation', zv.zone === 'Agege' && zv.comps.some((c) => c.id === 'c13') && zv.comps.some((c) => c.id === 'c5') && !zv.comps.some((c) => c.type === 'Class exam' || /^Paper/.test(c.name)) && zv.people.some((p) => p.id === 'p1') && zv.people.every((p) => p.phone === undefined));
+    const n1 = await Z('nominate', { comp: 'c5', participant: 'p1' });
+    check('zones: a delegate from the list is put forward, awaiting a check', n1.status === 200 && n1.d.noms.length === 1 && n1.d.noms[0].status === 'pending');
+    check('zones: the same delegate cannot be put forward twice', (await Z('nominate', { comp: 'c5', participant: 'p1' })).status === 409);
+    const n2 = await Z('nominate', { comp: 'c13', name: 'Typed  Name', gender: 'Female', cls: 'KG', reg: 'R-9' });
+    check('zones: a name not on the list can be typed in', n2.status === 200 && n2.d.noms.some((n) => n.name === 'Typed Name' && n.reg === 'R-9' && !n.participant));
+    check('zones: no more names than the competition allows', (await Z('nominate', { comp: 'c13', name: 'Second Name', gender: 'Male', cls: 'KG' })).status === 409);
+    check('zones: class exams and paper presentation are refused', (await Z('nominate', { comp: 'x01', name: 'Some Name', gender: 'Male' })).status === 404 && (await Z('nominate', { comp: 'c15', name: 'Some Name', gender: 'Male' })).status === 404);
+    check("zones: another zone's delegate cannot be picked", (await Z('nominate', { comp: 'c8', participant: 'nobody' })).status === 400);
+    const zafter = JSON.parse((await call('GET', '/api/state', null, officer)).body), pub1 = JSON.parse((await call('GET', '/api/state')).body);
+    check('zones: names put forward wait for officers and are not public; nothing joins a competition yet', zafter.nominations.length === 2 && pub1.nominations.length === 0 && !zafter.entries.some((e) => e.comp === 'c5' || e.comp === 'c13') && zafter.participants.length === 2);
+    check('zones: a name awaiting a check can be withdrawn', (await Z('withdraw', { id: n2.d.noms.find((n) => n.name === 'Typed Name').id })).d.noms.length === 1);
+    await call('POST', '/api/op', { code: 'testcode', ops: [{ settings: { zoneClosed: true } }] });
+    check('zones: nothing can be put forward once officers close submissions', (await Z('nominate', { comp: 'c14', name: 'Late Name', gender: 'Male' })).status === 409);
+    await call('POST', '/api/op', { code: 'testcode', ops: [{ settings: { zoneClosed: false } }, { zoneCode: 'Agege' }] });
+    const newCode = JSON.parse((await call('GET', '/api/state', null, officer)).body).zoneCodes.Agege;
+    check("zones: a new code replaces the zone's old one at once", newCode !== zcode && (await call('GET', '/api/zone', null, { 'X-Zone-Code': zcode })).status === 403 && (await call('GET', '/api/zone', null, { 'X-Zone-Code': newCode })).status === 200);
+
     /* keep this last for this server: it locks out 127.0.0.1 */
     let locked = 0;
     for (let i = 0; i < 12 && !locked; i++) if ((await call('POST', '/api/check', { code: 'guess' + i })).status === 429) locked = i + 1;
@@ -130,6 +158,7 @@ function fakeUpstash() {
     const b = await start(); running.push(b);
     const kept = JSON.parse((await b.call('GET', '/api/state', null, officer)).body);
     check('data file: records survive a restart', kept.participants.some((p) => p.id === 'p2' && p.phone === '08022222222'));
+    check('data file: zone codes and names put forward survive a restart', kept.zoneCodes['Abeokuta 1'] === codesA['Abeokuta 1'] && kept.nominations.length === 1);
     await b.stop();
     /* data made from an older starting list: the sports set-up is brought up to date without touching used competitions */
     const old = JSON.parse(JSON.stringify(require('../public/seed.js')));
@@ -140,7 +169,8 @@ function fakeUpstash() {
       { id: 's040', date: '2026-12-26', start: '20:30', end: '21:20', title: 'Radio ITC / Crew session / CBS', kind: 'Session', facilitator: '', competition: '' });
     old.logs = [{ id: 's040', status: 'Held' }];
     /* before starting list 9: one mixed spelling bee (c9) and one class exam per class (x01 to x10, category = the class) */
-    old.competitions = old.competitions.filter((c) => !['c13', 'c14'].includes(c.id) && !/^x1[1-7]$/.test(c.id));
+    old.competitions = old.competitions.filter((c) => !['c13', 'c14', 'c15'].includes(c.id) && !/^x1[1-7]$/.test(c.id));
+    old.competitions.find((c) => c.id === 'c10').category = 'Mixed';
     old.competitions.forEach((c) => { if (/^x\d/.test(c.id)) c.category = c.classes[0]; });
     old.competitions.push({ id: 'c9', name: 'Spelling Bee', type: 'Other', category: 'Mixed', entrant: 'participant', rank: 'high', status: 'Upcoming', session: '', notes: '' });
     old.competitions.forEach((c) => { delete c.medals; delete c.unit; delete c.squadMax; delete c.perZone; delete c.gender; delete c.classes; c.notes = ''; });
@@ -156,7 +186,7 @@ function fakeUpstash() {
     check('older data: football gets champion-only medals and a 15-player limit', comp('c5').medals === 'champion' && comp('c5').squadMax === 15 && comp('c5').notes.length > 0);
     check('older data: notes an officer wrote are kept', comp('c6').notes === 'Kept by an officer' && comp('c6').unit === 'games');
     const sp = up4.sessions.filter((s) => /^sp/.test(s.id));
-    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 10);
+    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 11);
     const cbs = up4.sessions.filter((s) => /^cbs\d/.test(s.id));
     check('older data: the CBS programs are added, and the unlogged Radio ITC placeholder gives way to them', cbs.length === 36 && cbs.every((s) => s.kind === 'CBS') && !up4.sessions.some((s) => s.id === 's022') && up4.sessions.some((s) => s.id === 's040'));
     check('older data: the sports categories Male and Female read Brothers and Sisters', comp('c5').category === 'Brothers' && comp('c6').category === 'Brothers' && comp('c8').category === 'Sisters' && !up4.competitions.some((c) => /^(Male|Female)$/.test(c.category)));
@@ -164,6 +194,8 @@ function fakeUpstash() {
     check("older data: brothers' and sisters' sports get their gender rule", comp("c5").gender === "Male" && comp("c8").gender === "Female" && !comp("c1").gender);
     check('older data: the unused mixed spelling bee gives way to junior and senior, one representative per zone', !comp('c9') && comp('c13').category === 'Junior' && comp('c14').category === 'Senior' && comp('c13').perZone === 1 && comp('c14').classes.includes('Upper 2 (SS 2 & SS 3)'));
     check("older data: class exams KG to Upper 2 split into brothers' and sisters', Dawah and Abaahu/Ummuat stay combined", comp('x01').category === 'KG, Brothers' && comp('x01').gender === 'Male' && comp('x11').gender === 'Female' && comp('x17').classes[0] === 'Upper 2 (SS 2 & SS 3)' && !comp('x08').gender && comp('x08').classes[0] === 'Dawah 1' && up4.competitions.filter((c) => c.type === 'Class exam').length === 17);
+    check('older data: paper presentation becomes English and Arabic', comp('c10').category === 'English' && comp('c15').category === 'Arabic');
+    check('older data: zone codes are never sent to the public page', Object.keys(up4.zoneCodes || {}).length === 0);
     /* an item an officer deletes after the upgrade does not come back on the next start */
     await u.call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'delete', ops: [{ c: 'sessions', id: 'sp01', v: null }, { c: 'sessions', id: 'cbs01', v: null }] });
     await u.stop();
