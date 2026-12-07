@@ -595,6 +595,10 @@ body.is-play .gm-fb--bar .gm-fb__icon { width: 46px; height: 46px; } body.is-pla
 .zn-linkrow { display: flex; gap: 8px; } .zn-linkrow .input { flex: 1; min-width: 0; }
 .zn-codes td.acts, .zn-subs td.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
 .zn-code-val { font: 800 15px/1.4 var(--head); letter-spacing: .12em; color: var(--navy-700); }
+.zn-codecell { display: inline-flex; align-items: center; gap: 6px; }
+.zn-copy { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--grey-400); border-radius: 4px; background: var(--white); color: var(--navy-700); cursor: pointer; transition: color var(--t), border-color var(--t); }
+.zn-copy:hover, .zn-copy:focus-visible { color: var(--red); border-color: var(--red); }
+.zn-copy svg { width: 16px; height: 16px; }
 @media (max-width: 640px) {
   .zn-grid { grid-template-columns: 1fr; }
   .zn-add { flex-direction: column; }

@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 11,
+  "seedVersion": 12,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -2189,7 +2189,8 @@
    "classes": [
     "Upper 1 (JSS 3 & SS 1)",
     "Upper 2 (SS 2 & SS 3)"
-   ]
+   ],
+   "perZone": 1
   },
   {
    "id": "c2",
@@ -2208,7 +2209,8 @@
     "Lower A (Pry 5 & 6)",
     "Middle Class (JSS 1 & 2)",
     "Upper 1 (JSS 3 & SS 1)"
-   ]
+   ],
+   "perZone": 1
   },
   {
    "id": "c3",
@@ -2227,7 +2229,8 @@
     "Lower A (Pry 5 & 6)",
     "Middle Class (JSS 1 & 2)",
     "Upper 1 (JSS 3 & SS 1)"
-   ]
+   ],
+   "squadMax": 2
   },
   {
    "id": "c4",
@@ -2242,7 +2245,8 @@
    "classes": [
     "Upper 1 (JSS 3 & SS 1)",
     "Upper 2 (SS 2 & SS 3)"
-   ]
+   ],
+   "squadMax": 2
   },
   {
    "id": "c5",

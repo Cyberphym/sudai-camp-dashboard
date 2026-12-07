@@ -52,7 +52,8 @@
   var personLabel = function (p) { return (p.no ? p.no + ' · ' : '') + p.name + (p.cls ? ' · ' + p.cls : ''); };
   function rule(c) {
     var lim = c.limit, bits = [];
-    if (c.entrant === 'zone') bits.push(lim === 1 ? 'One player represents your zone' : 'Your zone’s team' + (lim ? ', up to ' + lim + ' players' : ''));
+    var who = c.type === 'Sport' ? 'player' : 'representative';
+    if (c.entrant === 'zone') bits.push(lim === 1 ? 'One ' + who + ' for your zone' : 'Your zone’s team' + (lim ? ', up to ' + lim + ' ' + who + 's' : ''));
     else bits.push(lim === 1 ? 'One representative per zone' : lim ? 'Up to ' + lim + ' representatives per zone' : 'Your zone’s representatives');
     var el = C.eligText(c); if (el) bits.push(el.replace(/\.$/, ''));
     return esc(bits.join('. ') + '.') + (c.notes ? ' <span class="zn-notes">' + esc(c.notes) + '</span>' : '');
@@ -135,6 +136,7 @@
 
   /* ---------------------------------------------------------------- officers' page */
   var zoneLink = function () { return location.origin + location.pathname.replace(/[^/]*$/, '') + 'live#/zone'; };
+  var COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   var meName = function () { var m = C.me(); return m ? m.name : 'Officer'; };
   function copyText(text, done) {
     var fallback = function () { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); done(); };
@@ -166,7 +168,7 @@
       return top + '<section class="card"><div class="card__body"><div class="stack"><p>Send each zone coordinator the zone page link and their zone’s code (“Copy message” puts both in one message for WhatsApp). A coordinator only sees and changes their own zone’s list. If a code gets out, give that zone a new one: the old one stops working at once.</p>' +
         fg('Zone page', '<div class="zn-linkrow"><input class="input" id="zn-link" readonly value="' + esc(link) + '"><button class="btn" id="zn-copylink">Copy link</button></div>') + '</div></div>' +
         '<div class="table-wrap"><table class="cards zn-codes"><thead><tr><th>Zone</th><th>Code</th><th></th></tr></thead><tbody>' +
-        db.zones.map(function (z) { return z.name; }).sort().map(function (z) { return '<tr><td data-main><span class="cell-title">' + esc(z) + '</span></td><td data-l="Code"><code class="zn-code-val">' + esc(codes[z] || '—') + '</code></td><td class="acts"><button class="link" data-copymsg="' + esc(z) + '">Copy message</button> <button class="link" data-newcode="' + esc(z) + '">New code</button></td></tr>'; }).join('') +
+        db.zones.map(function (z) { return z.name; }).sort().map(function (z) { return '<tr><td data-main><span class="cell-title">' + esc(z) + '</span></td><td data-l="Code"><span class="zn-codecell"><code class="zn-code-val">' + esc(codes[z] || '—') + '</code>' + (codes[z] ? '<button type="button" class="zn-copy" data-copycode="' + esc(z) + '" title="Copy ' + esc(z) + '’s code" aria-label="Copy ' + esc(z) + '’s code">' + COPY + '</button>' : '') + '</span></td><td class="acts"><button class="link" data-copymsg="' + esc(z) + '">Copy message</button> <button class="link" data-newcode="' + esc(z) + '">New code</button></td></tr>'; }).join('') +
         '</tbody></table></div></section>';
     }
     var zonesUsed = all.map(function (n) { return n.zone; }).filter(function (z, i, a) { return a.indexOf(z) === i; }).sort();
@@ -241,6 +243,7 @@
       C.say([{ c: 'nominations', id: n.id, v: rec }], 'Moved ' + n.name + ' (' + n.zone + ') back to awaiting a check').then(function (ok) { if (ok) toast(n.name + ' is awaiting a check again'); });
     }); });
     var cl = $('#zn-copylink'); if (cl) cl.addEventListener('click', function () { copyText(zoneLink(), function () { toast('Link copied'); }); });
+    $$('[data-copycode]').forEach(function (b) { b.addEventListener('click', function () { var z = b.dataset.copycode; copyText((db.zoneCodes || {})[z] || '', function () { toast(z + '’s code copied'); }); }); });
     $$('[data-copymsg]').forEach(function (b) { b.addEventListener('click', function () { var z = b.dataset.copymsg; copyText(message(z, (db.zoneCodes || {})[z] || ''), function () { toast('Message for ' + z + ' copied'); }); }); });
     $$('[data-newcode]').forEach(function (b) { b.addEventListener('click', function () {
       var z = b.dataset.newcode;

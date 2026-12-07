@@ -121,6 +121,12 @@ function upgradeSeed(db, SEED) {
     var cur = db.competitions.filter(function (c) { return c.id === id; })[0], sc = SEED.competitions.filter(function (c) { return c.id === id; })[0];
     if (!cur || !sc) return; if (!(cur.classes || []).length) cur.classes = sc.classes.slice(); if (!cur.notes) cur.notes = sc.notes;
   });
+  /* starting list 12: one representative per zone in each Qur'an competition, a team of two in each Quiz competition.
+     Limits only, so set whatever the status, but never over a limit an officer has set */
+  if ((db.settings.seedVersion || 1) < 12) db.competitions.forEach(function (c) {
+    if ((c.id === 'c1' || c.id === 'c2') && c.perZone == null && c.entrant === 'participant') c.perZone = 1;
+    if ((c.id === 'c3' || c.id === 'c4') && c.squadMax == null && c.entrant === 'zone') c.squadMax = 2;
+  });
   var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
   db.competitions = db.competitions.filter(function (c) { return ['c7', 'c9'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
   SEED.competitions.forEach(function (sc, i) {
