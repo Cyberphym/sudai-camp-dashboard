@@ -1,6 +1,6 @@
 FROM node:22-alpine
 WORKDIR /app
-COPY package.json server.js game.js ./
+COPY package.json server.js game.js zones.js ./
 COPY public ./public
 COPY quiz ./quiz
 # The data file lives in /data. Mount a persistent volume there (Railway: add a volume at /data;
