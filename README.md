@@ -54,6 +54,17 @@ For other competitions, Edit can limit how many representatives each zone enters
 
 The link works for anyone who can reach the server. On the camp laptop that means people on the same Wi-Fi or hotspot. For people outside the camp to follow, run the same folder on an online Node.js host (any service that runs `node server.js` and keeps the data file, such as a small VPS) and share that address instead; set `CAMP_CODE` to something private there.
 
+## Virtual games
+
+A live quiz for the nights at Radio ITC, played on phones instead of Wayground.
+
+1. An officer signs in, opens **Virtual games**, picks a category (or Mixed), the number of questions and the seconds for each, and selects **Create game**. Put that screen on the projector (**Full screen**).
+2. Delegates open the public page, choose **Play**, and enter the 4-digit game code from the screen, their name and their zone. Nobody needs an account. They tap **I’m ready**.
+3. When enough people are ready, select **Start the game**. Each question closes when the time runs out or everyone has answered. Then the screen shows the right answer and the top five. Select **Next question** to go on.
+4. At the end, everyone sees the final leaderboard. The officer and every player can select **Download leaderboard image** to get a picture in the camp flyer style. Finished games stay under **Past games**.
+
+A right answer earns 500 points, plus up to 500 more for answering quickly. The questions are in the `quiz` folder, one file per category. Questions not used in an earlier game come up first. Run `node quiz/check.js` after editing them.
+
 ## Files
 
 - `server.js`: the server and the data file handling (no dependencies).

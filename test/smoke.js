@@ -85,6 +85,35 @@ function fakeUpstash() {
     const preCopy = fs.readdirSync(path.join(dir, 'backups')).find((f) => /-before-removal\.json$/.test(f));
     check('removing many participants saves a copy first', cleared.status === 200 && !JSON.parse(cleared.body).participants.some((p) => /^m\d/.test(p.id)) && !!preCopy && JSON.parse(fs.readFileSync(path.join(dir, 'backups', preCopy), 'utf8')).participants.filter((p) => /^m\d/.test(p.id)).length === 22);
 
+    /* virtual games: create, join, answer, finish; the result is saved and answers stay hidden until the reveal */
+    const G = async (p, b) => { const r = await call('POST', '/api/game/' + p, b); return { status: r.status, d: JSON.parse(r.body) }; };
+    const host = (action, extra) => G('host', Object.assign({ code: 'testcode', by: 'Test', action }, extra));
+    check('games: a wrong code cannot run a game', (await G('host', { code: 'nope', action: 'create' })).status === 403);
+    const hv = (await host('create', { category: 'mathematics', count: 3, seconds: 20 })).d;
+    check('games: an officer creates a game with a 4-digit code', hv.phase === 'lobby' && /^\d{4}$/.test(hv.pin) && hv.total === 3 && hv.categories.some((c) => c.id === 'mathematics'));
+    const outside = JSON.parse((await call('GET', '/api/game')).body);
+    check('games: the code is not shown to people outside the game', outside.game && outside.pin === undefined);
+    check('games: a wrong game code is refused', (await G('join', { pin: '0000' === hv.pin ? '1111' : '0000', name: 'Ali' })).status === 404);
+    const p1 = (await G('join', { pin: hv.pin, name: 'Ali Musa', zone: 'Agege' })).d, p2 = (await G('join', { pin: hv.pin, name: 'Zainab', zone: 'Ifo' })).d;
+    check('games: players join with a name only', !!p1.t && p1.view.me.name === 'Ali Musa' && p1.view.pin === hv.pin);
+    check('games: two players cannot share a name', (await G('join', { pin: hv.pin, name: 'ali musa' })).status === 400);
+    await G('ready', { t: p1.t });
+    await host('start');
+    const q = JSON.parse((await call('GET', '/api/game?t=' + p1.t)).body);
+    check('games: players do not get the right answer during a question', q.phase === 'question' && q.q.a.length === 4 && q.right === undefined && q.left > 0);
+    const right = (await host('reveal', {})).d.right; await host('next');   /* host sees the answer; move to question 2 */
+    const hq = JSON.parse((await call('GET', '/api/game?host=1', null, officer)).body);
+    await G('answer', { t: p1.t, idx: hq.idx, c: hq.right }); const a2 = await G('answer', { t: p2.t, idx: hq.idx, c: (hq.right + 1) % 4 });
+    check('games: the question closes once everyone has answered', a2.d.phase === 'reveal' && a2.d.me.pts === 0 && right >= 0);
+    const r1 = JSON.parse((await call('GET', '/api/game?t=' + p1.t)).body);
+    check('games: a right answer scores 500 to 1000 points', r1.me.pts >= 500 && r1.me.pts <= 1000 && r1.me.rank === 1);
+    check('games: a late answer is refused', (await G('answer', { t: p1.t, idx: hq.idx, c: 0 })).status === 400);
+    await host('next'); await host('reveal'); const fin = (await host('next')).d;
+    const gsaved = JSON.parse((await call("GET", "/api/state")).body).games[0];
+    check('games: the final leaderboard is saved in the camp data', fin.phase === "final" && gsaved && gsaved.players[0].name === "Ali Musa" && gsaved.players.length === 2 && gsaved.questions === 3);
+    await host('close');
+    check('games: closing the game forgets its players', JSON.parse((await call('GET', '/api/game?t=' + p1.t)).body).game === null);
+
     /* keep this last for this server: it locks out 127.0.0.1 */
     let locked = 0;
     for (let i = 0; i < 12 && !locked; i++) if ((await call('POST', '/api/check', { code: 'guess' + i })).status === 429) locked = i + 1;

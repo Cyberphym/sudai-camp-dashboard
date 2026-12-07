@@ -1,0 +1,905 @@
+{
+  "category": "General Knowledge",
+  "questions": [
+    {
+      "q": "What is the chemical symbol for gold?",
+      "a": [
+        "Au",
+        "Ag",
+        "Go",
+        "Gd"
+      ]
+    },
+    {
+      "q": "Which element has the chemical symbol Na?",
+      "a": [
+        "Sodium",
+        "Nitrogen",
+        "Neon",
+        "Nickel"
+      ]
+    },
+    {
+      "q": "What is the chemical formula of water?",
+      "a": [
+        "H2O",
+        "HO2",
+        "H2O2",
+        "CO2"
+      ]
+    },
+    {
+      "q": "Which gas do green plants take in for photosynthesis?",
+      "a": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen",
+        "Hydrogen"
+      ]
+    },
+    {
+      "q": "Which part of a cell is called its 'powerhouse'?",
+      "a": [
+        "Mitochondria",
+        "Nucleus",
+        "Ribosome",
+        "Cell membrane"
+      ]
+    },
+    {
+      "q": "What is the largest organ of the human body?",
+      "a": [
+        "Skin",
+        "Liver",
+        "Heart",
+        "Brain"
+      ]
+    },
+    {
+      "q": "How many bones are in the body of an adult human?",
+      "a": [
+        "206",
+        "208",
+        "212",
+        "196"
+      ]
+    },
+    {
+      "q": "How many chambers does the human heart have?",
+      "a": [
+        "4",
+        "2",
+        "3",
+        "6"
+      ]
+    },
+    {
+      "q": "Which blood cells fight infection in the body?",
+      "a": [
+        "White blood cells",
+        "Red blood cells",
+        "Platelets",
+        "Plasma cells"
+      ]
+    },
+    {
+      "q": "Which vitamin does the skin make when exposed to sunlight?",
+      "a": [
+        "Vitamin D",
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin K"
+      ]
+    },
+    {
+      "q": "Lack of vitamin C in the diet causes which disease?",
+      "a": [
+        "Scurvy",
+        "Rickets",
+        "Beriberi",
+        "Goitre"
+      ]
+    },
+    {
+      "q": "Kwashiorkor is mainly caused by a lack of what in the diet?",
+      "a": [
+        "Protein",
+        "Vitamin A",
+        "Iron",
+        "Fat"
+      ]
+    },
+    {
+      "q": "Which insect spreads malaria?",
+      "a": [
+        "Female Anopheles mosquito",
+        "Male Anopheles mosquito",
+        "Tsetse fly",
+        "Housefly"
+      ]
+    },
+    {
+      "q": "Which insect spreads sleeping sickness?",
+      "a": [
+        "Tsetse fly",
+        "Mosquito",
+        "Sandfly",
+        "Blackfly"
+      ]
+    },
+    {
+      "q": "Which gas makes up most of the Earth's air?",
+      "a": [
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide",
+        "Argon"
+      ]
+    },
+    {
+      "q": "What is the SI unit of force?",
+      "a": [
+        "Newton",
+        "Joule",
+        "Watt",
+        "Pascal"
+      ]
+    },
+    {
+      "q": "In what unit is electrical resistance measured?",
+      "a": [
+        "Ohm",
+        "Volt",
+        "Ampere",
+        "Coulomb"
+      ]
+    },
+    {
+      "q": "At sea level, at what temperature does pure water boil?",
+      "a": [
+        "100°C",
+        "90°C",
+        "120°C",
+        "212°C"
+      ]
+    },
+    {
+      "q": "At what temperature does water freeze on the Fahrenheit scale?",
+      "a": [
+        "32°F",
+        "0°F",
+        "100°F",
+        "212°F"
+      ]
+    },
+    {
+      "q": "Which planet is closest to the Sun?",
+      "a": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Earth"
+      ]
+    },
+    {
+      "q": "Which is the largest planet in our solar system?",
+      "a": [
+        "Jupiter",
+        "Saturn",
+        "Neptune",
+        "Earth"
+      ]
+    },
+    {
+      "q": "How many planets are in our solar system?",
+      "a": [
+        "8",
+        "9",
+        "7",
+        "10"
+      ]
+    },
+    {
+      "q": "Which element has atomic number 1?",
+      "a": [
+        "Hydrogen",
+        "Helium",
+        "Oxygen",
+        "Carbon"
+      ]
+    },
+    {
+      "q": "What is the chemical name of common table salt?",
+      "a": [
+        "Sodium chloride",
+        "Sodium carbonate",
+        "Calcium chloride",
+        "Potassium nitrate"
+      ]
+    },
+    {
+      "q": "Which metal is a liquid at room temperature?",
+      "a": [
+        "Mercury",
+        "Lead",
+        "Tin",
+        "Aluminium"
+      ]
+    },
+    {
+      "q": "What is the loss of water vapour from the leaves of a plant called?",
+      "a": [
+        "Transpiration",
+        "Respiration",
+        "Photosynthesis",
+        "Germination"
+      ]
+    },
+    {
+      "q": "What is the green pigment in plants called?",
+      "a": [
+        "Chlorophyll",
+        "Haemoglobin",
+        "Melanin",
+        "Keratin"
+      ]
+    },
+    {
+      "q": "Which organ of the body produces insulin?",
+      "a": [
+        "Pancreas",
+        "Liver",
+        "Kidney",
+        "Stomach"
+      ]
+    },
+    {
+      "q": "Which blood group is known as the universal donor?",
+      "a": [
+        "O negative",
+        "AB positive",
+        "A positive",
+        "B negative"
+      ]
+    },
+    {
+      "q": "Who stated the three laws of motion?",
+      "a": [
+        "Isaac Newton",
+        "Albert Einstein",
+        "Galileo Galilei",
+        "Michael Faraday"
+      ]
+    },
+    {
+      "q": "Sound cannot travel through which of these?",
+      "a": [
+        "A vacuum",
+        "Water",
+        "Steel",
+        "Air"
+      ]
+    },
+    {
+      "q": "Which instrument measures air pressure?",
+      "a": [
+        "Barometer",
+        "Thermometer",
+        "Hygrometer",
+        "Ammeter"
+      ]
+    },
+    {
+      "q": "What is the smallest unit of life?",
+      "a": [
+        "The cell",
+        "The atom",
+        "The tissue",
+        "The organ"
+      ]
+    },
+    {
+      "q": "Which two things does iron need in order to rust?",
+      "a": [
+        "Water and oxygen",
+        "Oxygen and nitrogen",
+        "Water and salt",
+        "Heat and light"
+      ]
+    },
+    {
+      "q": "A light-year is a measure of what?",
+      "a": [
+        "Distance",
+        "Time",
+        "Speed",
+        "Brightness"
+      ]
+    },
+    {
+      "q": "What is the normal temperature of the human body?",
+      "a": [
+        "About 37°C",
+        "About 35°C",
+        "About 40°C",
+        "About 30°C"
+      ]
+    },
+    {
+      "q": "Which part of the eye controls how much light enters it?",
+      "a": [
+        "Iris",
+        "Retina",
+        "Lens",
+        "Cornea"
+      ]
+    },
+    {
+      "q": "What is the capital of Ogun State?",
+      "a": [
+        "Abeokuta",
+        "Ota",
+        "Ijebu-Ode",
+        "Sagamu"
+      ]
+    },
+    {
+      "q": "What is the capital of Kwara State?",
+      "a": [
+        "Ilorin",
+        "Offa",
+        "Lokoja",
+        "Osogbo"
+      ]
+    },
+    {
+      "q": "What is the capital of Osun State?",
+      "a": [
+        "Osogbo",
+        "Ile-Ife",
+        "Ilesa",
+        "Ede"
+      ]
+    },
+    {
+      "q": "What is the capital of Akwa Ibom State?",
+      "a": [
+        "Uyo",
+        "Calabar",
+        "Eket",
+        "Ikot Ekpene"
+      ]
+    },
+    {
+      "q": "What is the capital of Borno State?",
+      "a": [
+        "Maiduguri",
+        "Damaturu",
+        "Yola",
+        "Bauchi"
+      ]
+    },
+    {
+      "q": "What is the capital of Bayelsa State?",
+      "a": [
+        "Yenagoa",
+        "Port Harcourt",
+        "Asaba",
+        "Brass"
+      ]
+    },
+    {
+      "q": "What is the capital of Ebonyi State?",
+      "a": [
+        "Abakaliki",
+        "Afikpo",
+        "Enugu",
+        "Awka"
+      ]
+    },
+    {
+      "q": "What is the capital of Nasarawa State?",
+      "a": [
+        "Lafia",
+        "Keffi",
+        "Jos",
+        "Makurdi"
+      ]
+    },
+    {
+      "q": "What is the capital of Lagos State?",
+      "a": [
+        "Ikeja",
+        "Lagos Island",
+        "Victoria Island",
+        "Epe"
+      ]
+    },
+    {
+      "q": "How many states does Nigeria have?",
+      "a": [
+        "36",
+        "37",
+        "35",
+        "30"
+      ]
+    },
+    {
+      "q": "In which Nigerian town do the Rivers Niger and Benue meet?",
+      "a": [
+        "Lokoja",
+        "Onitsha",
+        "Makurdi",
+        "Jebba"
+      ]
+    },
+    {
+      "q": "What is the highest point in Nigeria?",
+      "a": [
+        "Chappal Waddi",
+        "Olumo Rock",
+        "Idanre Hills",
+        "Shere Hills"
+      ]
+    },
+    {
+      "q": "In which year did Nigeria become independent?",
+      "a": [
+        "1960",
+        "1963",
+        "1957",
+        "1914"
+      ]
+    },
+    {
+      "q": "In which year did Nigeria become a republic?",
+      "a": [
+        "1963",
+        "1960",
+        "1966",
+        "1979"
+      ]
+    },
+    {
+      "q": "In which year were Northern and Southern Nigeria joined together?",
+      "a": [
+        "1914",
+        "1900",
+        "1960",
+        "1861"
+      ]
+    },
+    {
+      "q": "Which state is called the 'Gateway State'?",
+      "a": [
+        "Ogun",
+        "Lagos",
+        "Kwara",
+        "Ondo"
+      ]
+    },
+    {
+      "q": "Which Nigerian city is known as the 'Coal City'?",
+      "a": [
+        "Enugu",
+        "Jos",
+        "Kano",
+        "Port Harcourt"
+      ]
+    },
+    {
+      "q": "On which river is the Kainji Dam?",
+      "a": [
+        "River Niger",
+        "River Benue",
+        "River Kaduna",
+        "River Ogun"
+      ]
+    },
+    {
+      "q": "Which of these countries does NOT share a border with Nigeria?",
+      "a": [
+        "Ghana",
+        "Benin",
+        "Niger",
+        "Cameroon"
+      ]
+    },
+    {
+      "q": "Who designed the Nigerian flag?",
+      "a": [
+        "Taiwo Akinkunmi",
+        "Herbert Macaulay",
+        "Ben Enwonwu",
+        "Nnamdi Azikiwe"
+      ]
+    },
+    {
+      "q": "Who was Nigeria's first President?",
+      "a": [
+        "Nnamdi Azikiwe",
+        "Tafawa Balewa",
+        "Obafemi Awolowo",
+        "Ahmadu Bello"
+      ]
+    },
+    {
+      "q": "Who was Nigeria's first Prime Minister?",
+      "a": [
+        "Abubakar Tafawa Balewa",
+        "Nnamdi Azikiwe",
+        "Ahmadu Bello",
+        "Herbert Macaulay"
+      ]
+    },
+    {
+      "q": "Which Nigerian won the Nobel Prize in Literature in 1986?",
+      "a": [
+        "Wole Soyinka",
+        "Chinua Achebe",
+        "Ben Okri",
+        "Cyprian Ekwensi"
+      ]
+    },
+    {
+      "q": "Which bird appears on Nigeria's coat of arms?",
+      "a": [
+        "Eagle",
+        "Hawk",
+        "Peacock",
+        "Dove"
+      ]
+    },
+    {
+      "q": "In which city is the headquarters of the African Union?",
+      "a": [
+        "Addis Ababa",
+        "Nairobi",
+        "Abuja",
+        "Cairo"
+      ]
+    },
+    {
+      "q": "What is the longest river in Africa?",
+      "a": [
+        "Nile",
+        "Congo",
+        "Niger",
+        "Zambezi"
+      ]
+    },
+    {
+      "q": "What is the largest country in Africa by area?",
+      "a": [
+        "Algeria",
+        "DR Congo",
+        "Sudan",
+        "Nigeria"
+      ]
+    },
+    {
+      "q": "What is the largest desert in Africa?",
+      "a": [
+        "Sahara",
+        "Kalahari",
+        "Namib",
+        "Gobi"
+      ]
+    },
+    {
+      "q": "What is the highest mountain in Africa?",
+      "a": [
+        "Kilimanjaro",
+        "Mount Kenya",
+        "Mount Cameroon",
+        "Mount Elgon"
+      ]
+    },
+    {
+      "q": "What is the capital of Ghana?",
+      "a": [
+        "Accra",
+        "Kumasi",
+        "Lomé",
+        "Tamale"
+      ]
+    },
+    {
+      "q": "What is the capital of Saudi Arabia?",
+      "a": [
+        "Riyadh",
+        "Jeddah",
+        "Makkah",
+        "Madinah"
+      ]
+    },
+    {
+      "q": "What is the capital of Australia?",
+      "a": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ]
+    },
+    {
+      "q": "What is the largest ocean in the world?",
+      "a": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean"
+      ]
+    },
+    {
+      "q": "What is the largest country in the world by area?",
+      "a": [
+        "Russia",
+        "Canada",
+        "China",
+        "USA"
+      ]
+    },
+    {
+      "q": "In which mountain range is Mount Everest?",
+      "a": [
+        "Himalayas",
+        "Andes",
+        "Alps",
+        "Rockies"
+      ]
+    },
+    {
+      "q": "Which country is known as the 'Land of the Rising Sun'?",
+      "a": [
+        "Japan",
+        "China",
+        "Korea",
+        "Thailand"
+      ]
+    },
+    {
+      "q": "Which narrow sea passage separates Morocco from Spain?",
+      "a": [
+        "Strait of Gibraltar",
+        "Strait of Hormuz",
+        "Bosporus",
+        "Bab-el-Mandeb"
+      ]
+    },
+    {
+      "q": "Which imaginary line divides the Earth into northern and southern halves?",
+      "a": [
+        "Equator",
+        "Prime Meridian",
+        "Tropic of Cancer",
+        "International Date Line"
+      ]
+    },
+    {
+      "q": "In computing, what does CPU stand for?",
+      "a": [
+        "Central Processing Unit",
+        "Computer Personal Unit",
+        "Central Program Utility",
+        "Control Processing Unit"
+      ]
+    },
+    {
+      "q": "How many bits make one byte?",
+      "a": [
+        "8",
+        "4",
+        "16",
+        "10"
+      ]
+    },
+    {
+      "q": "In computing, what does RAM stand for?",
+      "a": [
+        "Random Access Memory",
+        "Read Access Memory",
+        "Rapid Access Memory",
+        "Run Active Memory"
+      ]
+    },
+    {
+      "q": "On most computers, what does the shortcut Ctrl + C do?",
+      "a": [
+        "Copy",
+        "Cut",
+        "Close",
+        "Paste"
+      ]
+    },
+    {
+      "q": "What is the nickname of Nigeria's senior women's football team?",
+      "a": [
+        "Super Falcons",
+        "Super Eagles",
+        "Black Queens",
+        "Flying Eagles"
+      ]
+    },
+    {
+      "q": "Every how many years are the Summer Olympic Games held?",
+      "a": [
+        "4",
+        "2",
+        "5",
+        "3"
+      ]
+    },
+    {
+      "q": "How many players does a volleyball team have on the court?",
+      "a": [
+        "6",
+        "5",
+        "7",
+        "9"
+      ]
+    },
+    {
+      "q": "Which country won the first FIFA World Cup, in 1930?",
+      "a": [
+        "Uruguay",
+        "Brazil",
+        "Argentina",
+        "Italy"
+      ]
+    },
+    {
+      "q": "In which year did Nigeria win Olympic gold in men's football?",
+      "a": [
+        "1996",
+        "2000",
+        "1992",
+        "2008"
+      ]
+    },
+    {
+      "q": "About how long is a marathon race?",
+      "a": [
+        "42 km",
+        "21 km",
+        "26 km",
+        "50 km"
+      ]
+    },
+    {
+      "q": "How many points win a game of table tennis (with a 2-point lead)?",
+      "a": [
+        "11",
+        "21",
+        "15",
+        "10"
+      ]
+    },
+    {
+      "q": "What is the plural of 'criterion'?",
+      "a": [
+        "Criteria",
+        "Criterions",
+        "Criterias",
+        "Criterion's"
+      ]
+    },
+    {
+      "q": "Which word is spelt correctly?",
+      "a": [
+        "Accommodation",
+        "Accomodation",
+        "Acommodation",
+        "Accommadation"
+      ]
+    },
+    {
+      "q": "Which of these words is spelt correctly?",
+      "a": [
+        "Separate",
+        "Seperate",
+        "Separete",
+        "Seperete"
+      ]
+    },
+    {
+      "q": "Which word means the same as 'benevolent'?",
+      "a": [
+        "Kind",
+        "Cruel",
+        "Clever",
+        "Lazy"
+      ]
+    },
+    {
+      "q": "Which word is the opposite of 'generous'?",
+      "a": [
+        "Stingy",
+        "Kind",
+        "Wealthy",
+        "Humble"
+      ]
+    },
+    {
+      "q": "What is a word that means the opposite of another word called?",
+      "a": [
+        "Antonym",
+        "Synonym",
+        "Homonym",
+        "Acronym"
+      ]
+    },
+    {
+      "q": "Complete: a ___ of lions",
+      "a": [
+        "Pride",
+        "Herd",
+        "Pack",
+        "Flock"
+      ]
+    },
+    {
+      "q": "Which word means the same as 'diligent'?",
+      "a": [
+        "Hardworking",
+        "Careless",
+        "Talkative",
+        "Forgetful"
+      ]
+    },
+    {
+      "q": "What is the female form of 'nephew'?",
+      "a": [
+        "Niece",
+        "Nephewess",
+        "Aunt",
+        "Cousin"
+      ]
+    },
+    {
+      "q": "Which is the largest mammal in the world?",
+      "a": [
+        "Blue whale",
+        "African elephant",
+        "Giraffe",
+        "Hippopotamus"
+      ]
+    },
+    {
+      "q": "Which animal is called the 'ship of the desert'?",
+      "a": [
+        "Camel",
+        "Horse",
+        "Donkey",
+        "Ostrich"
+      ]
+    },
+    {
+      "q": "Which country has the largest population in Africa?",
+      "a": [
+        "Nigeria",
+        "Ethiopia",
+        "Egypt",
+        "DR Congo"
+      ]
+    },
+    {
+      "q": "What is the past tense of the verb 'teach'?",
+      "a": [
+        "Taught",
+        "Teached",
+        "Thought",
+        "Tought"
+      ]
+    },
+    {
+      "q": "What is the plural of 'mouse' (the animal)?",
+      "a": [
+        "Mice",
+        "Mouses",
+        "Mices",
+        "Meese"
+      ]
+    }
+  ]
+}

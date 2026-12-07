@@ -1,0 +1,264 @@
+/* Virtual games: the live quiz (server side in game.js).
+   #/games  officers run the game from here, usually on the projector: pick a category, share the code, start.
+   #/play   delegates join on their phones with the code and a name (no account), on the public page or the dashboard.
+   Both pages ask the server every second while a game is on. The leaderboard can be downloaded as an image
+   in the style of the camp flyers (background in assets/img/game-board.jpg).
+   ES5 on purpose, like camp.js, for old phones. */
+(function () {
+  'use strict';
+  var C = window.CAMP; if (!C) return;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var esc = C.esc, toast = C.toast;
+  var TKEY = 'sudai-game', PKEY = 'sudai-game-player';
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var st = { v: null, at: 0, route: '', poll: null, tick: null, busy: false, sig: '' };
+  var mine = (function () { try { return JSON.parse(localStorage.getItem(TKEY)) || {}; } catch (e) { return {}; } })();   /* { t: token } of this phone's player */
+  var keepMine = function () { try { localStorage.setItem(TKEY, JSON.stringify(mine)); } catch (e) {} };
+  var player = (function () { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } })();   /* last name and zone, to fill in next time */
+
+  /* ---------------------------------------------------------------- talking to the server */
+  var hostHeader = function () { var me = C.me(); return me && me.code ? { 'X-Camp-Code': encodeURIComponent(me.code) } : {}; };
+  function get(host) {
+    var q = host ? 'host=1' : 't=' + encodeURIComponent(mine.t || '') + '&r=' + (st.v && st.v.rev && st.v.me ? st.v.rev : 0);
+    return fetch('api/game?' + q, { cache: 'no-store', headers: host ? hostHeader() : {} }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); });
+  }
+  function post(path, body) {
+    return fetch('api/game/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { d.status = r.status; throw d; } return d; }); });
+  }
+  var offline = function (e) { toast(e && e.error ? e.error : 'Could not reach the camp server. Check your connection.'); };
+  function host(action, extra) {
+    if (st.busy) return Promise.resolve();
+    var me = C.me(), body = { code: me && me.code, by: me && me.name, action: action };
+    for (var k in extra || {}) body[k] = extra[k];
+    st.busy = true;
+    return post('host', body).then(function (v) { st.busy = false; take(v); }, function (e) { st.busy = false; offline(e); });
+  }
+  /* a new answer from the server; draws again only when something changed */
+  function take(v) {
+    if (!v || v.same) { tickTimer(); return; }
+    st.v = v; st.at = Date.now();
+    if (v.gone && mine.t) { mine = {}; keepMine(); }
+    var sig = JSON.stringify(v, function (k, x) { return k === 'left' ? undefined : x; });
+    if (sig === st.sig) { tickTimer(); return; }
+    st.sig = sig; draw();
+  }
+  function startPolling(route) {
+    st.route = route;
+    if (st.poll) return;
+    var go = function () { if (document.hidden || !st.route) return; get(st.route === 'games').then(take, function (e) { if (e && e.error) { stopPolling(); toast(e.error); } }); };
+    go(); st.poll = setInterval(go, 1000); st.tick = setInterval(tickTimer, 200);
+  }
+  function stopPolling() { clearInterval(st.poll); clearInterval(st.tick); st.poll = st.tick = null; st.route = ''; st.sig = ''; }
+
+  /* seconds left in the question, counted on this device between answers from the server */
+  var leftMs = function () { var v = st.v; return v && v.phase === 'question' ? Math.max(0, v.left - (Date.now() - st.at)) : 0; };
+  function tickTimer() {
+    var v = st.v; if (!v || v.phase !== 'question') return;
+    var ms = leftMs(), n = $('#gm-secs'), bar = $('#gm-bar');
+    if (n) n.textContent = Math.ceil(ms / 1000);
+    if (bar) bar.style.width = (100 * ms / (v.seconds * 1000)) + '%';
+  }
+
+  /* ---------------------------------------------------------------- shared bits */
+  var ord = C.ord;
+  var liveLink = function () { return C.mode() === 'server' ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'live' : 'live.html'; };
+  var zones = function () { return (C.db().zones || []).map(function (z) { return typeof z === 'string' ? z : z.name; }).filter(Boolean); };
+  function topList(list, opts) {
+    opts = opts || {};
+    var rows = list.slice(0, opts.max || list.length), pos = 0;
+    return '<ol class="gm-top">' + rows.map(function (p, i) {
+      if (i === 0 || p.score !== rows[i - 1].score) pos = i + 1;
+      if (i < (opts.from || 0)) return '';
+      return '<li class="' + (pos <= 3 ? 'is-' + pos : '') + (opts.me && p.name === opts.me ? ' is-me' : '') + '"><span class="gm-top__pos">' + pos + '</span><span class="gm-top__name">' + esc(p.name) + (p.zone ? '<small>' + esc(p.zone) + '</small>' : '') + '</span><span class="gm-top__score">' + p.score + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function answers(v, opts) {
+    opts = opts || {};
+    var shown = v.right != null && (v.phase === 'reveal' || v.phase === 'final'), most = Math.max.apply(null, (v.counts || [0]).concat(1));
+    return '<div class="gm-ans' + (shown ? ' is-shown' : '') + '">' + v.q.a.map(function (a, i) {
+      var cls = 'gm-ans__b gm-ans__b--' + i + (shown && i === v.right ? ' is-right' : '') + (shown && i !== v.right ? ' is-wrong' : '') + (opts.mine === i ? ' is-mine' : '');
+      var count = shown && v.counts ? '<span class="gm-ans__count"><i style="width:' + (100 * v.counts[i] / most) + '%"></i>' + v.counts[i] + '</span>' : '';
+      var inner = '<span class="gm-ans__l">' + LETTERS[i] + '</span><span class="gm-ans__t">' + esc(a) + '</span>' + count;
+      return opts.tap ? '<button class="' + cls + '" data-ans="' + i + '"' + (opts.mine != null ? ' disabled' : '') + '>' + inner + '</button>' : '<div class="' + cls + '">' + inner + '</div>';
+    }).join('') + '</div>';
+  }
+  var timer = function (v) { return '<div class="gm-timer"><span id="gm-secs">' + Math.ceil(leftMs() / 1000) + '</span><div class="gm-timer__track"><i id="gm-bar" style="width:' + (100 * leftMs() / (v.seconds * 1000)) + '%"></i></div></div>'; };
+  var qhead = function (v) { return '<p class="gm-eyebrow">Question ' + (v.idx + 1) + ' of ' + v.total + ' · ' + esc(v.q.cat || v.category) + '</p>'; };
+
+  function draw() {
+    var el = $('#gm'); if (!el || !st.v) return;
+    if (st.route === 'play') drawPlay(el, st.v); else if (st.route === 'games') drawHost(el, st.v);
+    tickTimer();
+  }
+
+  /* ---------------------------------------------------------------- delegates: #/play */
+  C.view.play = function () {
+    return '<div class="gm gm--play" id="gm"><p class="gm-wait">Connecting to the game…</p></div>';
+  };
+  function joinForm(el) {
+    var zs = zones();
+    el.innerHTML = '<section class="gm-card gm-join"><p class="gm-eyebrow">Virtual games</p><h1>Join the game</h1><p>Enter the code on the screen and your name. You only play for tonight’s game: no account needed.</p>' +
+      '<div class="stack">' + C.fg('Game code', '<input class="input gm-pin" id="gj-pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000">') + C.fg('Your name', C.txt('gj-name', player.name || '', 'text', 'As your friends know you')) +
+      C.fg('Zone', C.sel('gj-zone', zs, player.zone || '', 'Choose your zone')) + '<button class="btn btn--primary gm-go" id="gj-go">Join</button></div></section>';
+    var go = function () {
+      var pin = $('#gj-pin').value.replace(/\D/g, ''), name = $('#gj-name').value.trim(), zone = $('#gj-zone').value;
+      if (pin.length !== 4) { $('#gj-pin').classList.add('is-invalid'); toast('The game code has 4 digits'); return; }
+      if (name.length < 2) { $('#gj-name').classList.add('is-invalid'); toast('Enter your name'); return; }
+      player = { name: name, zone: zone }; try { localStorage.setItem(PKEY, JSON.stringify(player)); } catch (e) {}
+      $('#gj-go').disabled = true;
+      post('join', { pin: pin, name: name, zone: zone, t: mine.t }).then(function (d) { mine = { t: d.t }; keepMine(); st.sig = ''; take(d.view); }, function (e) { $('#gj-go').disabled = false; offline(e); });
+    };
+    $('#gj-go').addEventListener('click', go);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.closest('.gm-join')) go(); });
+  }
+  function drawPlay(el, v) {
+    if (!mine.t || !v.me || !v.game) { if (!$('.gm-join', el)) joinForm(el); return; }
+    var me = v.me, out = '';
+    if (v.phase === 'lobby') {
+      out = '<section class="gm-card gm-center"><p class="gm-eyebrow">' + esc(v.category) + ' · game ' + esc(v.pin) + '</p><h1>You’re in, ' + esc(me.name) + '!</h1>' + (me.zone ? '<p>' + esc(me.zone) + '</p>' : '') +
+        (me.ready ? '<p class="gm-big">Ready</p><p>Waiting for the host to start. ' + v.ready + ' of ' + v.players + ' players are ready.</p>' : '<button class="btn btn--primary gm-go" id="gp-ready">I’m ready</button><p>' + v.players + ' player' + (v.players === 1 ? '' : 's') + ' in the game so far.</p>') +
+        '<p><a class="link" href="#" id="gp-leave">Leave the game</a></p></section>';
+    } else if (v.phase === 'question') {
+      out = '<section class="gm-card">' + qhead(v) + timer(v) + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + answers(v, { tap: 1, mine: me.answer }) +
+        (me.answer != null ? '<p class="gm-note">Answer locked in. ' + v.answered + ' of ' + v.players + ' have answered.</p>' : '') + '</section>';
+    } else if (v.phase === 'reveal') {
+      var right = me.answer === v.right, none = me.answer == null;
+      out = '<section class="gm-card gm-center gm-result ' + (right ? 'is-right' : 'is-wrong') + '"><p class="gm-eyebrow">Question ' + (v.idx + 1) + ' of ' + v.total + '</p><h1>' + (right ? 'Correct! +' + me.pts : none ? 'Time up' : 'Not this time') + '</h1>' +
+        (right ? '' : '<p>The answer was <b>' + esc(v.q.a[v.right]) + '</b></p>') + '<p class="gm-big">' + me.score + ' points</p><p>You are ' + ord(me.rank) + ' of ' + v.players + '.</p></section>' +
+        '<section class="gm-card"><p class="gm-eyebrow">Top five</p>' + topList(v.top || [], { me: me.name }) + '</section>';
+    } else if (v.phase === 'final') {
+      out = '<section class="gm-card gm-center"><p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p><h1>You finished ' + ord(me.rank) + '</h1><p class="gm-big">' + me.score + ' points</p><p>' + me.correct + ' of ' + (v.idx + 1) + ' answers right.</p>' +
+        '<div class="gm-row"><button class="btn btn--primary" id="gp-img">Download leaderboard image</button><button class="btn btn--quiet" id="gp-done">Done</button></div></section>' +
+        '<section class="gm-card"><p class="gm-eyebrow">Leaderboard</p>' + topList(v.top || [], { me: me.name, max: 50 }) + '</section>';
+    }
+    el.innerHTML = out;
+    var r = $('#gp-ready'); if (r) r.addEventListener('click', function () { r.disabled = true; post('ready', { t: mine.t }).then(take, offline); });
+    var lv = $('#gp-leave'); if (lv) lv.addEventListener('click', function (e) { e.preventDefault(); post('leave', { t: mine.t }).then(null, function () {}); mine = {}; keepMine(); st.sig = ''; joinForm(el); });
+    $$('[data-ans]', el).forEach(function (b) { b.addEventListener('click', function () {
+      var c = Number(b.dataset.ans); $$('[data-ans]', el).forEach(function (x) { x.disabled = true; }); b.classList.add('is-mine');
+      post('answer', { t: mine.t, idx: v.idx, c: c }).then(take, function (e) { if (e && e.view) take(e.view); offline(e); });
+    }); });
+    var im = $('#gp-img'); if (im) im.addEventListener('click', function () { boardImage({ category: v.category, date: new Date().toISOString(), questions: v.idx + 1, players: v.top || [] }, me.name); });
+    var dn = $('#gp-done'); if (dn) dn.addEventListener('click', function () { mine = {}; keepMine(); st.sig = ''; joinForm(el); });
+  }
+
+  /* ---------------------------------------------------------------- officers: #/games */
+  C.view.games = function () {
+    var past = (C.db().games || []);
+    return C.head('Virtual games', 'Virtual games', 'A live quiz on phones, shown on the projector. Pick a category, share the code, and start when everyone is ready.', '<a class="btn btn--quiet" href="#/play">Join as a player</a>') +
+      (C.canEdit() ? '<div class="gm gm--host" id="gm"><p class="gm-wait">Loading…</p></div>' : '<section class="card"><div class="card__body"><p>Sign in to run a game. Players join at <b>' + esc(liveLink()) + '</b>, under Play.</p><p style="margin-top:12px"><button class="btn btn--primary" data-signin>Sign in to run a game</button></p></div></section>') +
+      '<section class="card" style="margin-top:24px"><div class="card__head"><h2>Past games</h2></div>' + (past.length ? '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Players</th><th>Winner</th><th></th></tr></thead><tbody>' + past.map(function (g) {
+        var w = g.players[0];
+        return '<tr><td>' + esc(C.fmtWhen(g.date)) + '</td><td>' + esc(g.category) + '<br><small>' + g.questions + ' questions</small></td><td>' + g.players.length + '</td><td>' + (w ? esc(w.name) + (w.zone ? ', ' + esc(w.zone) : '') + ' (' + w.score + ')' : '') + '</td>' +
+          '<td style="white-space:nowrap"><button class="btn btn--sm" data-gimg="' + esc(g.id) + '">Leaderboard image</button>' + (C.canEdit() ? ' <button class="btn btn--sm btn--quiet" data-gdel="' + esc(g.id) + '">Delete</button>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="empty"><b>No games yet</b>Finished games are kept here with their leaderboard.</div>') + '</section>';
+  };
+  function setup(el, v) {
+    var cats = v.categories || [];
+    el.innerHTML = '<section class="card"><div class="card__head"><h2>Start a game</h2></div><div class="card__body"><div class="form-grid">' +
+      C.fg('Category', C.sel('gh-cat', cats.map(function (c) { return [c.id, c.name + ' (' + c.count + ' questions)']; }), cats[0] && cats[0].id), true) +
+      C.fg('Questions', C.sel('gh-count', [10, 15, 20, 25, 30], 15)) + C.fg('Seconds for each question', C.sel('gh-secs', [15, 20, 30, 45], 20)) +
+      '</div><p style="margin-top:16px">' + (cats.length ? '<button class="btn btn--primary" id="gh-create">Create game</button>' : 'No questions are installed yet (the quiz folder on the server is empty).') + '</p>' +
+      '<p class="gm-note">Questions not asked in an earlier game come first, so each night gets new ones until a category runs out.</p></div></section>';
+    var b = $('#gh-create'); if (b) b.addEventListener('click', function () { host('create', { category: $('#gh-cat').value, count: Number($('#gh-count').value), seconds: Number($('#gh-secs').value) }); });
+  }
+  function drawHost(el, v) {
+    if (!v.game) return setup(el, v);
+    var stage = '', ctl = '';
+    if (v.phase === 'lobby') {
+      var list = v.list || [];
+      stage = '<div class="gm-lobby"><div class="gm-joinat"><p>Join at <b>' + esc(liveLink().replace(/^https?:\/\//, '')) + '</b> → Play</p><p class="gm-eyebrow">Game code</p><p class="gm-code">' + esc(v.pin) + '</p><p>' + esc(v.category) + ' · ' + v.total + ' questions</p></div>' +
+        '<div class="gm-players"><p class="gm-eyebrow">' + v.players + ' joined · ' + v.ready + ' ready</p><ul>' + list.map(function (p) { return '<li class="' + (p.ready ? 'is-ready' : '') + '" data-pl="' + esc(p.id) + '" title="Select to remove">' + esc(p.name) + (p.zone ? ' <small>' + esc(p.zone) + '</small>' : '') + '</li>'; }).join('') + '</ul>' + (list.length ? '' : '<p>Waiting for players…</p>') + '</div></div>';
+      ctl = '<button class="btn btn--primary" data-h="start"' + (v.players ? '' : ' disabled') + '>Start the game</button><button class="btn btn--quiet" data-h="end" data-confirm="Cancel this game? Everyone who joined is sent back.">Cancel game</button>';
+    } else if (v.phase === 'question' || v.phase === 'reveal') {
+      stage = qhead(v) + (v.phase === 'question' ? timer(v) : '') + '<h2 class="gm-q">' + esc(v.q.text) + '</h2>' + answers(v) +
+        (v.phase === 'question' ? '<p class="gm-note">' + v.answered + ' of ' + v.players + ' have answered</p>' : '<div class="gm-reveal-top"><p class="gm-eyebrow">Top five</p>' + topList((v.top || []).slice(0, 5)) + '</div>');
+      ctl = v.phase === 'question' ? '<button class="btn btn--primary" data-h="reveal">Show the answer now</button>' : '<button class="btn btn--primary" data-h="next">' + (v.idx + 1 < v.total ? 'Next question' : 'Show final results') + '</button>';
+      ctl += '<button class="btn btn--quiet" data-h="end" data-confirm="End the game now? The leaderboard so far becomes the final result.">End game</button>';
+    } else {
+      var top = v.top || [];
+      stage = '<p class="gm-eyebrow">Final results · ' + esc(v.category) + '</p><div class="gm-podium">' + [1, 0, 2].map(function (i) { var p = top[i]; return p ? '<div class="gm-podium__s gm-podium__s--' + (i + 1) + '"><b>' + esc(p.name) + '</b><small>' + esc(p.zone || '') + '</small><span>' + p.score + '</span><i>' + ord(i + 1) + '</i></div>' : ''; }).join('') + '</div>' + topList(top, { from: 3, max: 50 });
+      ctl = '<button class="btn btn--primary" id="gh-img">Download leaderboard image</button><button class="btn btn--quiet" data-h="close">Close game</button>';
+    }
+    el.innerHTML = '<div class="gm-stage" id="gm-stage">' + stage + '</div><div class="gm-ctl">' + ctl + '<button class="btn btn--quiet" id="gh-full">Full screen</button></div>';
+    $$('[data-h]', el).forEach(function (b) { b.addEventListener('click', function () { var a = b.dataset.h; if (b.dataset.confirm) C.confirmBox('Are you sure?', b.dataset.confirm, a === 'end' && v.phase === 'lobby' ? 'Cancel game' : 'End game', function () { host(a); }); else host(a); }); });
+    $$('[data-pl]', el).forEach(function (li) { li.addEventListener('click', function () { C.confirmBox('Remove this player?', esc(li.textContent) + ' is taken out of the game.', 'Remove', function () { host('remove', { player: li.dataset.pl }); }); }); });
+    var im = $('#gh-img'); if (im) im.addEventListener('click', function () { boardImage({ category: v.category, date: new Date().toISOString(), questions: v.idx + 1, players: v.top || [] }); });
+    $('#gh-full').addEventListener('click', function () { var s = $('#gm'); var f = s.requestFullscreen || s.webkitRequestFullscreen; if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else if (f) f.call(s); });
+  }
+
+  /* ---------------------------------------------------------------- leaderboard image (1080 x 1350, camp flyer style) */
+  var bg = null;
+  function loadBg() { return bg || (bg = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { bg = null; no(); }; i.src = 'assets/img/game-board.jpg'; })); }
+  function fonts() { if (!document.fonts || !document.fonts.load) return Promise.resolve(); return Promise.all(['800 40px "Hanken Grotesk"', '700 20px "Hanken Grotesk"', '600 20px "Hanken Grotesk"'].map(function (f) { return document.fonts.load(f); })).catch(function () {}); }
+  var HF = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
+  function rrect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function fit(x, s, max) { if (x.measureText(s).width <= max) return s; while (s.length > 1 && x.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; }
+  function grad(x, y0, y1, a, b) { var g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; }
+  function boardImage(res, meName) {
+    toast('Preparing the image…');
+    Promise.all([loadBg(), fonts()]).then(function (got) {
+      var img = got[0], cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+      var x = cv.getContext('2d'); x.drawImage(img, 0, 0, 1080, 1350); x.textBaseline = 'alphabetic';
+      /* title, with "Leaderboard" in script already in the background */
+      x.textAlign = 'center'; x.font = '800 74px ' + HF; x.shadowColor = 'rgba(8,8,51,.35)'; x.shadowBlur = 18; x.shadowOffsetY = 6;
+      x.fillStyle = grad(x, 200, 270, '#ffffff', '#cfeafb'); x.fillText('VIRTUAL GAMES', 540, 268); x.shadowColor = 'transparent';
+      /* pill: category, date, players */
+      var when = new Date(res.date), label = res.category + '  ·  ' + (isNaN(when) ? '' : when.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + '  ·  ') + res.players.length + ' players';
+      x.font = '700 23px ' + HF; label = fit(x, label, 820); var pw = x.measureText(label).width + 56;
+      x.shadowColor = 'rgba(8,8,51,.3)'; x.shadowBlur = 14; x.shadowOffsetY = 6; rrect(x, 540 - pw / 2, 418, pw, 48, 24); x.fillStyle = grad(x, 418, 466, '#fde3cc', '#f6a565'); x.fill(); x.shadowColor = 'transparent';
+      x.fillStyle = '#2b2a7e'; x.fillText(label, 540, 450);
+      /* rows: top ten, plus this player's own row when they are further down */
+      var list = res.players, rows = [], pos = 0, meAt = -1;
+      list.forEach(function (p, i) { if (i === 0 || p.score !== list[i - 1].score) pos = i + 1; p._pos = pos; if (meName && p.name === meName) meAt = i; });
+      rows = list.slice(0, 10); if (meAt >= 10) rows.push(null, list[meAt]);
+      var y = 496, h = 58, gap = 8, x0 = 49, w = 982;
+      if (rows.length < 10) y += Math.round((10 - rows.length) * (h + gap) / 2);
+      rows.forEach(function (p) {
+        if (!p) { x.fillStyle = '#ffffff'; x.font = '800 30px ' + HF; x.textAlign = 'center'; x.fillText('···', 540, y + 24); y += 36; return; }
+        var me = meName && p.name === meName;
+        x.shadowColor = 'rgba(8,8,51,.22)'; x.shadowBlur = 14; x.shadowOffsetY = 6; rrect(x, x0, y, w, h, 14);
+        x.fillStyle = me ? grad(x, y, y + h, '#fde3cc', '#f6a565') : grad(x, y, y + h, '#f6fbff', '#dcefff'); x.fill(); x.shadowColor = 'transparent';
+        x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.9)'; x.stroke();
+        var medal = { 1: ['#ffe38a', '#d99a14'], 2: ['#f4f6fa', '#a9b3c4'], 3: ['#f6c08f', '#b8692e'] }[p._pos];
+        x.beginPath(); x.arc(x0 + 40, y + h / 2, 21, 0, Math.PI * 2); x.fillStyle = medal ? grad(x, y + 8, y + h - 8, medal[0], medal[1]) : '#2b2a7e'; x.fill();
+        x.textAlign = 'center'; x.font = '800 21px ' + HF; x.fillStyle = medal ? '#2b2a7e' : '#ffffff'; x.fillText(String(p._pos), x0 + 40, y + h / 2 + 7);
+        x.textAlign = 'right'; x.font = '800 30px ' + HF; x.fillStyle = '#2b2a7e'; x.fillText(String(p.score), x0 + w - 26, y + h / 2 + 10);
+        var sw = x.measureText(String(p.score)).width; x.font = '600 17px ' + HF; x.fillStyle = '#0a75b8';
+        if (p.correct != null) x.fillText(p.correct + ' right', x0 + w - 26 - sw - 18, y + h / 2 + 7);
+        x.textAlign = 'left'; x.font = '800 27px ' + HF; x.fillStyle = '#2b2a7e';
+        var name = fit(x, p.name, 470); x.fillText(name, x0 + 78, y + h / 2 + 9);
+        if (p.zone) { var nw = x.measureText(name).width; x.font = '600 18px ' + HF; x.fillStyle = '#0a75b8'; x.fillText(fit(x, p.zone, 600 - nw), x0 + 78 + nw + 14, y + h / 2 + 8); }
+        y += h + gap;
+      });
+      /* tagline over the mosque silhouette */
+      x.textAlign = 'center'; x.font = '800 30px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.4)'; x.shadowBlur = 12;
+      x.fillText(rows.length ? 'Well played, ' + (list[0] ? fit(x, list[0].name, 420) : '') + '!' : 'No players', 540, 1228); x.shadowColor = 'transparent';
+      var url; try { url = cv.toDataURL('image/jpeg', 0.92); } catch (e) { toast('This browser could not make the image'); return; }
+      var file = 'virtual-games-' + String(res.category).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (isNaN(when) ? 'leaderboard' : when.toISOString().slice(0, 10)) + '.jpg';
+      var m = C.modal('Leaderboard image', '<img class="gm-shot" src="' + url + '" alt="Leaderboard"><p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" download="' + file + '" href="' + url + '">Download</a>');
+      return m;
+    }, function () { toast('Could not load the image background. Check your connection.'); });
+  }
+
+  /* past games: image and delete */
+  function bindPast() {
+    $$('[data-gimg]').forEach(function (b) { b.addEventListener('click', function () { var g = (C.db().games || []).filter(function (x) { return x.id === b.dataset.gimg; })[0]; if (g) boardImage(g); }); });
+    $$('[data-gdel]').forEach(function (b) { b.addEventListener('click', function () { var g = (C.db().games || []).filter(function (x) { return x.id === b.dataset.gdel; })[0]; if (!g) return;
+      C.confirmBox('Delete this game?', 'The ' + esc(g.category) + ' game of ' + esc(C.fmtWhen(g.date)) + ' and its leaderboard are removed.', 'Delete', function () { C.say([{ c: 'games', id: g.id, v: null }], 'Deleted the ' + g.category + ' virtual game of ' + C.fmtWhen(g.date)); }); }); });
+  }
+
+  /* called by camp.js after every page is drawn */
+  window.CAMP_GAMES = {
+    bind: function (p) {
+      var route = p[0] === 'play' ? 'play' : p[0] === 'games' && C.canEdit() ? 'games' : '';
+      if (p[0] === 'games') bindPast();
+      if (!route) { stopPolling(); return; }
+      if (st.route !== route) { st.v = null; st.sig = ''; }
+      st.sig = ''; startPolling(route);
+      if (st.v) draw();
+    }
+  };
+})();

@@ -1,0 +1,905 @@
+{
+  "category": "Islamic History",
+  "questions": [
+    {
+      "q": "Who was the first caliph after the Prophet (SAW)?",
+      "a": [
+        "Abu Bakr as-Siddiq",
+        "Umar ibn al-Khattab",
+        "Uthman ibn Affan",
+        "Ali ibn Abi Talib"
+      ]
+    },
+    {
+      "q": "Who was the second rightly guided caliph?",
+      "a": [
+        "Umar ibn al-Khattab",
+        "Abu Bakr as-Siddiq",
+        "Uthman ibn Affan",
+        "Ali ibn Abi Talib"
+      ]
+    },
+    {
+      "q": "Who was the third rightly guided caliph?",
+      "a": [
+        "Uthman ibn Affan",
+        "Umar ibn al-Khattab",
+        "Ali ibn Abi Talib",
+        "Abu Bakr as-Siddiq"
+      ]
+    },
+    {
+      "q": "Who was the fourth rightly guided caliph?",
+      "a": [
+        "Ali ibn Abi Talib",
+        "Uthman ibn Affan",
+        "Umar ibn al-Khattab",
+        "Mu'awiya ibn Abi Sufyan"
+      ]
+    },
+    {
+      "q": "For about how long did Abu Bakr rule as caliph?",
+      "a": [
+        "About two years",
+        "About ten years",
+        "About twelve years",
+        "About five years"
+      ]
+    },
+    {
+      "q": "Which caliph fought the Wars of Ridda against those who left Islam or refused zakat?",
+      "a": [
+        "Abu Bakr",
+        "Umar",
+        "Uthman",
+        "Ali"
+      ]
+    },
+    {
+      "q": "Which caliph first had the Qur'an gathered into one collection?",
+      "a": [
+        "Abu Bakr",
+        "Umar",
+        "Uthman",
+        "Ali"
+      ]
+    },
+    {
+      "q": "The death of many Qur'an memorisers at which battle led to the first collection of the Qur'an?",
+      "a": [
+        "Battle of Yamama",
+        "Battle of Yarmuk",
+        "Battle of Qadisiyyah",
+        "Battle of the Trench"
+      ]
+    },
+    {
+      "q": "Which Companion led the work of collecting the Qur'an under Abu Bakr?",
+      "a": [
+        "Zayd ibn Thabit",
+        "Abdullah ibn Mas'ud",
+        "Bilal ibn Rabah",
+        "Khalid ibn al-Walid"
+      ]
+    },
+    {
+      "q": "Who kept the collected sheets of the Qur'an after the death of Umar?",
+      "a": [
+        "Hafsa bint Umar",
+        "Aisha bint Abi Bakr",
+        "Fatima bint Muhammad",
+        "Asma bint Abi Bakr"
+      ]
+    },
+    {
+      "q": "Which caliph had standard copies of the Qur'an made and sent to the main Muslim cities?",
+      "a": [
+        "Uthman",
+        "Abu Bakr",
+        "Umar",
+        "Ali"
+      ]
+    },
+    {
+      "q": "Which caliph was the first to be called Amir al-Mu'minin (Commander of the Faithful)?",
+      "a": [
+        "Umar",
+        "Abu Bakr",
+        "Uthman",
+        "Ali"
+      ]
+    },
+    {
+      "q": "Which caliph started the Islamic (Hijri) calendar?",
+      "a": [
+        "Umar",
+        "Abu Bakr",
+        "Uthman",
+        "Ali"
+      ]
+    },
+    {
+      "q": "Under which caliph did the Muslims take Jerusalem?",
+      "a": [
+        "Umar",
+        "Abu Bakr",
+        "Uthman",
+        "Ali"
+      ]
+    },
+    {
+      "q": "Against which empire was the Battle of Yarmuk (636) fought?",
+      "a": [
+        "Byzantine (Roman) Empire",
+        "Persian Empire",
+        "Mongol Empire",
+        "Ottoman Empire"
+      ]
+    },
+    {
+      "q": "Who led the Muslims against the Persians at the Battle of Qadisiyyah?",
+      "a": [
+        "Sa'd ibn Abi Waqqas",
+        "Khalid ibn al-Walid",
+        "Amr ibn al-As",
+        "Abu Ubayda ibn al-Jarrah"
+      ]
+    },
+    {
+      "q": "Which Companion led the Muslim conquest of Egypt under Umar?",
+      "a": [
+        "Amr ibn al-As",
+        "Khalid ibn al-Walid",
+        "Sa'd ibn Abi Waqqas",
+        "Uqba ibn Nafi"
+      ]
+    },
+    {
+      "q": "Which caliph set up the Diwan, a register for paying soldiers and citizens?",
+      "a": [
+        "Umar",
+        "Abu Bakr",
+        "Uthman",
+        "Ali"
+      ]
+    },
+    {
+      "q": "Which rightly guided caliph ruled for the longest time?",
+      "a": [
+        "Uthman",
+        "Abu Bakr",
+        "Umar",
+        "Ali"
+      ]
+    },
+    {
+      "q": "To which city did Ali move the capital of the caliphate?",
+      "a": [
+        "Kufa",
+        "Damascus",
+        "Baghdad",
+        "Basra"
+      ]
+    },
+    {
+      "q": "For about how many years did the rightly guided caliphate last?",
+      "a": [
+        "About 30 years",
+        "About 10 years",
+        "About 50 years",
+        "About 100 years"
+      ]
+    },
+    {
+      "q": "Who founded the Umayyad caliphate?",
+      "a": [
+        "Mu'awiya ibn Abi Sufyan",
+        "Abd al-Malik ibn Marwan",
+        "Umar ibn Abd al-Aziz",
+        "Abu al-Abbas as-Saffah"
+      ]
+    },
+    {
+      "q": "What was the capital of the Umayyad caliphate?",
+      "a": [
+        "Damascus",
+        "Baghdad",
+        "Cairo",
+        "Madinah"
+      ]
+    },
+    {
+      "q": "Which Umayyad caliph built the Dome of the Rock in Jerusalem?",
+      "a": [
+        "Abd al-Malik ibn Marwan",
+        "Mu'awiya ibn Abi Sufyan",
+        "Harun al-Rashid",
+        "Umar ibn Abd al-Aziz"
+      ]
+    },
+    {
+      "q": "Which Umayyad caliph, known for his justice, is often called the fifth rightly guided caliph?",
+      "a": [
+        "Umar ibn Abd al-Aziz",
+        "Abd al-Malik ibn Marwan",
+        "Al-Walid I",
+        "Harun al-Rashid"
+      ]
+    },
+    {
+      "q": "Which commander led the Muslim army into Spain in 711?",
+      "a": [
+        "Tariq ibn Ziyad",
+        "Musa ibn Nusayr",
+        "Uqba ibn Nafi",
+        "Abd al-Rahman I"
+      ]
+    },
+    {
+      "q": "Which place is named after Tariq ibn Ziyad?",
+      "a": [
+        "Gibraltar",
+        "Granada",
+        "Tangier",
+        "Toledo"
+      ]
+    },
+    {
+      "q": "What did Muslims call Islamic Spain?",
+      "a": [
+        "Al-Andalus",
+        "Al-Maghrib",
+        "Ifriqiya",
+        "Bilad al-Sham"
+      ]
+    },
+    {
+      "q": "In 732, Muslim armies advancing into France were stopped at which battle?",
+      "a": [
+        "Battle of Tours (Poitiers)",
+        "Battle of Hattin",
+        "Battle of Manzikert",
+        "Battle of Ain Jalut"
+      ]
+    },
+    {
+      "q": "In which year did the Abbasids overthrow the Umayyad caliphate?",
+      "a": [
+        "750",
+        "661",
+        "711",
+        "1258"
+      ]
+    },
+    {
+      "q": "The Abbasid dynasty is named after al-Abbas, who was the Prophet's what?",
+      "a": [
+        "Uncle",
+        "Cousin",
+        "Grandson",
+        "Son-in-law"
+      ]
+    },
+    {
+      "q": "Which Abbasid caliph founded the city of Baghdad?",
+      "a": [
+        "Al-Mansur",
+        "Harun al-Rashid",
+        "Al-Ma'mun",
+        "Al-Mutawakkil"
+      ]
+    },
+    {
+      "q": "In which city was the House of Wisdom (Bayt al-Hikma)?",
+      "a": [
+        "Baghdad",
+        "Damascus",
+        "Cordoba",
+        "Cairo"
+      ]
+    },
+    {
+      "q": "Which Abbasid caliph appears in many stories of the Thousand and One Nights?",
+      "a": [
+        "Harun al-Rashid",
+        "Al-Mansur",
+        "Al-Ma'mun",
+        "Al-Mutawakkil"
+      ]
+    },
+    {
+      "q": "In 1258, which Mongol leader destroyed Baghdad?",
+      "a": [
+        "Hulagu Khan",
+        "Genghis Khan",
+        "Timur (Tamerlane)",
+        "Kublai Khan"
+      ]
+    },
+    {
+      "q": "Which Umayyad prince escaped the Abbasids and set up an emirate in Cordoba in 756?",
+      "a": [
+        "Abd al-Rahman I",
+        "Abd al-Rahman III",
+        "Tariq ibn Ziyad",
+        "Musa ibn Nusayr"
+      ]
+    },
+    {
+      "q": "Which ruler of Cordoba declared himself caliph in 929?",
+      "a": [
+        "Abd al-Rahman III",
+        "Abd al-Rahman I",
+        "Al-Hakam II",
+        "Hisham I"
+      ]
+    },
+    {
+      "q": "In which city is the Great Mosque known as the Mezquita?",
+      "a": [
+        "Cordoba",
+        "Granada",
+        "Seville",
+        "Toledo"
+      ]
+    },
+    {
+      "q": "In which city is the Alhambra palace?",
+      "a": [
+        "Granada",
+        "Cordoba",
+        "Seville",
+        "Fez"
+      ]
+    },
+    {
+      "q": "In what year did Granada, the last Muslim kingdom in Spain, fall?",
+      "a": [
+        "1492",
+        "1258",
+        "1453",
+        "1609"
+      ]
+    },
+    {
+      "q": "At which battle in 1187 did Salahuddin defeat the Crusaders?",
+      "a": [
+        "Battle of Hattin",
+        "Battle of Yarmuk",
+        "Battle of Ain Jalut",
+        "Battle of Manzikert"
+      ]
+    },
+    {
+      "q": "In what year did Salahuddin retake Jerusalem from the Crusaders?",
+      "a": [
+        "1187",
+        "1099",
+        "1258",
+        "1453"
+      ]
+    },
+    {
+      "q": "Which dynasty did Salahuddin found?",
+      "a": [
+        "Ayyubid",
+        "Fatimid",
+        "Mamluk",
+        "Seljuk"
+      ]
+    },
+    {
+      "q": "In which town was Salahuddin born?",
+      "a": [
+        "Tikrit",
+        "Damascus",
+        "Cairo",
+        "Aleppo"
+      ]
+    },
+    {
+      "q": "Which English king fought Salahuddin in the Third Crusade?",
+      "a": [
+        "Richard the Lionheart",
+        "Henry VIII",
+        "William the Conqueror",
+        "King John"
+      ]
+    },
+    {
+      "q": "In what year did the Crusaders first capture Jerusalem?",
+      "a": [
+        "1099",
+        "1187",
+        "1071",
+        "1204"
+      ]
+    },
+    {
+      "q": "Which Muslim dynasty defeated the Mongols at the Battle of Ain Jalut in 1260?",
+      "a": [
+        "The Mamluks",
+        "The Ottomans",
+        "The Abbasids",
+        "The Seljuks"
+      ]
+    },
+    {
+      "q": "Which dynasty founded the city of Cairo and al-Azhar Mosque?",
+      "a": [
+        "The Fatimids",
+        "The Umayyads",
+        "The Ottomans",
+        "The Mamluks"
+      ]
+    },
+    {
+      "q": "Who founded the Ottoman state?",
+      "a": [
+        "Osman I",
+        "Mehmed II",
+        "Suleiman I",
+        "Orhan Gazi"
+      ]
+    },
+    {
+      "q": "In what year did the Ottomans conquer Constantinople?",
+      "a": [
+        "1453",
+        "1492",
+        "1517",
+        "1299"
+      ]
+    },
+    {
+      "q": "Which Ottoman sultan, called al-Fatih, conquered Constantinople?",
+      "a": [
+        "Mehmed II",
+        "Suleiman the Magnificent",
+        "Selim I",
+        "Osman I"
+      ]
+    },
+    {
+      "q": "What is the city of Constantinople called today?",
+      "a": [
+        "Istanbul",
+        "Ankara",
+        "Edirne",
+        "Bursa"
+      ]
+    },
+    {
+      "q": "Which city was the Ottoman capital just before Constantinople?",
+      "a": [
+        "Edirne",
+        "Bursa",
+        "Ankara",
+        "Konya"
+      ]
+    },
+    {
+      "q": "Which Ottoman sultan is known as al-Qanuni, \"the Lawgiver\"?",
+      "a": [
+        "Suleiman the Magnificent",
+        "Mehmed II",
+        "Selim I",
+        "Murad I"
+      ]
+    },
+    {
+      "q": "Which Ottoman sultan conquered Egypt from the Mamluks in 1517?",
+      "a": [
+        "Selim I",
+        "Mehmed II",
+        "Suleiman I",
+        "Bayezid I"
+      ]
+    },
+    {
+      "q": "What were the elite infantry soldiers of the Ottoman army called?",
+      "a": [
+        "Janissaries",
+        "Mamluks",
+        "Sipahis",
+        "Ghazis"
+      ]
+    },
+    {
+      "q": "Which famous architect designed the Suleymaniye Mosque in Istanbul?",
+      "a": [
+        "Mimar Sinan",
+        "Ibn Tulun",
+        "Abu Ishaq al-Sahili",
+        "Al-Jazari"
+      ]
+    },
+    {
+      "q": "The Sultan Ahmed Mosque in Istanbul is popularly called the what?",
+      "a": [
+        "Blue Mosque",
+        "Green Mosque",
+        "Red Mosque",
+        "White Mosque"
+      ]
+    },
+    {
+      "q": "Which famous church in Istanbul became a mosque after the Ottoman conquest of 1453?",
+      "a": [
+        "Hagia Sophia",
+        "St Peter's Basilica",
+        "Church of the Holy Sepulchre",
+        "Notre-Dame"
+      ]
+    },
+    {
+      "q": "In what year was the Ottoman caliphate abolished?",
+      "a": [
+        "1924",
+        "1918",
+        "1453",
+        "1856"
+      ]
+    },
+    {
+      "q": "Which Mughal emperor built the Badshahi Mosque in Lahore?",
+      "a": [
+        "Aurangzeb",
+        "Babur",
+        "Akbar",
+        "Humayun"
+      ]
+    },
+    {
+      "q": "In which city is the Hassan II Mosque?",
+      "a": [
+        "Casablanca",
+        "Rabat",
+        "Marrakesh",
+        "Tunis"
+      ]
+    },
+    {
+      "q": "Which Arab commander founded the city of Kairouan in Tunisia and its Great Mosque?",
+      "a": [
+        "Uqba ibn Nafi",
+        "Amr ibn al-As",
+        "Tariq ibn Ziyad",
+        "Musa ibn Nusayr"
+      ]
+    },
+    {
+      "q": "In which city is the University of al-Qarawiyyin, founded by Fatima al-Fihri?",
+      "a": [
+        "Fez",
+        "Cairo",
+        "Tunis",
+        "Cordoba"
+      ]
+    },
+    {
+      "q": "Which scholar is called the father of algebra?",
+      "a": [
+        "Al-Khwarizmi",
+        "Ibn Sina",
+        "Al-Biruni",
+        "Ibn Khaldun"
+      ]
+    },
+    {
+      "q": "The word \"algorithm\" comes from the name of which Muslim scholar?",
+      "a": [
+        "Al-Khwarizmi",
+        "Al-Kindi",
+        "Al-Farabi",
+        "Al-Razi"
+      ]
+    },
+    {
+      "q": "Which scholar wrote the famous medical book The Canon of Medicine?",
+      "a": [
+        "Ibn Sina (Avicenna)",
+        "Ibn Rushd (Averroes)",
+        "Al-Razi (Rhazes)",
+        "Al-Zahrawi"
+      ]
+    },
+    {
+      "q": "Which Muslim physician was the first to clearly tell smallpox from measles?",
+      "a": [
+        "Al-Razi (Rhazes)",
+        "Ibn Sina",
+        "Ibn al-Nafis",
+        "Al-Zahrawi"
+      ]
+    },
+    {
+      "q": "Which scholar of Al-Andalus is famous as the father of modern surgery?",
+      "a": [
+        "Al-Zahrawi (Albucasis)",
+        "Ibn Rushd",
+        "Ibn Hazm",
+        "Al-Idrisi"
+      ]
+    },
+    {
+      "q": "Which scientist wrote the Book of Optics, explaining how we see?",
+      "a": [
+        "Ibn al-Haytham",
+        "Al-Khwarizmi",
+        "Ibn Battuta",
+        "Al-Ghazali"
+      ]
+    },
+    {
+      "q": "Which physician first described how blood flows between the heart and lungs?",
+      "a": [
+        "Ibn al-Nafis",
+        "Ibn Sina",
+        "Al-Razi",
+        "Ibn Rushd"
+      ]
+    },
+    {
+      "q": "Which scholar from Cordoba, known in Europe as Averroes, wrote on Aristotle?",
+      "a": [
+        "Ibn Rushd",
+        "Ibn Sina",
+        "Ibn Tufayl",
+        "Al-Farabi"
+      ]
+    },
+    {
+      "q": "Which great traveller came from Tangier in Morocco?",
+      "a": [
+        "Ibn Battuta",
+        "Ibn Khaldun",
+        "Al-Idrisi",
+        "Ibn Jubayr"
+      ]
+    },
+    {
+      "q": "Which scholar wrote the Muqaddimah, a famous introduction to history?",
+      "a": [
+        "Ibn Khaldun",
+        "Ibn Battuta",
+        "Al-Tabari",
+        "Ibn Kathir"
+      ]
+    },
+    {
+      "q": "Which geographer made a famous world map for King Roger II of Sicily?",
+      "a": [
+        "Al-Idrisi",
+        "Ibn Battuta",
+        "Al-Biruni",
+        "Ibn Khaldun"
+      ]
+    },
+    {
+      "q": "Which engineer is famous for designing the Elephant Clock?",
+      "a": [
+        "Al-Jazari",
+        "Al-Khwarizmi",
+        "Ibn al-Haytham",
+        "Mimar Sinan"
+      ]
+    },
+    {
+      "q": "Which scholar wrote Ihya Ulum al-Din (The Revival of the Religious Sciences)?",
+      "a": [
+        "Al-Ghazali",
+        "Ibn Khaldun",
+        "Imam al-Nawawi",
+        "Ibn Sina"
+      ]
+    },
+    {
+      "q": "Which of the four imams of the madhahib was the earliest?",
+      "a": [
+        "Imam Abu Hanifa",
+        "Imam Malik",
+        "Imam al-Shafi'i",
+        "Imam Ahmad ibn Hanbal"
+      ]
+    },
+    {
+      "q": "In which city was Imam Abu Hanifa born?",
+      "a": [
+        "Kufa",
+        "Madinah",
+        "Baghdad",
+        "Damascus"
+      ]
+    },
+    {
+      "q": "Which imam wrote al-Muwatta and taught in Madinah?",
+      "a": [
+        "Imam Malik",
+        "Imam Abu Hanifa",
+        "Imam al-Shafi'i",
+        "Imam Ahmad ibn Hanbal"
+      ]
+    },
+    {
+      "q": "Which madhhab (school of law) is followed by most Muslims in Nigeria and West Africa?",
+      "a": [
+        "Maliki",
+        "Hanafi",
+        "Shafi'i",
+        "Hanbali"
+      ]
+    },
+    {
+      "q": "Imam al-Shafi'i was a student of which other imam?",
+      "a": [
+        "Imam Malik",
+        "Imam Abu Hanifa",
+        "Imam Ahmad ibn Hanbal",
+        "Imam Bukhari"
+      ]
+    },
+    {
+      "q": "Imam Ahmad ibn Hanbal studied under which other imam?",
+      "a": [
+        "Imam al-Shafi'i",
+        "Imam Malik",
+        "Imam Abu Hanifa",
+        "Imam Muslim"
+      ]
+    },
+    {
+      "q": "Which imam compiled the large hadith collection known as the Musnad?",
+      "a": [
+        "Imam Ahmad ibn Hanbal",
+        "Imam Malik",
+        "Imam Abu Hanifa",
+        "Imam al-Shafi'i"
+      ]
+    },
+    {
+      "q": "In which country is Bukhara, the home town of Imam al-Bukhari?",
+      "a": [
+        "Uzbekistan",
+        "Iran",
+        "Iraq",
+        "Afghanistan"
+      ]
+    },
+    {
+      "q": "Imam Muslim, compiler of Sahih Muslim, came from which city?",
+      "a": [
+        "Nishapur",
+        "Bukhara",
+        "Baghdad",
+        "Basra"
+      ]
+    },
+    {
+      "q": "How many books make up al-Kutub al-Sittah, the main hadith collections?",
+      "a": [
+        "Six",
+        "Four",
+        "Seven",
+        "Nine"
+      ]
+    },
+    {
+      "q": "Which scholar compiled the famous Forty Hadith and Riyad al-Salihin?",
+      "a": [
+        "Imam al-Nawawi",
+        "Imam al-Bukhari",
+        "Ibn Kathir",
+        "Imam al-Ghazali"
+      ]
+    },
+    {
+      "q": "Tafsir al-Jalalayn was written by al-Mahalli and which other scholar?",
+      "a": [
+        "Jalal al-Din al-Suyuti",
+        "Ibn Kathir",
+        "Al-Tabari",
+        "Al-Qurtubi"
+      ]
+    },
+    {
+      "q": "Who founded the Mali Empire?",
+      "a": [
+        "Sundiata Keita",
+        "Mansa Musa",
+        "Sunni Ali",
+        "Askia Muhammad"
+      ]
+    },
+    {
+      "q": "Which ruler of Mali made a famous pilgrimage to Makkah in 1324?",
+      "a": [
+        "Mansa Musa",
+        "Sundiata Keita",
+        "Askia Muhammad",
+        "Sunni Ali"
+      ]
+    },
+    {
+      "q": "Mansa Musa gave away so much gold in which city that its value fell there?",
+      "a": [
+        "Cairo",
+        "Makkah",
+        "Baghdad",
+        "Fez"
+      ]
+    },
+    {
+      "q": "Which famous mosque in Timbuktu was built in the time of Mansa Musa?",
+      "a": [
+        "Djinguereber Mosque",
+        "Great Mosque of Djenne",
+        "Ibn Tulun Mosque",
+        "Kairouan Mosque"
+      ]
+    },
+    {
+      "q": "Which mosque in Timbuktu was a famous centre of learning, often called a university?",
+      "a": [
+        "Sankore",
+        "Al-Azhar",
+        "Al-Qarawiyyin",
+        "Zaytuna"
+      ]
+    },
+    {
+      "q": "The Great Mosque of Djenne, the largest mud-brick building in the world, is in which country?",
+      "a": [
+        "Mali",
+        "Niger",
+        "Senegal",
+        "Burkina Faso"
+      ]
+    },
+    {
+      "q": "Which traveller visited the Mali Empire in 1352-53 and wrote about it?",
+      "a": [
+        "Ibn Battuta",
+        "Ibn Khaldun",
+        "Al-Idrisi",
+        "Leo Africanus"
+      ]
+    },
+    {
+      "q": "What was the capital of the Songhai Empire?",
+      "a": [
+        "Gao",
+        "Timbuktu",
+        "Niani",
+        "Koumbi Saleh"
+      ]
+    },
+    {
+      "q": "Which Songhai ruler made a famous pilgrimage to Makkah in 1496-97?",
+      "a": [
+        "Askia Muhammad",
+        "Sunni Ali",
+        "Mansa Musa",
+        "Sundiata Keita"
+      ]
+    },
+    {
+      "q": "The Songhai Empire fell after the Battle of Tondibi (1591) to an army from where?",
+      "a": [
+        "Morocco",
+        "Egypt",
+        "Portugal",
+        "Bornu"
+      ]
+    },
+    {
+      "q": "Which Timbuktu scholar was taken to Marrakesh after Morocco conquered Songhai?",
+      "a": [
+        "Ahmad Baba",
+        "Mahmud Kati",
+        "Usman dan Fodio",
+        "Abu Ishaq al-Sahili"
+      ]
+    }
+  ]
+}

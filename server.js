@@ -17,7 +17,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const CODE = String(process.env.CAMP_CODE || 'itc36');
 const FILE = process.env.DATA_FILE || path.join(__dirname, 'camp-data.json');
 const PUBLIC = path.join(__dirname, 'public');
-const COLLECTIONS = ['sessions', 'logs', 'participants', 'competitions', 'entries'];
+const COLLECTIONS = ['sessions', 'logs', 'participants', 'competitions', 'entries', 'games'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 
 const SEED = require('./public/seed.js');
@@ -25,7 +25,7 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 
 /* Fill in anything a data file or backup is missing, so one incomplete file cannot stop every later save. */
 function normalise(d) {
-  for (const k of ['sessions', 'logs', 'participants', 'competitions', 'entries', 'activity']) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ['sessions', 'logs', 'participants', 'competitions', 'entries', 'activity', 'games']) if (!Array.isArray(d[k])) d[k] = [];
   if (!Array.isArray(d.days) || !d.days.length) d.days = clone(SEED.days);
   if (!Array.isArray(d.zones) || !d.zones.length) d.zones = clone(SEED.zones);
   if (!d.settings || typeof d.settings !== 'object' || Array.isArray(d.settings)) d.settings = {};
@@ -181,9 +181,13 @@ function apply(ops, by) {
   db.version += 1;
 }
 
+/* virtual games (game.js): the live quiz, kept in memory; finished games are saved in db.games */
+const game = require('./game.js')(() => db, () => save());
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
+    if (url.pathname.startsWith('/api/game') && await game(req, res, url, { send, readBody, checkCode, TOO_MANY })) return;
     /* commit: the deployed git commit, which Render provides, so an update can be confirmed as live */
     if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version, storage: UPSTASH_URL && UPSTASH_TOKEN ? 'upstash' : 'file', saved: !dirty, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null });
     if (url.pathname === '/api/state' && req.method === 'GET') {
