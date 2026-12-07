@@ -139,7 +139,11 @@ function fakeUpstash() {
     old.sessions.push({ id: 's022', date: '2026-12-25', start: '20:30', end: '21:20', title: 'Radio ITC / Crew session / CBS', kind: 'Session', facilitator: '', competition: '' },
       { id: 's040', date: '2026-12-26', start: '20:30', end: '21:20', title: 'Radio ITC / Crew session / CBS', kind: 'Session', facilitator: '', competition: '' });
     old.logs = [{ id: 's040', status: 'Held' }];
-    old.competitions.forEach((c) => { delete c.medals; delete c.unit; delete c.squadMax; delete c.perZone; delete c.gender; c.notes = ''; });
+    /* before starting list 9: one mixed spelling bee (c9) and one class exam per class (x01 to x10, category = the class) */
+    old.competitions = old.competitions.filter((c) => !['c13', 'c14'].includes(c.id) && !/^x1[1-7]$/.test(c.id));
+    old.competitions.forEach((c) => { if (/^x\d/.test(c.id)) c.category = c.classes[0]; });
+    old.competitions.push({ id: 'c9', name: 'Spelling Bee', type: 'Other', category: 'Mixed', entrant: 'participant', rank: 'high', status: 'Upcoming', session: '', notes: '' });
+    old.competitions.forEach((c) => { delete c.medals; delete c.unit; delete c.squadMax; delete c.perZone; delete c.gender; delete c.classes; c.notes = ''; });
     old.competitions.push({ id: 'c7', name: 'Table Tennis', type: 'Sport', category: 'Female', entrant: 'zone', rank: 'knockout', status: 'Upcoming', session: '', notes: '' });
     old.competitions.find((c) => c.id === 'c6').notes = 'Kept by an officer';
     fs.writeFileSync(DATA, JSON.stringify(old));
@@ -150,10 +154,12 @@ function fakeUpstash() {
     check('older data: football gets champion-only medals and a 15-player limit', comp('c5').medals === 'champion' && comp('c5').squadMax === 15 && comp('c5').notes.length > 0);
     check('older data: notes an officer wrote are kept', comp('c6').notes === 'Kept by an officer' && comp('c6').unit === 'games');
     const sp = up4.sessions.filter((s) => /^sp/.test(s.id));
-    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 8);
+    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 9);
     const cbs = up4.sessions.filter((s) => /^cbs\d/.test(s.id));
     check('older data: the CBS programs are added, and the unlogged Radio ITC placeholder gives way to them', cbs.length === 36 && cbs.every((s) => s.kind === 'CBS') && !up4.sessions.some((s) => s.id === 's022') && up4.sessions.some((s) => s.id === 's040'));
     check("older data: brothers' and sisters' sports get their gender rule", comp("c5").gender === "Male" && comp("c8").gender === "Female" && !comp("c1").gender);
+    check('older data: the unused mixed spelling bee gives way to junior and senior, one representative per zone', !comp('c9') && comp('c13').category === 'Junior' && comp('c14').category === 'Senior' && comp('c13').perZone === 1 && comp('c14').classes.includes('Upper 2 (SS 2 & SS 3)'));
+    check("older data: class exams KG to Upper 2 split into brothers' and sisters', Dawah and Abaahu/Ummuat stay combined", comp('x01').category === 'KG, Brothers' && comp('x01').gender === 'Male' && comp('x11').gender === 'Female' && comp('x17').classes[0] === 'Upper 2 (SS 2 & SS 3)' && !comp('x08').gender && comp('x08').classes[0] === 'Dawah 1' && up4.competitions.filter((c) => c.type === 'Class exam').length === 17);
     /* an item an officer deletes after the upgrade does not come back on the next start */
     await u.call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'delete', ops: [{ c: 'sessions', id: 'sp01', v: null }, { c: 'sessions', id: 'cbs01', v: null }] });
     await u.stop();

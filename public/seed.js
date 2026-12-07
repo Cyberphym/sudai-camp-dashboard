@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 8,
+  "seedVersion": 9,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -2292,15 +2292,40 @@
    "notes": "Each zone enters one delegate. Carry an egg on a spoon to the far end (back to the start if it drops), then return in a sack. Heats lead to a final: enter the finishing positions in the final (1, 2, 3 …)."
   },
   {
-   "id": "c9",
+   "id": "c13",
    "name": "Spelling Bee",
    "type": "Other",
-   "category": "Mixed",
+   "category": "Junior",
    "entrant": "participant",
    "rank": "high",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Junior: JS 3 and below.",
+   "perZone": 1,
+   "classes": [
+    "KG",
+    "Lower C (Pry 1 & 2)",
+    "Lower B (Pry 3 & 4)",
+    "Lower A (Pry 5 & 6)",
+    "Middle Class (JSS 1 & 2)",
+    "Upper 1 (JSS 3 & SS 1)"
+   ]
+  },
+  {
+   "id": "c14",
+   "name": "Spelling Bee",
+   "type": "Other",
+   "category": "Senior",
+   "entrant": "participant",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "Senior: SS 1 to SS 3.",
+   "perZone": 1,
+   "classes": [
+    "Upper 1 (JSS 3 & SS 1)",
+    "Upper 2 (SS 2 & SS 3)"
+   ]
   },
   {
    "id": "c10",
@@ -2317,78 +2342,211 @@
    "id": "x01",
    "name": "Class Exam",
    "type": "Class exam",
-   "category": "KG",
+   "category": "KG, Brothers",
    "entrant": "participant",
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "",
+   "gender": "Male",
+   "classes": [
+    "KG"
+   ]
+  },
+  {
+   "id": "x11",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "KG, Sisters",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "",
+   "gender": "Female",
+   "classes": [
+    "KG"
+   ]
   },
   {
    "id": "x02",
    "name": "Class Exam",
    "type": "Class exam",
-   "category": "Lower C (Pry 1 & 2)",
+   "category": "Lower C (Pry 1 & 2), Brothers",
    "entrant": "participant",
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "",
+   "gender": "Male",
+   "classes": [
+    "Lower C (Pry 1 & 2)"
+   ]
+  },
+  {
+   "id": "x12",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Lower C (Pry 1 & 2), Sisters",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "",
+   "gender": "Female",
+   "classes": [
+    "Lower C (Pry 1 & 2)"
+   ]
   },
   {
    "id": "x03",
    "name": "Class Exam",
    "type": "Class exam",
-   "category": "Lower B (Pry 3 & 4)",
+   "category": "Lower B (Pry 3 & 4), Brothers",
    "entrant": "participant",
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "",
+   "gender": "Male",
+   "classes": [
+    "Lower B (Pry 3 & 4)"
+   ]
+  },
+  {
+   "id": "x13",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Lower B (Pry 3 & 4), Sisters",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "",
+   "gender": "Female",
+   "classes": [
+    "Lower B (Pry 3 & 4)"
+   ]
   },
   {
    "id": "x04",
    "name": "Class Exam",
    "type": "Class exam",
-   "category": "Lower A (Pry 5 & 6)",
+   "category": "Lower A (Pry 5 & 6), Brothers",
    "entrant": "participant",
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "",
+   "gender": "Male",
+   "classes": [
+    "Lower A (Pry 5 & 6)"
+   ]
+  },
+  {
+   "id": "x14",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Lower A (Pry 5 & 6), Sisters",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "",
+   "gender": "Female",
+   "classes": [
+    "Lower A (Pry 5 & 6)"
+   ]
   },
   {
    "id": "x05",
    "name": "Class Exam",
    "type": "Class exam",
-   "category": "Middle Class (JSS 1 & 2)",
+   "category": "Middle Class (JSS 1 & 2), Brothers",
    "entrant": "participant",
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "",
+   "gender": "Male",
+   "classes": [
+    "Middle Class (JSS 1 & 2)"
+   ]
+  },
+  {
+   "id": "x15",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Middle Class (JSS 1 & 2), Sisters",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "",
+   "gender": "Female",
+   "classes": [
+    "Middle Class (JSS 1 & 2)"
+   ]
   },
   {
    "id": "x06",
    "name": "Class Exam",
    "type": "Class exam",
-   "category": "Upper 1 (JSS 3 & SS 1)",
+   "category": "Upper 1 (JSS 3 & SS 1), Brothers",
    "entrant": "participant",
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "",
+   "gender": "Male",
+   "classes": [
+    "Upper 1 (JSS 3 & SS 1)"
+   ]
+  },
+  {
+   "id": "x16",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Upper 1 (JSS 3 & SS 1), Sisters",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "",
+   "gender": "Female",
+   "classes": [
+    "Upper 1 (JSS 3 & SS 1)"
+   ]
   },
   {
    "id": "x07",
    "name": "Class Exam",
    "type": "Class exam",
-   "category": "Upper 2 (SS 2 & SS 3)",
+   "category": "Upper 2 (SS 2 & SS 3), Brothers",
    "entrant": "participant",
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "",
+   "gender": "Male",
+   "classes": [
+    "Upper 2 (SS 2 & SS 3)"
+   ]
+  },
+  {
+   "id": "x17",
+   "name": "Class Exam",
+   "type": "Class exam",
+   "category": "Upper 2 (SS 2 & SS 3), Sisters",
+   "entrant": "participant",
+   "rank": "top3",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "",
+   "gender": "Female",
+   "classes": [
+    "Upper 2 (SS 2 & SS 3)"
+   ]
   },
   {
    "id": "x08",
@@ -2399,7 +2557,10 @@
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Brothers and sisters sit this exam together.",
+   "classes": [
+    "Dawah 1"
+   ]
   },
   {
    "id": "x09",
@@ -2410,7 +2571,10 @@
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Brothers and sisters sit this exam together.",
+   "classes": [
+    "Dawah 2"
+   ]
   },
   {
    "id": "x10",
@@ -2421,7 +2585,10 @@
    "rank": "top3",
    "status": "Upcoming",
    "session": "",
-   "notes": ""
+   "notes": "Brothers and sisters sit this exam together.",
+   "classes": [
+    "Abaahu/Ummuat"
+   ]
   }
  ],
  "entries": [],

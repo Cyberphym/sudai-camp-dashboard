@@ -102,7 +102,7 @@ let db;
 
 function upgradeSeed(db, SEED) {
   /* adds competitions (and the sports timetable) that were put into the starting list after this data was first created, brings the untouched
-     ones up to date, and takes out untouched ones that were dropped from the list (sisters' table tennis, c7) */
+     ones up to date, and takes out untouched ones that were dropped from the list (sisters' table tennis, c7; the mixed spelling bee, c9, split into junior and senior in starting list 9) */
   if ((db.settings.seedVersion || 1) >= (SEED.settings.seedVersion || 1)) return false;
   /* the sports timetable (items sp01, sp02 ...) arrived with starting list 6; added once, so an item an officer deletes stays deleted */
   if ((db.settings.seedVersion || 1) < 6) SEED.sessions.forEach(function (ss) { if (/^sp\d/.test(ss.id) && !db.sessions.some(function (x) { return x.id === ss.id; })) db.sessions.push(JSON.parse(JSON.stringify(ss))); });
@@ -112,13 +112,14 @@ function upgradeSeed(db, SEED) {
     db.sessions = db.sessions.filter(function (x) { return !(x.title === 'Radio ITC / Crew session / CBS' && !db.logs.some(function (l) { return l.id === x.id; })); });
   }
   var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
-  db.competitions = db.competitions.filter(function (c) { return ['c7'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
-  SEED.competitions.forEach(function (sc) {
+  db.competitions = db.competitions.filter(function (c) { return ['c7', 'c9'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
+  SEED.competitions.forEach(function (sc, i) {
     var cur = db.competitions.filter(function (c) { return c.id === sc.id; })[0];
-    if (!cur) { db.competitions.push(JSON.parse(JSON.stringify(sc))); return; }
+    /* a new one goes just after the one before it in the starting list, so the sisters' exam sits beside the brothers' */
+    if (!cur) { var prev = i ? db.competitions.map(function (c) { return c.id; }).indexOf(SEED.competitions[i - 1].id) : -1; db.competitions.splice(prev > -1 ? prev + 1 : db.competitions.length, 0, JSON.parse(JSON.stringify(sc))); return; }
     if (!fresh(cur)) return;
     if (!used(cur)) { cur.name = sc.name; cur.type = sc.type; cur.category = sc.category; cur.entrant = sc.entrant; cur.rank = sc.rank; }
-    ['medals', 'unit', 'squadMax', 'perZone', 'gender'].forEach(function (k) { if (sc[k] != null && cur[k] == null) cur[k] = sc[k]; });
+    ['medals', 'unit', 'squadMax', 'perZone', 'gender', 'classes'].forEach(function (k) { if (sc[k] != null && cur[k] == null) cur[k] = sc[k]; });
     if (!cur.notes && sc.notes) cur.notes = sc.notes;
   });
   if (!db.settings.classes) db.settings.classes = SEED.settings.classes.slice();

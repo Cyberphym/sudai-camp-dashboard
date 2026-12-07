@@ -41,7 +41,7 @@
   }
   function upgradeSeed(db, SEED) {
     /* adds competitions (and the sports timetable) that were put into the starting list after this data was first created, brings the untouched
-       ones up to date, and takes out untouched ones that were dropped from the list (sisters' table tennis, c7) */
+       ones up to date, and takes out untouched ones that were dropped from the list (sisters' table tennis, c7; the mixed spelling bee, c9, split into junior and senior in starting list 9) */
     if ((db.settings.seedVersion || 1) >= (SEED.settings.seedVersion || 1)) return false;
     /* the sports timetable (items sp01, sp02 ...) arrived with starting list 6; added once, so an item an officer deletes stays deleted */
     if ((db.settings.seedVersion || 1) < 6) SEED.sessions.forEach(function (ss) { if (/^sp\d/.test(ss.id) && !db.sessions.some(function (x) { return x.id === ss.id; })) db.sessions.push(JSON.parse(JSON.stringify(ss))); });
@@ -51,13 +51,14 @@
       db.sessions = db.sessions.filter(function (x) { return !(x.title === 'Radio ITC / Crew session / CBS' && !db.logs.some(function (l) { return l.id === x.id; })); });
     }
     var used = function (c) { return db.entries.some(function (e) { return e.comp === c.id; }); }, fresh = function (c) { return !c.bracket && c.status === 'Upcoming'; };
-    db.competitions = db.competitions.filter(function (c) { return ['c7'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
-    SEED.competitions.forEach(function (sc) {
+    db.competitions = db.competitions.filter(function (c) { return ['c7', 'c9'].indexOf(c.id) < 0 || used(c) || !fresh(c); });
+    SEED.competitions.forEach(function (sc, i) {
       var cur = db.competitions.filter(function (c) { return c.id === sc.id; })[0];
-      if (!cur) { db.competitions.push(JSON.parse(JSON.stringify(sc))); return; }
+      /* a new one goes just after the one before it in the starting list, so the sisters' exam sits beside the brothers' */
+      if (!cur) { var prev = i ? db.competitions.map(function (c) { return c.id; }).indexOf(SEED.competitions[i - 1].id) : -1; db.competitions.splice(prev > -1 ? prev + 1 : db.competitions.length, 0, JSON.parse(JSON.stringify(sc))); return; }
       if (!fresh(cur)) return;
       if (!used(cur)) { cur.name = sc.name; cur.type = sc.type; cur.category = sc.category; cur.entrant = sc.entrant; cur.rank = sc.rank; }
-      ['medals', 'unit', 'squadMax', 'perZone', 'gender'].forEach(function (k) { if (sc[k] != null && cur[k] == null) cur[k] = sc[k]; });
+      ['medals', 'unit', 'squadMax', 'perZone', 'gender', 'classes'].forEach(function (k) { if (sc[k] != null && cur[k] == null) cur[k] = sc[k]; });
       if (!cur.notes && sc.notes) cur.notes = sc.notes;
     });
     if (!db.settings.classes) db.settings.classes = SEED.settings.classes.slice();
@@ -294,7 +295,7 @@
   /* opts (when adding from a competition): { zone, lockZone, after: function (id, record) } */
   function participantModal(p, opts) {
     opts = opts || {};
-    var isNew = !p; p = p || { name: '', gender: '', zone: opts.zone || '', cls: opts.cls || '', category: '', house: '', phone: '' };
+    var isNew = !p; p = p || { name: '', gender: opts.gender || '', zone: opts.zone || '', cls: opts.cls || '', category: '', house: '', phone: '' };
     var zones = db.zones.map(function (z) { return z.name; }).sort(), ed = canEdit();
     var entries = isNew ? [] : db.entries.filter(function (e) { return e.participant === p.id; });
     var m = modal(isNew ? 'Add participant' : esc(p.name), '<div class="form-grid">' + fg('Full name', txt('p-name', p.name), true) + fg('Gender', sel('p-g', ['Male', 'Female'], p.gender, 'Choose…')) + fg('Category', sel('p-c', db.settings.categories, p.category, 'Choose…')) + fg('Zone', sel('p-z', zones, p.zone, 'Choose…')) + fg('Class', sel('p-k', db.settings.classes || [], p.cls, 'Choose…')) + fg('House or group', txt('p-h', p.house, 'text', 'Optional')) + fg('Phone', txt('p-ph', p.phone, 'tel', 'Optional'), true) + '</div>' +
@@ -381,7 +382,7 @@
     $('#copy', m.root).addEventListener('click', function () { $('textarea', m.root).select(); try { navigator.clipboard.writeText(csv); } catch (e) { document.execCommand('copy'); } toast('Copied'); });
   }
 
-  /* for a class exam, offer that class's delegates when classes have been filled in; otherwise everyone */
+  /* for a class exam, offer the delegates of that class (and, for a brothers' or sisters' exam, that gender) when classes have been filled in; otherwise everyone */
   /* who may enter: gender ('Male' or 'Female'), participant categories (cats) and classes; empty means anyone.
      Returns the reasons a delegate does not fit, so officers can be warned (they may still add them). */
   function whyNot(c, p) {
@@ -399,7 +400,8 @@
     if (!bad.length) return go();
     confirmBox(bad.length === 1 ? esc(bad[0].p.name) + ' may not be eligible' : bad.length + ' delegates may not be eligible', bad.slice(0, 8).map(function (x) { return '<b>' + esc(x.p.name) + '</b>: ' + esc(x.why.join('; ')) + '.'; }).join('<br>') + (bad.length > 8 ? '<br>… and ' + (bad.length - 8) + ' more.' : '') + '<br><br>Check with the competition coordinator before going ahead.', 'Add anyway', go);
   }
-  function classPool(c) { if (c.type !== 'Class exam' || !c.category) return db.participants; var own = db.participants.filter(function (p) { return p.cls === c.category; }); return own.length ? own : db.participants; }
+  function examClass(c) { return (c.classes || [])[0] || c.category; }
+  function classPool(c) { if (c.type !== 'Class exam' || !examClass(c)) return db.participants; var own = db.participants.filter(function (p) { return p.cls === examClass(c) && (!c.gender || p.gender === c.gender); }); return own.length ? own : db.participants; }
   var cstate = { type: '' };
   view.competitions = function () {
     var types = TYPES.filter(function (t) { return db.competitions.some(function (c) { return (c.type || 'Other') === t; }); });
@@ -425,7 +427,7 @@
       fg('Most representatives per zone', txt('c-pz', c.perZone, 'number', 'No limit')).replace('<div class="fg"', '<div class="fg" id="c-pzw"') + fg('Linked schedule item', sel('c-ses', sessions, c.session, 'None'), true) + fg('Notes or rules', '<textarea class="input" id="c-notes" style="min-height:80px">' + esc(c.notes || '') + '</textarea>', true) + '</div>' + (!isNew && db.entries.some(function (e) { return e.comp === c.id; }) ? '<p style="margin-top:8px">“Each zone enters” cannot be changed once entries exist.</p>' : ''),
       (!isNew ? '<button class="btn btn--quiet" id="c-del" style="margin-right:auto">Delete</button>' : '') + '<button class="btn btn--quiet" data-close>Cancel</button><button class="btn btn--primary" id="c-save">Save</button>');
     if (!isNew && db.entries.some(function (e) { return e.comp === c.id; })) $('#c-ent', m.root).disabled = true;
-    var syncForm = function () { var rk = $('#c-rank', m.root).value; $('#c-ko', m.root).hidden = rk !== 'knockout'; $('#c-pzw', m.root).hidden = rk === 'knockout' || rk === 'top3' || $('#c-ent', m.root).value !== 'participant'; $('#c-sqw', m.root).hidden = rk !== 'knockout' && $('#c-ent', m.root).value !== 'zone'; ['c-elig', 'c-genw', 'c-catw', 'c-clsw'].forEach(function (x) { $('#' + x, m.root).hidden = rk === 'top3'; }); };
+    var syncForm = function () { var rk = $('#c-rank', m.root).value; $('#c-ko', m.root).hidden = rk !== 'knockout'; $('#c-pzw', m.root).hidden = rk === 'knockout' || rk === 'top3' || $('#c-ent', m.root).value !== 'participant'; $('#c-sqw', m.root).hidden = rk !== 'knockout' && $('#c-ent', m.root).value !== 'zone'; };
     $('#c-rank', m.root).addEventListener('change', syncForm); $('#c-ent', m.root).addEventListener('change', syncForm); syncForm();
     $('#c-save', m.root).addEventListener('click', function () {
       var v = function (id) { return $('#' + id, m.root).value.trim(); }; if (v('c-name').length < 3) { toast('Give the competition a name'); return; }
@@ -435,7 +437,7 @@
       if ((rec.rank === 'knockout' || rec.entrant === 'zone') && whole('c-sq')) rec.squadMax = whole('c-sq');
       else if (rec.entrant === 'participant' && rec.rank !== 'top3' && whole('c-pz')) rec.perZone = whole('c-pz');
       var ticked = function (id) { return $$('#' + id + ' input:checked', m.root).map(function (x) { return x.value; }); };
-      if (rec.rank !== 'top3') { if (v('c-gen')) rec.gender = v('c-gen'); if (ticked('c-cats').length) rec.cats = ticked('c-cats'); if (ticked('c-cls').length) rec.classes = ticked('c-cls'); }
+      if (v('c-gen')) rec.gender = v('c-gen'); if (ticked('c-cats').length) rec.cats = ticked('c-cats'); if (ticked('c-cls').length) rec.classes = ticked('c-cls');
       if (c.bracket && (rec.medals || 'top3') !== (c.medals || 'top3')) { toast('Start the draw again before changing the medals'); return; }
       if (rec.rank === 'top3') rec.entrant = db.entries.some(function (e) { return e.comp === c.id; }) ? rec.entrant : 'participant';
       if (rec.rank === 'knockout') { if (rec.entrant !== 'zone' && db.entries.some(function (e) { return e.comp === c.id; })) { toast('A knockout is played by zone teams. Remove the current entries first.'); return; } rec.entrant = 'zone'; }
@@ -453,7 +455,7 @@
       return '<tr data-e="' + e.id + '"' + (e._pos && e._pos <= 3 ? ' class="is-top"' : '') + '><td><span class="pos pos--' + (e._pos && e._pos <= 3 ? e._pos : 0) + '">' + (e._pos ? ord(e._pos) : '—') + '</span></td><td data-main><span class="cell-title">' + esc(entrantName(c, e)) + '</span></td>' + (c.entrant === 'participant' ? '<td>' + esc(entrantZone(c, e) || '—') + '</td>' : '') +
         '<td data-l="' + resLabel + '">' + (ed ? '<input class="input score" type="number" step="' + (how === 'manual' ? '1' : 'any') + '" min="' + (how === 'manual' ? '1' : '') + '"' + (top3 ? ' max="3"' : '') + ' inputmode="decimal" data-score="' + e.id + '" value="' + esc(e.score == null ? '' : e.score) + '" aria-label="' + resLabel + ' for ' + esc(entrantName(c, e)) + '">' : esc(e.score === '' || e.score == null ? '—' : e.score)) + '</td>' + (tbCol ? (tied.indexOf(e.id) < 0 && num(e.tb) === null ? '<td></td>' : '<td data-l="Tie-break place">' + (ed && tied.indexOf(e.id) > -1 ? '<input class="input score" type="number" step="1" min="1" inputmode="numeric" data-tb="' + e.id + '" value="' + esc(e.tb == null ? '' : e.tb) + '" aria-label="Tie-break place for ' + esc(entrantName(c, e)) + '">' : esc(num(e.tb) === null ? '—' : e.tb)) + '</td>') : '') + '<td data-l="Medal">' + (e._pos && e._pos <= 3 ? '<i class="m m--' + e._pos + '">' + MEDAL[e._pos] + '</i>' : '—') + '</td>' + (ed || c.entrant === 'zone' ? '<td' + (c.entrant === 'zone' ? ' class="acts"' : '') + '>' + (c.entrant === 'zone' && (ed || (e.squad || []).length) ? '<button class="link" data-squad="' + e.id + '">' + (ed ? 'Team list' : 'View team') + ' (' + (e.squad || []).length + ')</button> ' : '') + (ed ? '<button class="link" data-remove="' + e.id + '">Remove</button>' : '') + '</td>' : '') + '</tr>';
     }).join('');
-    return head('Competitions', esc(compLabel(c)), (s ? esc(dayOf(s.date).label) + ', ' + t12(s.start) + ' to ' + t12(s.end) + '. ' : '') + esc(c.type || 'Other') + '. ' + (top3 ? 'Medals go to each student’s zone.' : c.entrant === 'zone' ? 'Each zone competes as a team.' : 'Each zone presents representatives; medals go to their zone.') + ' ' + (top3 ? 'Only the top three students are entered, in order: 1st, 2nd, 3rd' : RANKS.filter(function (x) { return x[0] === how; })[0][1]) + '.' + (c.perZone && c.entrant === 'participant' && !top3 ? ' Each zone enters ' + (c.perZone === 1 ? 'one representative' : 'up to ' + c.perZone) + '.' : '') + (!top3 && eligText(c) ? ' ' + esc(eligText(c)) : '') + (c.notes ? ' ' + esc(c.notes) : ''),
+    return head('Competitions', esc(compLabel(c)), (s ? esc(dayOf(s.date).label) + ', ' + t12(s.start) + ' to ' + t12(s.end) + '. ' : '') + esc(c.type || 'Other') + '. ' + (top3 ? 'Medals go to each student’s zone.' : c.entrant === 'zone' ? 'Each zone competes as a team.' : 'Each zone presents representatives; medals go to their zone.') + ' ' + (top3 ? 'Only the top three students are entered, in order: 1st, 2nd, 3rd' : RANKS.filter(function (x) { return x[0] === how; })[0][1]) + '.' + (c.perZone && c.entrant === 'participant' && !top3 ? ' Each zone enters ' + (c.perZone === 1 ? 'one representative' : 'up to ' + c.perZone) + '.' : '') + (eligText(c) ? ' ' + esc(eligText(c)) : '') + (c.notes ? ' ' + esc(c.notes) : ''),
       '<a class="btn btn--quiet" href="#/competitions">All competitions</a><button class="btn btn--quiet" id="c-print">Print results</button>' + (ed ? '<button class="btn btn--quiet" id="c-edit">Edit</button>' : '')) +
       '<div class="edit"><div><section class="card"><div class="card__head"><h2>' + (top3 ? 'Top three students' : c.status === 'Completed' ? 'Final results' : 'Entries and scores') + '</h2>' + tag(c.status) + '</div>' +
       (ed && !(top3 && r.length >= 3) ? '<div class="toolbar"><label class="field" style="flex:1;min-width:220px">' + (c.entrant === 'zone' ? sel('e-add', db.zones.map(function (z) { return z.name; }).sort().filter(function (z) { return !r.some(function (e) { return e.zone === z; }); }), '', 'Add a zone…') : '<input id="e-find" list="e-list" placeholder="' + (top3 ? 'Add the ' + ord(r.length + 1) + ' placed student: type a name, zone or camp number' : 'Add a zone’s representative: type a name, zone or camp number') + '" autocomplete="off"><datalist id="e-list">' + classPool(c).filter(function (p) { return !r.some(function (e) { return e.participant === p.id; }); }).map(function (p) { return '<option value="' + esc(p.no + ' · ' + p.name + ' · ' + p.zone) + '">'; }).join('') + '</datalist>').replace('class="input"', '') + '</label>' + (c.entrant === 'participant' ? '<button class="btn" id="e-go">Add</button><button class="btn btn--quiet" id="e-new">' + icon('plus') + 'New participant</button>' : '') + '<span class="toolbar__count">' + r.length + (top3 ? ' of 3' : '') + ' entered</span></div>' : '') +
@@ -673,7 +675,7 @@
       if (ef) { var pick = function () { var v = ef.value.trim().toLowerCase(); if (!v) return; var taken = db.entries.filter(function (e) { return e.comp === c.id; }).map(function (e) { return e.participant; }), pool = classPool(c).filter(function (x) { return taken.indexOf(x.id) < 0; });
           var hit = pool.filter(function (x) { return (x.no + ' · ' + x.name + ' · ' + x.zone).toLowerCase() === v || x.no.toLowerCase() === v; })[0] || (function () { var m = pool.filter(function (x) { return (x.name + ' ' + x.zone).toLowerCase().indexOf(v) > -1; }); return m.length === 1 ? m[0] : null; })();
           if (!hit) { toast(db.participants.length ? 'Pick one participant from the list' : 'Add participants first, on the Participants page'); return; } addEntry({ comp: c.id, participant: hit.id, score: c.rank === 'top3' ? [1, 2, 3].filter(function (n) { return !db.entries.some(function (e) { return e.comp === c.id && Number(e.score) === n; }); })[0] || 3 : '' }, hit.name); };
-        $('#e-new').addEventListener('click', function () { participantModal(null, { cls: c.type === 'Class exam' ? c.category : '', after: function (pid, rec) { addEntry({ comp: c.id, participant: pid, score: c.rank === 'top3' ? [1, 2, 3].filter(function (n) { return !db.entries.some(function (e) { return e.comp === c.id && Number(e.score) === n; }); })[0] || 3 : '' }, rec.name); } }); });
+        $('#e-new').addEventListener('click', function () { participantModal(null, { cls: c.type === 'Class exam' ? examClass(c) : '', gender: c.gender || '', after: function (pid, rec) { addEntry({ comp: c.id, participant: pid, score: c.rank === 'top3' ? [1, 2, 3].filter(function (n) { return !db.entries.some(function (e) { return e.comp === c.id && Number(e.score) === n; }); })[0] || 3 : '' }, rec.name); } }); });
         eg.addEventListener('click', pick); ef.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pick(); } }); ef.addEventListener('change', function () { if (/ · .+ · /.test(ef.value)) pick(); }); }
       $$('[data-score]').forEach(function (inp) { inp.addEventListener('change', function () { var e = byId('entries', inp.dataset.score); if (!e) return; var rec = clone(e); delete rec.id; delete rec._pos; rec.score = inp.value === '' ? '' : Number(inp.value); rec.by = me.name; var nextId = (function () { var all = $$('[data-score]'), i = all.indexOf(inp); return document.activeElement && document.activeElement.dataset.score ? document.activeElement.dataset.score : all[i + 1] ? null : null; })();
           store.commit([{ c: 'entries', id: e.id, v: rec }], 'Recorded ' + entrantName(c, e) + (c.entrant === 'zone' ? '' : ' (' + entrantZone(c, e) + ')') + ': ' + (rec.score === '' ? 'cleared' : rec.score) + ' in ' + compLabel(c)).then(function () { render(); if (nextId) { var n = $('[data-score="' + nextId + '"]'); if (n) { n.focus(); n.select(); } } }); }); });
