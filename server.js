@@ -10,6 +10,7 @@
      DATA_FILE=path.json           where to keep the data file (default ./camp-data.json)
      UPSTASH_REDIS_REST_URL=...    with the token below: keep the data in Upstash instead of the file
      UPSTASH_REDIS_REST_TOKEN=...
+     QUIZ_CODE=...                 the quiz committee's code for opening or replacing the quiz questions (optional)
      TRUST_PROXY=1                 behind a reverse proxy or platform router (see clientIp below)   */
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 
@@ -22,6 +23,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 
 const SEED = require('./public/seed.js');
 const zones = require('./zones.js');
+const quizcomp = require('./quizcomp.js');
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 /* Fill in anything a data file or backup is missing, so one incomplete file cannot stop every later save. */
@@ -30,6 +32,7 @@ function normalise(d) {
   if (!Array.isArray(d.days) || !d.days.length) d.days = clone(SEED.days);
   if (!Array.isArray(d.zones) || !d.zones.length) d.zones = clone(SEED.zones);
   zones.ensureCodes(d);   /* each zone's code for the zone page (zones.js) */
+  quizcomp.ensure(d);     /* the quiz competition: question bank, runs and scores (quizcomp.js) */
   if (!d.settings || typeof d.settings !== 'object' || Array.isArray(d.settings)) d.settings = {};
   if (!Array.isArray(d.settings.categories)) d.settings.categories = SEED.settings.categories.slice();
   if (!d.settings.campName) d.settings.campName = SEED.settings.campName;
@@ -177,9 +180,12 @@ setInterval(() => { const now = Date.now(); for (const [ip, f] of fails) if (now
 function publicView(locked) {
   return Object.assign({}, db, {
     participants: db.participants.map((p) => { const q = Object.assign({}, p); delete q.phone; delete q.reg; return q; }),
-    access: 'public', locked: !!locked, nominations: [], zoneCodes: {},
+    access: 'public', locked: !!locked, nominations: [], zoneCodes: {}, quiz: undefined,
   });
 }
+/* what a signed-in officer receives: everything except the quiz competition's questions and scores,
+   which only go out through /api/quiz, a question at a time */
+const fullView = () => Object.assign({}, db, { access: 'full', quiz: undefined });
 
 function send(res, status, body, type) {
   const data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
@@ -212,11 +218,14 @@ function apply(ops, by) {
 const game = require('./game.js')(() => db, () => save());
 /* zone submissions (zones.js): each zone's coordinator puts forward its representatives */
 const zonePage = zones(() => db, () => save(), settle);
+/* quiz competition (quizcomp.js): preliminary runs and the final, on stations the quiz master accepts */
+const quizPage = quizcomp(() => db, () => save(), settle);
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
     if (url.pathname.startsWith('/api/game') && await game(req, res, url, { send, readBody, checkCode, TOO_MANY })) return;
+    if (url.pathname.startsWith('/api/quiz') && await quizPage(req, res, url, { send, readBody, checkCode, attempt, TOO_MANY })) return;
     if (url.pathname.startsWith('/api/zone') && await zonePage(req, res, url, { send, readBody, attempt, TOO_MANY })) return;
     /* commit: the deployed git commit, which Render provides, so an update can be confirmed as live */
     if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version, storage: UPSTASH_URL && UPSTASH_TOKEN ? 'upstash' : 'file', saved: !dirty, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null });
@@ -227,7 +236,7 @@ const server = http.createServer(async (req, res) => {
       const sent = req.headers['x-camp-code'];
       let ok = false;
       if (sent !== undefined) { let code = ''; try { code = decodeURIComponent(sent); } catch (e) {} ok = checkCode(req, code); }
-      if (ok) return send(res, 200, Object.assign({}, db, { access: 'full' }));
+      if (ok) return send(res, 200, fullView());
       return send(res, 200, publicView(ok === null));
     }
     if (url.pathname === '/api/check' && req.method === 'POST') {
@@ -248,7 +257,7 @@ const server = http.createServer(async (req, res) => {
       apply(body.ops, body.by);
       if (body.note) { db.activity.unshift({ who: String(body.by || 'Officer').slice(0, 60), what: String(body.note).slice(0, 200), when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); }
       await settle(save());
-      return send(res, 200, Object.assign({}, db, { access: 'full' }));
+      return send(res, 200, fullView());
     }
     if (url.pathname === '/api/restore' && req.method === 'POST') {
       const body = await readBody(req), ok = checkCode(req, body.code);
@@ -257,8 +266,10 @@ const server = http.createServer(async (req, res) => {
       if (!body.data || typeof body.data !== 'object' || !Array.isArray(body.data.sessions) || !Array.isArray(body.data.participants)) return send(res, 400, { error: 'That file is not a camp backup' });
       /* the new version must be higher than the current one, or devices already showing that number would not reload */
       const before = db.version;
-      await backup(true); db = normalise(body.data); db.version = Math.max(before, db.version) + 1; await settle(save());
-      return send(res, 200, Object.assign({}, db, { access: 'full' }));
+      /* a backup downloaded from the dashboard has no quiz questions or scores in it: keep the ones here */
+      const quizNow = db.quiz;
+      await backup(true); if (!body.data.quiz) body.data.quiz = quizNow; db = normalise(body.data); db.version = Math.max(before, db.version) + 1; await settle(save());
+      return send(res, 200, fullView());
     }
     if (req.method !== 'GET') return send(res, 405, { error: 'Not allowed' });
     let rel = decodeURIComponent(url.pathname); if (rel === '/') rel = '/index.html'; if (rel === '/live') rel = '/live.html';
@@ -281,11 +292,11 @@ async function start() {
     console.error('\nCould not read the camp data from the ' + store.name + ':\n  ' + e.message + '\nNothing has been changed. Fix the problem (or restore a backup) and start the server again.\n');
     process.exit(1);
   }
-  const hadCodes = data && data.zoneCodes ? Object.keys(data.zoneCodes).length : -1;
+  const hadCodes = data && data.zoneCodes ? Object.keys(data.zoneCodes).length : -1, hadQuiz = !!(data && data.quiz && (data.quiz.bank || []).length);
   db = normalise(data ? data : clone(SEED));
   const upgraded = upgradeSeed(db, SEED); if (upgraded) db.version += 1;
   /* save straight away when the starting list or the zone codes added anything, so new zone codes stay the same after a restart */
-  if (!data || upgraded || hadCodes !== Object.keys(db.zoneCodes).length) await settle(save());
+  if (!data || upgraded || hadCodes !== Object.keys(db.zoneCodes).length || hadQuiz !== !!db.quiz.bank.length) await settle(save());
   backup(); setInterval(backup, 60 * 60 * 1000).unref();
   server.listen(PORT, '0.0.0.0', announce);
 }

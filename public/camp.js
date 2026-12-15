@@ -20,7 +20,7 @@
     cog: 'M19.140 12.940a7.070 7.070 0 0 0 0-1.880l2.030-1.580a.500.500 0 0 0 .120-.610l-1.920-3.320a.500.500 0 0 0-.590-.220l-2.390.960a7 7 0 0 0-1.620-.940l-.360-2.540A.490.490 0 0 0 13.920 2h-3.840a.490.490 0 0 0-.480.410l-.360 2.540a7 7 0 0 0-1.620.940l-2.390-.960a.490.490 0 0 0-.590.220L2.720 8.470a.480.480 0 0 0 .120.610l2.030 1.580a7.070 7.070 0 0 0 0 1.880l-2.030 1.580a.500.500 0 0 0-.120.610l1.920 3.320c.120.220.370.290.590.220l2.390-.960c.500.380 1.030.700 1.620.940l.360 2.540c.050.240.240.410.480.410h3.840c.240 0 .440-.170.470-.410l.360-2.540a7 7 0 0 0 1.620-.940l2.390.960c.220.080.470 0 .590-.220l1.920-3.320a.480.480 0 0 0-.120-.610l-2.010-1.580zM12 15.600A3.600 3.600 0 1 1 12 8.400a3.600 3.600 0 0 1 0 7.200z',
     plus: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z', search: 'M9.500 3a6.500 6.500 0 0 1 4.940 10.730l.270.270h.790l5 5-1.500 1.500-5-5v-.790l-.270-.270A6.500 6.500 0 1 1 9.500 3zm0 2a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z',
     menu: 'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z', inbox: 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 12h-4a3 3 0 0 1-6 0H5V5h14v10z',
-    game: 'M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.500 2a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm4-3a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z'
+    quiz: 'M12 2a10 10 0 100 20 10 10 0 000-20zm1 17h-2v-2h2v2zm2.070-7.750l-.900.920C13.450 12.900 13 13.500 13 15h-2v-.500c0-1.100.450-2.100 1.170-2.830l1.240-1.260A2 2 0 1010 9H8a4 4 0 118 0c0 .880-.360 1.680-.930 2.250z', game: 'M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.500 2a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm4-3a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z'
   };
   var icon = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[k] + '"/></svg>'; };
 
@@ -179,7 +179,7 @@
   var medals = function (r) { return '<span class="medals"><i class="m m--1">' + r.g + '</i><i class="m m--2">' + r.s + '</i><i class="m m--3">' + r.b + '</i></span>'; };
 
   /* ---------------------------------------------------------------- shell */
-  var MENU = [['#/overview', 'Overview', 'home'], ['#/schedule', 'Schedule', 'cal'], ['#/participants', 'Participants', 'people'], ['#/competitions', 'Competitions', 'star'], ['#/leaderboard', 'Leaderboard', 'chart'], ['#/submissions', 'Zone submissions', 'inbox'], ['#/games', 'Virtual games', 'game'], ['#/settings', 'Settings', 'cog']];
+  var MENU = [['#/overview', 'Overview', 'home'], ['#/schedule', 'Schedule', 'cal'], ['#/participants', 'Participants', 'people'], ['#/competitions', 'Competitions', 'star'], ['#/leaderboard', 'Leaderboard', 'chart'], ['#/submissions', 'Zone submissions', 'inbox'], ['#/quiz', 'Quiz competition', 'quiz'], ['#/games', 'Virtual games', 'game'], ['#/settings', 'Settings', 'cog']];
   var PUBNAV = [['#/leaderboard', 'Medal table'], ['#/competitions', 'Results'], ['#/schedule', 'Schedule'], ['#/play', 'Play']];
   function shell(crumb, inner) {
     var hash = location.hash || (PUBLIC ? '#/leaderboard' : '#/overview');
@@ -636,9 +636,9 @@
   /* ---------------------------------------------------------------- router and events */
   function render() {
     var hash = location.hash.replace(/^#\/?/, '') || (PUBLIC ? 'leaderboard' : 'overview'), p = hash.split('/'), inner, crumb;
-    if (PUBLIC && ['leaderboard', 'competitions', 'competition', 'schedule', 'play', 'zone'].indexOf(p[0]) < 0) { p = ['leaderboard']; hash = 'leaderboard'; }
+    if (PUBLIC && ['leaderboard', 'competitions', 'competition', 'schedule', 'play', 'zone', 'quiz'].indexOf(p[0]) < 0) { p = ['leaderboard']; hash = 'leaderboard'; }
     if (p[0] === 'competition') { inner = view.competition(p[1]); crumb = 'Competitions / <b>Results</b>'; }
-    else if (view[p[0]]) { inner = view[p[0]](p[1]); crumb = '<b>' + ({ overview: 'Overview', schedule: 'Schedule', participants: 'Participants', competitions: 'Competitions', leaderboard: 'Leaderboard', settings: 'Settings', games: 'Virtual games', play: 'Play a game', zone: 'Zone representatives', submissions: 'Zone submissions' }[p[0]]) + '</b>'; }
+    else if (view[p[0]]) { inner = view[p[0]](p[1]); crumb = '<b>' + ({ overview: 'Overview', schedule: 'Schedule', participants: 'Participants', competitions: 'Competitions', leaderboard: 'Leaderboard', settings: 'Settings', games: 'Virtual games', play: 'Play a game', zone: 'Zone representatives', submissions: 'Zone submissions', quiz: 'Quiz competition' }[p[0]]) + '</b>'; }
     else { inner = head('Not found', 'This page does not exist', '', '<a class="btn" href="#/overview">Go to overview</a>'); crumb = ''; }
     var y = window.scrollY, same = render.last === hash; render.last = hash; pending = false;
     $('#app').innerHTML = shell(crumb, inner); document.body.classList.remove('nav-open');
@@ -654,6 +654,7 @@
     var so = $('#signout'); if (so) so.addEventListener('click', out);
     if (window.CAMP_GAMES) window.CAMP_GAMES.bind(p);
     if (window.CAMP_ZONE) window.CAMP_ZONE.bind(p);
+    if (window.CAMP_QUIZ) window.CAMP_QUIZ.bind(p);
     $$('[data-session]').forEach(function (li) { li.addEventListener('click', function () { sessionModal(byId('sessions', li.dataset.session)); }); });
 
     if (p[0] === 'schedule') {

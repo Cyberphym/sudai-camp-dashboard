@@ -1,0 +1,441 @@
+Ref,Level,Round,Category,Question,Option A,Option B,Option C,Option D,Correct
+JP1,Junior,Preliminary,Tawheed,What does Tawheed mean?,Praying five times a day,Believing that Allah is One,Fasting in Ramadan,Giving charity to the poor,B
+JP2,Junior,Preliminary,Tawheed,How many pillars of Iman are there?,Six,Seven,Four,Five,A
+JP3,Junior,Preliminary,Tawheed,How many pillars of Islam are there?,Seven,Three,Six,Five,D
+JP4,Junior,Preliminary,Tawheed,What is the first pillar of Islam?,Zakah,The Shahadah,Hajj,Salah,B
+JP5,Junior,Preliminary,Tawheed,Who created the heavens and the earth?,Allah,The jinn,The angels,The prophets,A
+JP6,Junior,Preliminary,Tawheed,What is the greatest sin in Islam?,Shirk,Stealing,Lying,Backbiting,A
+JP7,Junior,Preliminary,Tawheed,What is shirk?,Worshipping others along with Allah,Eating too much food,Missing a prayer by mistake,Forgetting a surah,A
+JP8,Junior,Preliminary,Tawheed,Which angel brought revelation to the prophets?,Mika'il,Israfil,Malik,Jibril,D
+JP9,Junior,Preliminary,Tawheed,Which angel will blow the trumpet?,Israfil,Jibril,Malik,Mika'il,A
+JP10,Junior,Preliminary,Tawheed,Which angel is in charge of rain?,Mika'il,Munkar,Israfil,Jibril,A
+JP11,Junior,Preliminary,Tawheed,Which angel is the keeper of Hellfire?,Malik,Jibril,Mika'il,Israfil,A
+JP12,Junior,Preliminary,Tawheed,What are angels created from?,Fire,Water,Clay,Light,D
+JP13,Junior,Preliminary,Tawheed,What are jinn created from?,Fire,Clay,Water,Light,A
+JP14,Junior,Preliminary,Tawheed,What was Prophet Adam created from?,Fire,Light,Gold,Clay,D
+JP15,Junior,Preliminary,Tawheed,Which book was revealed to Prophet Musa?,The Qur'an,The Tawrah,The Injil,The Zabur,B
+JP16,Junior,Preliminary,Tawheed,Which book was revealed to Prophet Isa?,The Injil,The Tawrah,The Zabur,The Qur'an,A
+JP17,Junior,Preliminary,Tawheed,Which book was revealed to Prophet Dawud?,The Injil,The Zabur,The Tawrah,The Qur'an,B
+JP18,Junior,Preliminary,Tawheed,Which book was revealed to Prophet Muhammad?,The Qur'an,The Zabur,The Injil,The Tawrah,A
+JP19,Junior,Preliminary,Tawheed,Who was the first prophet?,Adam,Musa,Nuh,Ibrahim,A
+JP20,Junior,Preliminary,Tawheed,Who is the last prophet?,Musa,Isa,Ibrahim,Muhammad,D
+JP21,Junior,Preliminary,Tawheed,"What does the name ""Ar-Rahman"" mean?",The Creator,The King,The All-Seeing,The Most Merciful,D
+JP22,Junior,Preliminary,Tawheed,"What does the name ""Al-Khaliq"" mean?",The Creator,The All-Hearing,The Provider,The Forgiving,A
+JP23,Junior,Preliminary,Tawheed,"What does the name ""Ar-Razzaq"" mean?",The Creator,The Provider,The Judge,The King,B
+JP24,Junior,Preliminary,Tawheed,"What does the name ""As-Sami'"" mean?",The All-Hearing,The All-Knowing,The All-Seeing,The Almighty,A
+JP25,Junior,Preliminary,Tawheed,"What does the name ""Al-Basir"" mean?",The All-Hearing,The Provider,The All-Knowing,The All-Seeing,D
+JP26,Junior,Preliminary,Tawheed,"What does the name ""Al-'Alim"" mean?",The All-Seeing,The Most Merciful,The Creator,The All-Knowing,D
+JP27,Junior,Preliminary,Tawheed,"Which surah begins ""Say: He is Allah, the One""?",An-Nas,Al-Falaq,Al-Ikhlas,Al-Kawthar,C
+JP28,Junior,Preliminary,Tawheed,Who alone deserves to be worshipped?,Allah,The angels,The pious people,The prophets,A
+JP29,Junior,Preliminary,Tawheed,"Surah Al-Ikhlas says Allah ""neither begets nor is born"". What does this mean?",He has no child and no parent,He created the angels,He sent many prophets,He has many helpers,A
+JP30,Junior,Preliminary,Tawheed,What is the day when everyone is raised for judgement called?,The Day of Eid,The Day of Resurrection,The Day of Arafah,The Day of Jumu'ah,B
+JP31,Junior,Preliminary,Tawheed,Where will the believers who do good live in the Hereafter?,Jahannam,Jannah,Barzakh,Dunya,B
+JP32,Junior,Preliminary,Tawheed,What is belief in Allah's decree called in Arabic?,Zakah,Sawm,Salah,Qadar,D
+JP33,Junior,Preliminary,Tawheed,"What does ""La ilaha illa Allah"" mean?",Allah is the Greatest,None deserves worship except Allah,Glory be to Allah,All praise is for Allah,B
+JP34,Junior,Preliminary,Tawheed,"What does ""Allahu Akbar"" mean?",Glory be to Allah,All praise is for Allah,Allah is the Greatest,Allah is One,C
+JP35,Junior,Preliminary,Tawheed,"What does ""Alhamdulillah"" mean?",If Allah wills,Glory be to Allah,Allah is the Greatest,All praise is for Allah,D
+JP36,Junior,Preliminary,Tawheed,"What does ""SubhanAllah"" mean?",Allah is the Greatest,In the name of Allah,All praise is for Allah,Glory be to Allah,D
+JP37,Junior,Preliminary,Tawheed,What are the two angels who write down our deeds called?,Kiraman Katibin,Munkar and Nakir,Harut and Marut,Jibril and Mika'il,A
+JP38,Junior,Preliminary,Tawheed,Which two angels question a person in the grave?,Harut and Marut,Jibril and Israfil,Kiraman Katibin,Munkar and Nakir,D
+JF-T1,Junior,Final,Tawheed,"Which of these is a pillar of Iman, not a pillar of Islam?",Zakah,Salah,Hajj,Belief in the angels,D
+JF-T2,Junior,Final,Tawheed,How many prophets are mentioned by name in the Qur'an?,40,99,25,10,C
+JF-T3,Junior,Final,Tawheed,"What is the life in the grave, between death and resurrection, called?",Barzakh,Sirat,Mizan,Hawd,A
+JF-T4,Junior,Final,Tawheed,What is the Mizan on the Day of Judgement?,The scale that weighs deeds,The Prophet's pool,The book of deeds,The bridge over Hellfire,A
+JF-T5,Junior,Final,Tawheed,What is the Sirat on the Day of Judgement?,The scale that weighs deeds,The bridge over Hellfire,The gate of Paradise,The Prophet's pool,B
+JF-T6,Junior,Final,Tawheed,Which angel takes the souls at the time of death?,Israfil,Mika'il,The Angel of Death,Jibril,C
+JF-T7,Junior,Final,Tawheed,Which verse is known as the greatest verse in the Qur'an?,The last verse of Al-Baqarah,The first verse of Al-Fatihah,Ayat al-Kursi,The first verse of Al-Ikhlas,C
+JF-T8,Junior,Final,Tawheed,In which surah is Ayat al-Kursi found?,Al 'Imran,Al-Kahf,Al-Baqarah,Ya-Sin,C
+JF-T9,Junior,Final,Tawheed,"The Prophet said Allah has a number of names, and whoever preserves them enters Paradise. How many?",99,114,25,40,A
+JF-T10,Junior,Final,Tawheed,Scrolls (Suhuf) were given to Musa and to which other prophet?,Yusuf,Yunus,Ibrahim,Nuh,C
+JF-T11,Junior,Final,Tawheed,"What does the name ""Al-Ghafur"" mean?",The Most High,The Most Strong,The Most Forgiving,The Most Generous,C
+JF-T12,Junior,Final,Tawheed,"What does the name ""Al-Malik"" mean?",The Giver of life,The King,The Creator,The Judge,B
+JF-T13,Junior,Final,Tawheed,Asking idols or the dead for help instead of Allah is an example of what?,Ihsan,Shirk,Tawakkul,Taqwa,B
+JF-T14,Junior,Final,Tawheed,What does Tawakkul mean?,Thanking Allah,Relying on Allah,Repenting to Allah,Remembering Allah,B
+JF-T15,Junior,Final,Tawheed,Which prophet broke his people's idols and was thrown into a fire?,Nuh,Hud,Musa,Ibrahim,D
+JS1,Junior,Spare,Tawheed,Who refused to bow to Adam when Allah commanded it?,Jibril,Qabil,Iblis,Fir'awn,C
+JS2,Junior,Spare,Tawheed,"Which words in Surah Al-Fatihah mean ""You alone we worship""?",Iyyaka na'budu,Ihdinas-siratal-mustaqim,Ar-Rahmanir-Rahim,Maliki yawmid-din,A
+JS3,Junior,Spare,Tawheed,Which pillar of Iman comes first?,Belief in the angels,Belief in Allah,Belief in the Last Day,Belief in the books,B
+JP39,Junior,Preliminary,Seerah,In which city was Prophet Muhammad born?,Madinah,Ta'if,Jerusalem,Makkah,D
+JP40,Junior,Preliminary,Seerah,What was the name of the Prophet's father?,Abu Talib,Abdul-Muttalib,Abu Bakr,Abdullah,D
+JP41,Junior,Preliminary,Seerah,What was the name of the Prophet's mother?,Fatimah,Aminah,Halimah,Khadijah,B
+JP42,Junior,Preliminary,Seerah,Which grandfather looked after the Prophet when he was a child?,Abdul-Muttalib,Abu Talib,Abu Lahab,Hamzah,A
+JP43,Junior,Preliminary,Seerah,Which uncle looked after the Prophet after his grandfather died?,Al-Abbas,Hamzah,Abu Talib,Abu Lahab,C
+JP44,Junior,Preliminary,Seerah,Who nursed the Prophet in the desert when he was a baby?,Halimah,Aminah,Sumayyah,Khadijah,A
+JP45,Junior,Preliminary,Seerah,What is the year of the Prophet's birth known as?,The Year of Sorrow,The Year of Victory,The Year of the Elephant,The Year of the Hijrah,C
+JP46,Junior,Preliminary,Seerah,Which tribe did the Prophet belong to?,Aws,Quraysh,Khazraj,Thaqif,B
+JP47,Junior,Preliminary,Seerah,Who was the Prophet's first wife?,A'ishah,Khadijah,Sawdah,Hafsah,B
+JP48,Junior,Preliminary,Seerah,How old was the Prophet when he received the first revelation?,25,63,50,40,D
+JP49,Junior,Preliminary,Seerah,In which cave did the first revelation come?,Safa,Uhud,Thawr,Hira,D
+JP50,Junior,Preliminary,Seerah,What was the first word revealed to the Prophet?,Alhamdulillah,Iqra' (Read),Qul (Say),Bismillah,B
+JP51,Junior,Preliminary,Seerah,Which angel brought the first revelation?,Israfil,Mika'il,Jibril,Malik,C
+JP52,Junior,Preliminary,Seerah,Who was the first man to accept Islam?,Umar,Abu Bakr,Uthman,Hamzah,B
+JP53,Junior,Preliminary,Seerah,Who was the first child to accept Islam?,Ali ibn Abi Talib,Usamah ibn Zayd,Zayd ibn Harithah,Anas ibn Malik,A
+JP54,Junior,Preliminary,Seerah,Who was the first woman to accept Islam?,A'ishah,Sumayyah,Khadijah,Fatimah,C
+JP55,Junior,Preliminary,Seerah,To which city did the Prophet migrate from Makkah?,Ta'if,Damascus,Jerusalem,Madinah,D
+JP56,Junior,Preliminary,Seerah,What is the Prophet's migration to Madinah called?,The Mi'raj,The Umrah,The Isra',The Hijrah,D
+JP57,Junior,Preliminary,Seerah,Who travelled with the Prophet on the Hijrah?,Bilal,Umar,Ali,Abu Bakr,D
+JP58,Junior,Preliminary,Seerah,In which cave did the Prophet and his companion hide during the Hijrah?,Arafah,Uhud,Hira,Thawr,D
+JP59,Junior,Preliminary,Seerah,Which was the first mosque built by the Prophet?,Masjid al-Aqsa,Masjid an-Nabawi,Masjid al-Haram,Masjid Quba',D
+JP60,Junior,Preliminary,Seerah,Who was the first mu'adhdhin in Islam?,Bilal ibn Rabah,Salman al-Farisi,Zayd ibn Harithah,Abu Bakr,A
+JP61,Junior,Preliminary,Seerah,What was the first major battle in Islam?,Uhud,Khandaq,Hunayn,Badr,D
+JP62,Junior,Preliminary,Seerah,In which month was the Battle of Badr fought?,Shawwal,Rajab,Ramadan,Muharram,C
+JP63,Junior,Preliminary,Seerah,Which battle came after Badr?,Uhud,Tabuk,Khandaq,Hunayn,A
+JP64,Junior,Preliminary,Seerah,What were the Muslims of Madinah who helped the Prophet called?,The Quraysh,The Muhajirun,The Ansar,The Tabi'un,C
+JP65,Junior,Preliminary,Seerah,What were the Muslims who migrated from Makkah called?,The Muhajirun,The Quraysh,The Tabi'un,The Ansar,A
+JP66,Junior,Preliminary,Seerah,How old was the Prophet when he died?,70,60,63,65,C
+JP67,Junior,Preliminary,Seerah,In which city is the Prophet buried?,Ta'if,Jerusalem,Madinah,Makkah,C
+JP68,Junior,Preliminary,Seerah,What did people call the Prophet before prophethood because he was honest?,Al-Amin,Al-Faruq,As-Siddiq,Sayfullah,A
+JP69,Junior,Preliminary,Seerah,What is the Prophet's night journey from Makkah to Jerusalem called?,Al-Hijrah,Al-Fath,Al-Isra',Al-Hajj,C
+JP70,Junior,Preliminary,Seerah,What was made obligatory during the Mi'raj?,The five daily prayers,Zakah,Hajj,Fasting in Ramadan,A
+JP71,Junior,Preliminary,Seerah,What did the Prophet ride on the night journey?,A ship,A horse,Al-Buraq,A camel,C
+JP72,Junior,Preliminary,Seerah,Which daughter of the Prophet married Ali ibn Abi Talib?,Umm Kulthum,Fatimah,Zaynab,Ruqayyah,B
+JP73,Junior,Preliminary,Seerah,Who became the first khalifah after the Prophet died?,Uthman,Umar,Abu Bakr,Ali,C
+JP74,Junior,Preliminary,Seerah,"Which uncle of the Prophet was called ""the Lion of Allah""?",Abu Talib,Al-Abbas,Abu Lahab,Hamzah,D
+JP75,Junior,Preliminary,Seerah,Which uncle of the Prophet has a surah that speaks against him?,Abu Talib,Abu Lahab,Al-Abbas,Hamzah,B
+JP76,Junior,Preliminary,Seerah,What work did the Prophet do as a boy?,He looked after sheep,He was a fisherman,He was a blacksmith,He was a farmer,A
+JF-S1,Junior,Final,Seerah,How old was the Prophet when he married Khadijah?,20,40,25,30,C
+JF-S2,Junior,Final,Seerah,How old was the Prophet when his mother died?,12,6,10,2,B
+JF-S3,Junior,Final,Seerah,What is the year in which Khadijah and Abu Talib died called?,The Year of Delegations,The Year of Victory,The Year of Sorrow,The Year of the Elephant,C
+JF-S4,Junior,Final,Seerah,To which land did some Muslims migrate before the Hijrah to Madinah?,Abyssinia,Egypt,Yemen,Persia,A
+JF-S5,Junior,Final,Seerah,Which king protected the Muslims in Abyssinia?,Heraclius,An-Najashi,Kisra,Fir'awn,B
+JF-S6,Junior,Final,Seerah,In which town was the Prophet stoned when he went to call its people to Islam?,Tabuk,Ta'if,Yathrib,Khaybar,B
+JF-S7,Junior,Final,Seerah,In which year of the Hijrah was the Battle of Badr?,3 AH,1 AH,2 AH,5 AH,C
+JF-S8,Junior,Final,Seerah,About how many Muslims fought at Badr?,100,"1,000",700,313,D
+JF-S9,Junior,Final,Seerah,In which battle did the Muslims dig a trench around Madinah?,Hunayn,Uhud,Khandaq,Badr,C
+JF-S10,Junior,Final,Seerah,Which companion suggested digging the trench?,Abu Bakr,Khalid ibn al-Walid,Salman al-Farisi,Bilal ibn Rabah,C
+JF-S11,Junior,Final,Seerah,In which year of the Hijrah was Makkah conquered?,10 AH,8 AH,6 AH,2 AH,B
+JF-S12,Junior,Final,Seerah,Which treaty did the Prophet make with Quraysh in 6 AH?,Aqabah,Badr,Hudaybiyyah,Khaybar,C
+JF-S13,Junior,Final,Seerah,In which year of the Hijrah did the Prophet perform the Farewell Hajj?,8 AH,9 AH,10 AH,11 AH,C
+JF-S14,Junior,Final,Seerah,Who slept in the Prophet's bed on the night of the Hijrah?,Ali ibn Abi Talib,Zayd ibn Harithah,Umar ibn al-Khattab,Abu Bakr,A
+JF-S15,Junior,Final,Seerah,"Which companion was given the title ""As-Siddiq""?",Uthman,Abu Bakr,Umar,Ali,B
+JS4,Junior,Spare,Seerah,On which mountain is the Cave of Hira?,Jabal an-Nur,Jabal Thawr,Jabal Arafat,Jabal Uhud,A
+JS5,Junior,Spare,Seerah,"Which companion was given the title ""Al-Faruq""?",Ali ibn Abi Talib,Umar ibn al-Khattab,Abu Bakr,Uthman ibn Affan,B
+JS6,Junior,Spare,Seerah,What was the old name of Madinah?,Yathrib,Bakkah,Ta'if,Khaybar,A
+JP77,Junior,Preliminary,Fiqh,How many obligatory prayers are there every day?,Four,Three,Five,Six,C
+JP78,Junior,Preliminary,Fiqh,How many rak'ahs are in the Fajr (Subh) prayer?,1,4,3,2,D
+JP79,Junior,Preliminary,Fiqh,How many rak'ahs are in the Zuhr prayer?,4,2,5,3,A
+JP80,Junior,Preliminary,Fiqh,How many rak'ahs are in the Maghrib prayer?,4,3,5,2,B
+JP81,Junior,Preliminary,Fiqh,How many rak'ahs are in the Isha prayer?,5,2,4,3,C
+JP82,Junior,Preliminary,Fiqh,Which prayer is prayed just after sunset?,Zuhr,Maghrib,Isha,Asr,B
+JP83,Junior,Preliminary,Fiqh,Which prayer is prayed before sunrise?,Isha,Fajr,Zuhr,Asr,B
+JP84,Junior,Preliminary,Fiqh,Which prayer comes between Zuhr and Maghrib?,Isha,Fajr,Asr,Jumu'ah,C
+JP85,Junior,Preliminary,Fiqh,What do Muslims face when they pray?,The Ka'bah,The sun,Jerusalem,Madinah,A
+JP86,Junior,Preliminary,Fiqh,What is the washing before prayer called?,Wudu',Tayammum,Ghusl,Sa'y,A
+JP87,Junior,Preliminary,Fiqh,What is used for tayammum?,Leaves,Cloth,Water,Clean earth,D
+JP88,Junior,Preliminary,Fiqh,When is tayammum allowed?,When there is no water,When you are in a hurry,When it is night,When the water is cold,A
+JP89,Junior,Preliminary,Fiqh,What is the call to prayer called?,Adhan,Khutbah,Iqamah,Du'a,A
+JP90,Junior,Preliminary,Fiqh,"What is the second call, made just before the prayer starts?",Adhan,Taslim,Khutbah,Iqamah,D
+JP91,Junior,Preliminary,Fiqh,Which surah is recited in every rak'ah?,An-Nas,Al-Fatihah,Al-Falaq,Al-Ikhlas,B
+JP92,Junior,Preliminary,Fiqh,What do we say to begin the prayer?,Bismillah,Allahu Akbar,Alhamdulillah,SubhanAllah,B
+JP93,Junior,Preliminary,Fiqh,How does the prayer end?,With the adhan,With the salam,With a du'a,With a sujud,B
+JP94,Junior,Preliminary,Fiqh,What do we say in ruku'?,Sami'allahu liman hamidah,Subhana Rabbiyal-'Azim,Allahu Akbar,Subhana Rabbiyal-A'la,B
+JP95,Junior,Preliminary,Fiqh,What do we say in sujud?,Subhana Rabbiyal-'Azim,Rabbana lakal-hamd,Subhana Rabbiyal-A'la,Sami'allahu liman hamidah,C
+JP96,Junior,Preliminary,Fiqh,What is the special midday prayer on Friday called?,Janazah,Witr,Jumu'ah,Tarawih,C
+JP97,Junior,Preliminary,Fiqh,In which month do Muslims fast?,Rajab,Muharram,Shawwal,Ramadan,D
+JP98,Junior,Preliminary,Fiqh,What is the meal eaten before dawn in Ramadan called?,Walimah,Iftar,Suhur,Aqiqah,C
+JP99,Junior,Preliminary,Fiqh,What is the meal to break the fast called?,Iftar,Aqiqah,Walimah,Suhur,A
+JP100,Junior,Preliminary,Fiqh,When does the fast begin each day?,At noon,At dawn,At midnight,At sunrise,B
+JP101,Junior,Preliminary,Fiqh,When does the fast end each day?,At dawn,At midnight,At sunset,At noon,C
+JP102,Junior,Preliminary,Fiqh,What is the night prayer of Ramadan called?,Janazah,Jumu'ah,Duha,Tarawih,D
+JP103,Junior,Preliminary,Fiqh,Which Eid comes straight after Ramadan?,Ashura,Arafah,Eid al-Fitr,Eid al-Adha,C
+JP104,Junior,Preliminary,Fiqh,Which Eid is in the month of Dhul-Hijjah?,Eid al-Adha,Ashura,Laylat al-Qadr,Eid al-Fitr,A
+JP105,Junior,Preliminary,Fiqh,What is the charity given before the Eid al-Fitr prayer called?,Kaffarah,Zakat al-Fitr,Fidyah,Mahr,B
+JP106,Junior,Preliminary,Fiqh,What is the pilgrimage to Makkah called?,Sawm,Hijrah,Hajj,Jihad,C
+JP107,Junior,Preliminary,Fiqh,In which month is Hajj performed?,Muharram,Shawwal,Dhul-Hijjah,Ramadan,C
+JP108,Junior,Preliminary,Fiqh,What is walking round the Ka'bah called?,Ramy,Wuquf,Sa'y,Tawaf,D
+JP109,Junior,Preliminary,Fiqh,How many times do pilgrims go round the Ka'bah in one tawaf?,3,7,5,10,B
+JP110,Junior,Preliminary,Fiqh,What is walking between Safa and Marwah called?,Tawaf,Sa'y,Ramy,Wuquf,B
+JP111,Junior,Preliminary,Fiqh,What is the special state and dress of a pilgrim called?,Izar,Kiswah,Ihram,Hijab,C
+JP112,Junior,Preliminary,Fiqh,The meat of which animal is haram to eat?,Goat,Cow,Pig,Camel,C
+JP113,Junior,Preliminary,Fiqh,What do we say before we start eating?,Alhamdulillah,SubhanAllah,Allahu Akbar,Bismillah,D
+JF-F1,Junior,Final,Fiqh,How many obligatory rak'ahs are prayed in one full day?,15,20,17,12,C
+JF-F2,Junior,Final,Fiqh,Which pillar of Islam must be done once in a lifetime by those who are able?,Hajj,Zakah,Salah,Sawm,A
+JF-F3,Junior,Final,Fiqh,In which prayers does the imam recite aloud?,"Zuhr, Asr and Isha","Fajr, Maghrib and Isha",Fajr and Zuhr,Zuhr and Asr,B
+JF-F4,Junior,Final,Fiqh,What is the full bath that removes major impurity called?,Tayammum,Ghusl,Istinja',Wudu',B
+JF-F5,Junior,Final,Fiqh,Which of these breaks wudu'?,Speaking,Passing wind,Walking,Drinking water,B
+JF-F6,Junior,Final,Fiqh,What share of saved wealth is paid as zakah?,10%,5%,20%,2.5%,D
+JF-F7,Junior,Final,Fiqh,On which day do pilgrims stand at Arafah?,10th Dhul-Hijjah,1st Dhul-Hijjah,8th Dhul-Hijjah,9th Dhul-Hijjah,D
+JF-F8,Junior,Final,Fiqh,On which date is Eid al-Adha?,10th Muharram,10th Dhul-Hijjah,9th Dhul-Hijjah,1st Shawwal,B
+JF-F9,Junior,Final,Fiqh,In which part of Ramadan do we look for Laylat al-Qadr?,The middle ten nights,The last ten nights,The first night only,The first ten nights,B
+JF-F10,Junior,Final,Fiqh,What is the prayer for a dead Muslim called?,Salat al-Kusuf,Salat al-Janazah,Salat al-Witr,Salat ad-Duha,B
+JF-F11,Junior,Final,Fiqh,What is special about the Janazah prayer?,It is prayed sitting down,It has no ruku' or sujud,It has no takbir,It is prayed at night only,B
+JF-F12,Junior,Final,Fiqh,How many rak'ahs is the Jumu'ah prayer?,2,1,3,4,A
+JF-F13,Junior,Final,Fiqh,What does the imam give before the Jumu'ah prayer?,The khutbah,The iqamah,The adhan,The zakah,A
+JF-F14,Junior,Final,Fiqh,What must a sick person do about the Ramadan fasts they missed?,Make them up later,Perform Hajj,Pray extra rak'ahs,Nothing at all,A
+JF-F15,Junior,Final,Fiqh,What is the well near the Ka'bah called?,Kawthar,Badr,Salsabil,Zamzam,D
+JS7,Junior,Spare,Fiqh,Which hand did the Prophet teach us to eat with?,The left hand,The right hand,Both hands,Either hand,B
+JS8,Junior,Spare,Fiqh,What do we say after we sneeze?,SubhanAllah,Alhamdulillah,Bismillah,Astaghfirullah,B
+JP114,Junior,Preliminary,Hadith,What is a hadith?,A rule made by a king,A verse of the Qur'an,A saying or action of the Prophet,A story about the angels,C
+JP115,Junior,Preliminary,Hadith,"What does ""Sunnah"" mean?",The book of Allah,The call to prayer,The way of the Prophet,The direction of prayer,C
+JP116,Junior,Preliminary,Hadith,Which is the most authentic book of hadith?,Riyad as-Salihin,Bulugh al-Maram,Sunan Abi Dawud,Sahih al-Bukhari,D
+JP117,Junior,Preliminary,Hadith,Which book of hadith comes second after Sahih al-Bukhari?,Sunan Ibn Majah,Al-Muwatta',Musnad Ahmad,Sahih Muslim,D
+JP118,Junior,Preliminary,Hadith,"Which scholar collected the famous ""Forty Hadith""?",Imam Ahmad,Imam ash-Shafi'i,Imam Malik,Imam an-Nawawi,D
+JP119,Junior,Preliminary,Hadith,Which companion narrated the most hadith?,Abu Hurayrah,Khalid ibn al-Walid,Bilal ibn Rabah,Abu Bakr,A
+JP120,Junior,Preliminary,Hadith,Which wife of the Prophet narrated the most hadith?,Sawdah,Hafsah,Khadijah,A'ishah,D
+JP121,Junior,Preliminary,Hadith,"Complete the hadith: ""Actions are judged by ...""",intentions,numbers,results,words,A
+JP122,Junior,Preliminary,Hadith,"Complete: ""None of you truly believes until he loves for his brother what he loves for ...""",his parents,his teacher,his friends,himself,D
+JP123,Junior,Preliminary,Hadith,"Complete: ""The best of you are those who learn the Qur'an and ...""",sell it,hide it,write it,teach it,D
+JP124,Junior,Preliminary,Hadith,"Complete: ""Purity is ... of faith.""",a quarter,all,half,the end,C
+JP125,Junior,Preliminary,Hadith,"Complete: ""A Muslim is one from whose ... other Muslims are safe.""",wealth and food,house and farm,tongue and hand,eyes and ears,C
+JP126,Junior,Preliminary,Hadith,The Prophet was asked who most deserves our good company. Whom did he name three times?,Your neighbour,Your teacher,Your mother,Your father,C
+JP127,Junior,Preliminary,Hadith,"Complete: ""Smiling at your brother is ...""",a joke,charity,a duty,a habit,B
+JP128,Junior,Preliminary,Hadith,"Complete: ""Whoever believes in Allah and the Last Day should speak good or ...""",speak loudly,keep silent,ask a question,walk away,B
+JP129,Junior,Preliminary,Hadith,The Prophet said the strong person is the one who controls himself when he is ...,hungry,angry,tired,rich,B
+JP130,Junior,Preliminary,Hadith,"Complete: ""Seeking knowledge is ... upon every Muslim.""",an obligation,a hardship,a game,a choice,A
+JP131,Junior,Preliminary,Hadith,A man asked the Prophet for advice. What did the Prophet tell him again and again?,Do not be sad,Do not be afraid,Do not be angry,Do not be late,C
+JP132,Junior,Preliminary,Hadith,"Complete: ""Islam is built upon ... pillars.""",six,three,seven,five,D
+JP133,Junior,Preliminary,Hadith,"Complete: ""Removing something harmful from the road is ...""",a waste of time,a punishment,a game,charity,D
+JP134,Junior,Preliminary,Hadith,"Complete: ""Make things easy and do not make them ...""",quick,simple,difficult,quiet,C
+JP135,Junior,Preliminary,Hadith,"Complete: ""Allah is beautiful and He loves ...""",beauty,wealth,noise,power,A
+JP136,Junior,Preliminary,Hadith,"Complete: ""Modesty (haya') is part of ...""",knowledge,strength,wealth,faith,D
+JP137,Junior,Preliminary,Hadith,"Complete: ""The best of you is the one who is best to his ...""",money,family,animals,friends,B
+JP138,Junior,Preliminary,Hadith,"Complete: ""Whoever does not show mercy will not be ...""",given food,shown mercy,seen again,taught well,B
+JP139,Junior,Preliminary,Hadith,"Complete: ""A good word is ...""",a secret,a song,charity,a promise,C
+JP140,Junior,Preliminary,Hadith,"A hypocrite has three signs. When he speaks, he ...",lies,whispers,shouts,laughs,A
+JP141,Junior,Preliminary,Hadith,"A hypocrite has three signs. When he makes a promise, he ...",keeps it,writes it,forgets it,breaks it,D
+JP142,Junior,Preliminary,Hadith,"A hypocrite has three signs. When he is trusted, he ...",betrays the trust,keeps the trust,says thank you,runs away,A
+JP143,Junior,Preliminary,Hadith,How many signs of the hypocrite did the Prophet mention in that hadith?,Two,Seven,Three,Five,C
+JP144,Junior,Preliminary,Hadith,"Complete: ""Whoever fasts Ramadan with faith, hoping for reward, his past sins are ...""",counted,remembered,doubled,forgiven,D
+JP145,Junior,Preliminary,Hadith,"Complete: ""Du'a (supplication) is ...""",a story,a habit,a wish,worship,D
+JP146,Junior,Preliminary,Hadith,"Complete: ""Whoever guides someone to good gets the same reward as ...""",an angel,a martyr,his parents,the one who does it,D
+JP147,Junior,Preliminary,Hadith,"In a famous hadith, who came as a man in white clothes to teach the religion?",Israfil,Jibril,Abu Bakr,Mika'il,B
+JP148,Junior,Preliminary,Hadith,What do we say when the Prophet's name is mentioned?,SubhanAllah,Radiyallahu 'anhu,Rahimahullah,Sallallahu 'alayhi wa sallam,D
+JP149,Junior,Preliminary,Hadith,What do we say after the name of a companion?,'Alayhis-salam,Sallallahu 'alayhi wa sallam,Astaghfirullah,Radiyallahu 'anhu,D
+JP150,Junior,Preliminary,Hadith,"Complete: ""Follow a bad deed with a good deed, and it will ...""",double it,hide it,wipe it out,repeat it,C
+JF-H1,Junior,Final,Hadith,What is the chain of narrators of a hadith called?,Sunnah,Matn,Sahih,Isnad,D
+JF-H2,Junior,Final,Hadith,What is the text (the words) of a hadith called?,Rawi,Sirah,Matn,Isnad,C
+JF-H3,Junior,Final,Hadith,What is an authentic hadith called?,Da'if,Mawdu',Sahih,Mursal,C
+JF-H4,Junior,Final,Hadith,What is a weak hadith called?,Hasan,Sahih,Da'if,Mutawatir,C
+JF-H5,Junior,Final,Hadith,Which of these is one of the six famous books of hadith?,Riyad as-Salihin,Sunan at-Tirmidhi,Bulugh al-Maram,The Forty Hadith,B
+JF-H6,Junior,Final,Hadith,"How many hadith are in Imam an-Nawawi's ""Forty Hadith""?",42,45,40,50,A
+JF-H7,Junior,Final,Hadith,"What is the first hadith in Imam an-Nawawi's ""Forty Hadith"" about?",Intentions,Fasting,Charity,Prayer,A
+JF-H8,Junior,Final,Hadith,"Which companion narrated the hadith ""Actions are judged by intentions""?",Abu Hurayrah,Abdullah ibn Mas'ud,Umar ibn al-Khattab,Anas ibn Malik,C
+JF-H9,Junior,Final,Hadith,"In the hadith of Jibril, what is Ihsan?",To worship Allah as though you see Him,To pray in the first row,To give charity in secret,To fast every Monday,A
+JF-H10,Junior,Final,Hadith,Which book of hadith did Imam Malik compile?,Al-Musnad,Al-Muwatta',As-Sahih,As-Sunan,B
+JF-H11,Junior,Final,Hadith,Imam al-Bukhari is named after the city he came from. Which city?,Bukhara,Madinah,Basra,Baghdad,A
+JF-H12,Junior,Final,Hadith,"Complete: ""Say: I believe in Allah, then be ...""",patient,silent,generous,steadfast,D
+JF-H13,Junior,Final,Hadith,"Complete: ""Leave what makes you doubt for what ...""",makes you rich,does not make you doubt,is easier for you,others are doing,B
+JF-H14,Junior,Final,Hadith,"Complete: ""Part of a person's good Islam is leaving what ...""",does not concern him,he cannot afford,others dislike,he does not like,A
+JF-H15,Junior,Final,Hadith,"Complete: ""Be in this world as if you were a stranger or ...""",a trader,a guest,a king,a traveller,D
+JS9,Junior,Spare,Hadith,What is a hadith called when the Prophet reports words from Allah that are not part of the Qur'an?,Hadith Mursal,Hadith Sahih,Hadith Qudsi,Hadith Hasan,C
+JS10,Junior,Spare,Hadith,"Complete: ""Whoever relieves a believer of a hardship, Allah will relieve him of a hardship on ...""",the next day,the day of Eid,the day of Jumu'ah,the Day of Resurrection,D
+SP1,Senior,Preliminary,Tawheed,Which category of Tawheed is the oneness of Allah's Lordship?,Tawheed al-Asma' was-Sifat,Tawheed ar-Rububiyyah,Tawheed al-Uluhiyyah,Tawheed al-'Ibadah,B
+SP2,Senior,Preliminary,Tawheed,Which category of Tawheed is singling out Allah in worship?,Tawheed al-Khalq,Tawheed al-Asma' was-Sifat,Tawheed ar-Rububiyyah,Tawheed al-Uluhiyyah,D
+SP3,Senior,Preliminary,Tawheed,Which category of Tawheed concerns Allah's names and attributes?,Tawheed al-Hakimiyyah,Tawheed al-Uluhiyyah,Tawheed al-Asma' was-Sifat,Tawheed ar-Rububiyyah,C
+SP4,Senior,Preliminary,Tawheed,"In which surah is the verse ""There is nothing like Him, and He is the All-Hearing, the All-Seeing""?",Al-Hashr,Ash-Shura,Al-Ikhlas,Al-Baqarah,B
+SP5,Senior,Preliminary,Tawheed,What is showing off in acts of worship called?,Hasad,Kibr,Ghibah,Riya',D
+SP6,Senior,Preliminary,Tawheed,How is riya' classified?,Major shirk,Major nifaq,Major kufr,Minor shirk,D
+SP7,Senior,Preliminary,Tawheed,Which sin will Allah not forgive if a person dies on it without repenting?,Riba,Disobeying parents,Shirk,Murder,C
+SP8,Senior,Preliminary,Tawheed,"In which surah is the verse ""Allah does not forgive that partners be set up with Him""?",Al-Ma'idah,Al-An'am,An-Nisa',At-Tawbah,C
+SP9,Senior,Preliminary,Tawheed,How is swearing an oath by other than Allah classified?,Makruh only,Permissible,Major shirk,Minor shirk,D
+SP10,Senior,Preliminary,Tawheed,How many levels of belief in Qadar do the scholars teach?,Six,Two,Four,Three,C
+SP11,Senior,Preliminary,Tawheed,In what is everything that will happen written?,Al-Kursi,Al-Lawh al-Mahfuz,Sidrat al-Muntaha,Al-Bayt al-Ma'mur,B
+SP12,Senior,Preliminary,Tawheed,"Which hadith sets out Islam, Iman and Ihsan together?",The hadith of the three in the cave,The hadith of intentions,The hadith of Jibril,The hadith of the seven shaded,C
+SP13,Senior,Preliminary,Tawheed,"What does the word ""ilah"" mean?",One who provides,One who is worshipped,One who creates,One who judges,B
+SP14,Senior,Preliminary,Tawheed,What is ta'til in matters of Allah's attributes?,Counting them,Denying the attributes,Likening them to creation,Asking how they are,B
+SP15,Senior,Preliminary,Tawheed,What is tamthil in matters of Allah's attributes?,Affirming them,Memorising them,Likening them to creation,Denying them,C
+SP16,Senior,Preliminary,Tawheed,What is nifaq (hypocrisy in belief)?,Leaving a sunnah prayer,Doubting one's wudu',Delaying the zakah,Showing Islam while hiding disbelief,D
+SP17,Senior,Preliminary,Tawheed,"What does ""taghut"" refer to?",An angel of punishment,A level of Hellfire,A sign of the Hour,Whatever is worshipped besides Allah,D
+SP18,Senior,Preliminary,Tawheed,"In which surah do the words ""the firmest handhold"" (al-'urwat al-wuthqa) follow Ayat al-Kursi?",Luqman,An-Nisa',Al-Baqarah,Al 'Imran,C
+SP19,Senior,Preliminary,Tawheed,What is intercession on the Day of Judgement called?,Tawbah,Ba'th,Hisab,Shafa'ah,D
+SP20,Senior,Preliminary,Tawheed,What is the Prophet's pool on the Day of Judgement called?,As-Sirat,Al-Mizan,Al-Hawd,Al-A'raf,C
+SP21,Senior,Preliminary,Tawheed,Which deed is the first a servant is questioned about on the Day of Judgement?,Sawm,Salah,Hajj,Zakah,B
+SP22,Senior,Preliminary,Tawheed,Which of these is a major sign of the Hour?,The spread of ignorance,The coming of the Dajjal,The loss of trust,The building of tall buildings,B
+SP23,Senior,Preliminary,Tawheed,Who will kill the Dajjal?,Dhul-Qarnayn,Al-Khidr,Isa ibn Maryam,The Mahdi,C
+SP24,Senior,Preliminary,Tawheed,"After the sun rises from the west, what will no longer be accepted?",Charity,Du'a,Fasting,Repentance,D
+SP25,Senior,Preliminary,Tawheed,"In which surah is the verse ""Not a word does he utter but there is a watcher ready""?",Al-Mulk,Qaf,Al-Infitar,Ya-Sin,B
+SP26,Senior,Preliminary,Tawheed,Which surah is equal to a third of the Qur'an?,Ya-Sin,Al-Ikhlas,Al-Fatihah,Al-Kafirun,B
+SP27,Senior,Preliminary,Tawheed,Believing that an amulet protects by its own power is a form of what?,Tawakkul,Shirk,Ruqyah,Ihsan,B
+SP28,Senior,Preliminary,Tawheed,Believing a fortune-teller contradicts which belief?,Allah created the angels,Only Allah knows the unseen,The prophets were human,The Qur'an is preserved,B
+SP29,Senior,Preliminary,Tawheed,What is the unseen called in Arabic?,Al-Yaqin,Al-Ghayb,Ash-Shahadah,Al-Fitrah,B
+SP30,Senior,Preliminary,Tawheed,"What are the two parts of ""La ilaha illa Allah""?",Knowledge and speech,Belief and action,Fear and hope,Negation and affirmation,D
+SP31,Senior,Preliminary,Tawheed,What is Allah's 'Arsh?,His House,His Tablet,His Throne,His Pen,C
+SP32,Senior,Preliminary,Tawheed,What is bid'ah?,A type of charity,An innovation in the religion,A minor sin,A forgotten sunnah,B
+SP33,Senior,Preliminary,Tawheed,"According to Surah An-Nahl, what message did every messenger bring?",Build a house of worship,Worship Allah and avoid taghut,Fast for thirty days,Travel through the land,B
+SP34,Senior,Preliminary,Tawheed,Which messenger is called Khalilullah (the close friend of Allah)?,Musa,Nuh,Ibrahim,Isa,C
+SP35,Senior,Preliminary,Tawheed,Which messenger is called Kalimullah (the one Allah spoke to)?,Ibrahim,Isa,Dawud,Musa,D
+SP36,Senior,Preliminary,Tawheed,How many messengers are known as Ulul-'Azm (those of firm resolve)?,Three,Five,Seven,Ten,B
+SP37,Senior,Preliminary,Tawheed,Which of these is NOT one of the Ulul-'Azm?,Adam,Ibrahim,Musa,Nuh,A
+SP38,Senior,Preliminary,Tawheed,"According to the hadith of intercession, who was the first messenger sent to the people of the earth?",Idris,Nuh,Ibrahim,Adam,B
+SF-T1,Senior,Final,Tawheed,Which of these is NOT one of the four levels of belief in Qadar?,Writing,Intercession,Creation,Knowledge,B
+SF-T2,Senior,Final,Tawheed,Which hidden shirk did the Prophet say he feared most for his ummah?,Magic,Riya',Fortune-telling,Idol worship,B
+SF-T3,Senior,Final,Tawheed,Which category of Tawheed did the pagans of Makkah largely accept?,Uluhiyyah,Rububiyyah,None of them,Asma' was-Sifat,B
+SF-T4,Senior,Final,Tawheed,What is tahrif in matters of Allah's attributes?,Likening them to creation,Affirming them as they came,Distorting their meaning,Asking how they are,C
+SF-T5,Senior,Final,Tawheed,What is takyif in matters of Allah's attributes?,Distorting their meaning,Translating them,Denying them,Asking or stating how they are,D
+SF-T6,Senior,Final,Tawheed,"Which imam said: ""Istiwa' is known, how is unknown, believing in it is obligatory, and asking about it is an innovation""?",Imam ash-Shafi'i,Imam Abu Hanifah,Imam Ahmad,Imam Malik,D
+SF-T7,Senior,Final,Tawheed,"In which surah is the covenant ""Am I not your Lord? They said: Yes, we testify""?",Al-Ahzab,Al-Baqarah,Ya-Sin,Al-A'raf,D
+SF-T8,Senior,Final,Tawheed,"Which people, named in Surah Al-Kahf and Surah Al-Anbiya', will be released near the end of time?",The people of the Ditch,'Ad and Thamud,Ya'juj and Ma'juj,The people of the Cave,C
+SF-T9,Senior,Final,Tawheed,Which sin did the Prophet name first among the seven destructive sins?,Riba,Shirk,Murder,Magic,B
+SF-T10,Senior,Final,Tawheed,"What does the name ""Al-Qayyum"" mean?",The Subtle and Kind,The Self-Subsisting Sustainer of all,The First without beginning,The Bestower of forms,B
+SF-T11,Senior,Final,Tawheed,"What does the name ""As-Samad"" mean?",The Watchful,The Eternal Refuge on whom all depend,The Exalted in might,The Giver of security,B
+SF-T12,Senior,Final,Tawheed,"According to Surah Al-Haqqah, how many will bear the Throne of Allah on that Day?",Seven,Eight,Four,Twelve,B
+SF-T13,Senior,Final,Tawheed,"The Qur'an is described as ""muhaymin"" over the earlier scriptures. What does this mean?",A summary of them,A guardian and witness over them,A translation of them,A copy of them,B
+SF-T14,Senior,Final,Tawheed,"In Luqman's advice to his son, what is called ""a tremendous injustice""?",Lying,Arrogance,Shirk,Disobeying parents,C
+SF-T15,Senior,Final,Tawheed,"In which surah is the Prophet called ""the Seal of the Prophets"" (Khatam an-Nabiyyin)?",Al-Ahzab,Al 'Imran,Al-Fath,Muhammad,A
+SS1,Senior,Spare,Tawheed,"According to Ahl as-Sunnah, Iman increases with obedience and decreases with what?",Poverty,Old age,Sin,Travel,C
+SS2,Senior,Spare,Tawheed,What is istighathah?,Seeking forgiveness,Seeking rain,Seeking refuge from Shaytan,Calling for rescue in distress,D
+SS3,Senior,Spare,Tawheed,"Which surah declares ""Say: O disbelievers, I do not worship what you worship""?",An-Nasr,Al-Ikhlas,Al-Bayyinah,Al-Kafirun,D
+SP39,Senior,Preliminary,Seerah,In about which year CE was the Prophet born?,570,610,622,632,A
+SP40,Senior,Preliminary,Seerah,In which year CE did the first revelation come?,570,632,610,622,C
+SP41,Senior,Preliminary,Seerah,In which year CE did the Hijrah take place?,622,632,610,630,A
+SP42,Senior,Preliminary,Seerah,In which year CE did the Prophet die?,634,622,632,630,C
+SP43,Senior,Preliminary,Seerah,For how many years did the Prophet call to Islam in Makkah before the Hijrah?,10,13,3,23,B
+SP44,Senior,Preliminary,Seerah,For how many years did the Prophet live in Madinah after the Hijrah?,10,23,13,8,A
+SP45,Senior,Preliminary,Seerah,Where did the people of Yathrib give their pledges to the Prophet before the Hijrah?,Quba',Hudaybiyyah,Al-'Aqabah,Badr,C
+SP46,Senior,Preliminary,Seerah,Whom did the Prophet send to Yathrib as its first teacher of Islam?,Mu'adh ibn Jabal,Bilal ibn Rabah,Abdullah ibn Mas'ud,Mus'ab ibn 'Umayr,D
+SP47,Senior,Preliminary,Seerah,For about how long did Quraysh boycott Banu Hashim?,Ten years,Six months,Three years,One year,C
+SP48,Senior,Preliminary,Seerah,In which valley were Banu Hashim confined during the boycott?,Shi'b Abi Talib,Wadi al-Qura,Batn Nakhlah,Wadi Hunayn,A
+SP49,Senior,Preliminary,Seerah,Who was the first martyr in Islam?,Sumayyah bint Khayyat,Yasir ibn 'Amir,Hamzah ibn Abdul-Muttalib,Mus'ab ibn 'Umayr,A
+SP50,Senior,Preliminary,Seerah,In whose house did the early Muslims meet in secret in Makkah?,Abu Talib,Al-Arqam,Abu Bakr,Khadijah,B
+SP51,Senior,Preliminary,Seerah,For about how many years was the call to Islam made in secret?,Five,One,Seven,Three,D
+SP52,Senior,Preliminary,Seerah,Who led the army of Quraysh at Badr?,Abu Jahl,Khalid ibn al-Walid,Abu Sufyan,Abu Lahab,A
+SP53,Senior,Preliminary,Seerah,Who led the army of Quraysh at Uhud?,Suhayl ibn 'Amr,Abu Sufyan,Abu Jahl,Ikrimah ibn Abi Jahl,B
+SP54,Senior,Preliminary,Seerah,How many archers did the Prophet place on the hill at Uhud?,50,30,70,100,A
+SP55,Senior,Preliminary,Seerah,Who was the leader of the archers at Uhud?,Sa'd ibn Abi Waqqas,Abu Dujanah,Abdullah ibn Jubayr,Talhah ibn Ubaydullah,C
+SP56,Senior,Preliminary,Seerah,In which year of the Hijrah was the Battle of Uhud?,3 AH,2 AH,5 AH,4 AH,A
+SP57,Senior,Preliminary,Seerah,In which year of the Hijrah was the Battle of Khandaq?,8 AH,3 AH,5 AH,7 AH,C
+SP58,Senior,Preliminary,Seerah,In which year of the Hijrah was the Treaty of Hudaybiyyah?,6 AH,5 AH,8 AH,9 AH,A
+SP59,Senior,Preliminary,Seerah,Who signed the Treaty of Hudaybiyyah on behalf of Quraysh?,Suhayl ibn 'Amr,'Urwah ibn Mas'ud,Safwan ibn Umayyah,Abu Sufyan,A
+SP60,Senior,Preliminary,Seerah,For how many years was the truce of Hudaybiyyah agreed?,Two,Twenty,Ten,Five,C
+SP61,Senior,Preliminary,Seerah,In which year of the Hijrah was Khaybar conquered?,9 AH,5 AH,6 AH,7 AH,D
+SP62,Senior,Preliminary,Seerah,Who was the first commander of the Muslims at Mu'tah?,Khalid ibn al-Walid,Abdullah ibn Rawahah,Zayd ibn Harithah,Ja'far ibn Abi Talib,C
+SP63,Senior,Preliminary,Seerah,Who took command at Mu'tah after the three commanders fell?,'Amr ibn al-'As,Usamah ibn Zayd,Abu 'Ubaydah,Khalid ibn al-Walid,D
+SP64,Senior,Preliminary,Seerah,In which month and year was Makkah conquered?,Ramadan 8 AH,Ramadan 6 AH,Dhul-Hijjah 10 AH,Shawwal 8 AH,A
+SP65,Senior,Preliminary,Seerah,Which battle after the conquest of Makkah is mentioned by name in the Qur'an?,Hunayn,Khaybar,Tabuk,Mu'tah,A
+SP66,Senior,Preliminary,Seerah,Which was the last expedition led by the Prophet himself?,Tabuk,Mu'tah,Hunayn,Ta'if,A
+SP67,Senior,Preliminary,Seerah,In which year of the Hijrah was the expedition of Tabuk?,8 AH,7 AH,10 AH,9 AH,D
+SP68,Senior,Preliminary,Seerah,What is the ninth year of the Hijrah known as?,The Year of Sorrow,The Year of Victory,The Year of Farewell,The Year of Delegations,D
+SP69,Senior,Preliminary,Seerah,Who led the Hajj in 9 AH?,Umar ibn al-Khattab,Abu Bakr,Ali ibn Abi Talib,The Prophet himself,B
+SP70,Senior,Preliminary,Seerah,Where did the Prophet deliver the Farewell Sermon?,Muzdalifah,Mina,Madinah,Arafah,D
+SP71,Senior,Preliminary,Seerah,Which wife of the Prophet was the daughter of Umar ibn al-Khattab?,Zaynab bint Jahsh,Hafsah,A'ishah,Umm Salamah,B
+SP72,Senior,Preliminary,Seerah,What was the name of the Prophet's son born to Mariyah?,Ibrahim,Abdullah,Zayd,Al-Qasim,A
+SP73,Senior,Preliminary,Seerah,In which year of the Hijrah was the qiblah changed to the Ka'bah?,2 AH,6 AH,4 AH,1 AH,A
+SP74,Senior,Preliminary,Seerah,What was the qiblah before the Ka'bah?,Masjid Quba',Bayt al-Maqdis,Mount Uhud,Mount Sinai,B
+SP75,Senior,Preliminary,Seerah,Which scribe of the revelation later led the compiling of the Qur'an?,Abdullah ibn Mas'ud,Mu'awiyah,Zayd ibn Thabit,Ubayy ibn Ka'b,C
+SP76,Senior,Preliminary,Seerah,Who led the prayers during the Prophet's final illness?,Ali,Bilal,Umar,Abu Bakr,D
+SF-S1,Senior,Final,Seerah,"Which tribe was the first to be expelled from Madinah, after Badr?",Banu Qaynuqa',Banu Qurayzah,Banu an-Nadir,Banu Mustaliq,A
+SF-S2,Senior,Final,Seerah,Which surah was revealed about the expulsion of Banu an-Nadir?,Al-Fath,Al-Ahzab,Al-Hashr,Al-Anfal,C
+SF-S3,Senior,Final,Seerah,Which surah deals at length with the Battle of Badr?,Al-Anfal,Al-Ahzab,At-Tawbah,Al 'Imran,A
+SF-S4,Senior,Final,Seerah,Which surah is named after the Battle of the Trench?,Al-Hashr,Al-Ahzab,Al-Fath,As-Saff,B
+SF-S5,Senior,Final,Seerah,Which surah tells of the three companions who stayed behind from Tabuk?,At-Tawbah,Al-Hujurat,An-Nur,Al-Munafiqun,A
+SF-S6,Senior,Final,Seerah,Which of these was one of the three who stayed behind from Tabuk and was forgiven?,Abu Dharr,Hudhayfah ibn al-Yaman,Ka'b ibn Malik,Abu Lubabah,C
+SF-S7,Senior,Final,Seerah,What is the pledge given under the tree at Hudaybiyyah called?,Bay'at ar-Ridwan,Bay'at an-Nisa',Hilf al-Fudul,Bay'at al-'Aqabah,A
+SF-S8,Senior,Final,Seerah,A rumour that which companion had been killed led to that pledge?,Uthman ibn Affan,Zubayr ibn al-'Awwam,Ali ibn Abi Talib,Umar ibn al-Khattab,A
+SF-S9,Senior,Final,Seerah,Which monk is reported to have recognised signs of prophethood in the Prophet as a boy?,'Addas,Waraqah,Bahira,Nastur,C
+SF-S10,Senior,Final,Seerah,Which cousin of Khadijah confirmed that the Prophet had received revelation?,Zayd ibn 'Amr,Hakim ibn Hizam,Abu al-'As,Waraqah ibn Nawfal,D
+SF-S11,Senior,Final,Seerah,Which alliance to defend the oppressed did the Prophet witness as a young man?,Hilf al-Fudul,Sulh al-Hudaybiyyah,Hilf al-Mutayyabin,Bay'at ar-Ridwan,A
+SF-S12,Senior,Final,Seerah,How old was the Prophet when he settled the dispute over the Black Stone?,40,25,30,35,D
+SF-S13,Senior,Final,Seerah,Who was the guide hired for the Hijrah?,Abdullah ibn Urayqit,Abdullah ibn Abi Bakr,Suraqah ibn Malik,'Amir ibn Fuhayrah,A
+SF-S14,Senior,Final,Seerah,Who chased the Prophet during the Hijrah until his horse sank in the sand?,Abu Jahl,Umayyah ibn Khalaf,Khalid ibn al-Walid,Suraqah ibn Malik,D
+SF-S15,Senior,Final,Seerah,Who was the leader of the hypocrites in Madinah?,Abu 'Amir ar-Rahib,Ka'b ibn al-Ashraf,Huyayy ibn Akhtab,Abdullah ibn Ubayy,D
+SS4,Senior,Spare,Seerah,Who killed Hamzah at the Battle of Uhud?,Abu Sufyan,Khalid ibn al-Walid,Ibn Qami'ah,Wahshi,D
+SS5,Senior,Spare,Seerah,In whose house did the Prophet die?,A'ishah's,Hafsah's,Fatimah's,Maymunah's,A
+SS6,Senior,Spare,Seerah,How many men gave the first pledge of 'Aqabah?,40,6,12,73,C
+SP77,Senior,Preliminary,Fiqh,What is an act called that is rewarded if done and sinful if left?,Fard (wajib),Mubah,Mustahabb,Makruh,A
+SP78,Senior,Preliminary,Fiqh,What is an act called that is rewarded if done but not sinful if left?,Makruh,Fard,Mubah,Mustahabb (mandub),D
+SP79,Senior,Preliminary,Fiqh,What is an act called that is disliked but not sinful?,Mandub,Mubah,Haram,Makruh,D
+SP80,Senior,Preliminary,Fiqh,What is an act called that carries neither reward nor sin in itself?,Wajib,Mandub,Makruh,Mubah,D
+SP81,Senior,Preliminary,Fiqh,What is the first source of Islamic law?,'Urf,Qiyas,Ijma',The Qur'an,D
+SP82,Senior,Preliminary,Fiqh,What is the agreement of the scholars on a ruling called?,Ijma',Istihsan,Ijtihad,Qiyas,A
+SP83,Senior,Preliminary,Fiqh,What is reasoning by analogy called?,Taqlid,Qiyas,Ijma',Naskh,B
+SP84,Senior,Preliminary,Fiqh,Who founded the Maliki school of fiqh?,Malik ibn Anas,Muhammad ibn Idris,Ahmad ibn Hanbal,Nu'man ibn Thabit,A
+SP85,Senior,Preliminary,Fiqh,Which of these is one of the four Sunni schools of fiqh?,Maturidi,Ash'ari,Hanbali,Mu'tazili,C
+SP86,Senior,Preliminary,Fiqh,What is the nisab of gold for zakah?,200 dinars (about 850 g),5 dinars (about 21 g),20 dinars (about 85 g),40 dinars (about 170 g),C
+SP87,Senior,Preliminary,Fiqh,What is the nisab of silver for zakah?,"1,000 dirhams",200 dirhams,40 dirhams,20 dirhams,B
+SP88,Senior,Preliminary,Fiqh,For how long must wealth be held before zakah is due on it?,Six months,One month,One lunar year,Two years,C
+SP89,Senior,Preliminary,Fiqh,How many categories of people may receive zakah?,Eight,Five,Four,Ten,A
+SP90,Senior,Preliminary,Fiqh,Which surah lists those who may receive zakah?,Al-Ma'idah,Al-Baqarah,At-Tawbah,An-Nisa',C
+SP91,Senior,Preliminary,Fiqh,What is shortening the four-rak'ah prayers on a journey called?,Jam',Sahw,Qada',Qasr,D
+SP92,Senior,Preliminary,Fiqh,What is joining two prayers at one time called?,Qunut,Qasr,Jam',Witr,C
+SP93,Senior,Preliminary,Fiqh,Which of these prayers cannot be shortened on a journey?,Zuhr,Asr,Maghrib,Isha,C
+SP94,Senior,Preliminary,Fiqh,What is the prostration for a mistake in prayer called?,Sujud at-Tilawah,Sujud ash-Shukr,Sujud al-Witr,Sujud as-Sahw,D
+SP95,Senior,Preliminary,Fiqh,What is the prostration made at certain verses of the Qur'an called?,Sujud ash-Shukr,Sujud al-Janazah,Sujud as-Sahw,Sujud at-Tilawah,D
+SP96,Senior,Preliminary,Fiqh,What is the prayer at a solar eclipse called?,Salat al-Kusuf,Salat al-Istisqa',Salat al-Khawf,Salat ad-Duha,A
+SP97,Senior,Preliminary,Fiqh,What is the prayer for rain called?,Salat al-Istisqa',Salat al-Khawf,Salat al-Kusuf,Salat al-Hajah,A
+SP98,Senior,Preliminary,Fiqh,What is the prayer for guidance in making a decision called?,Salat at-Tawbah,Salat al-Istikharah,Salat al-Hajah,Salat at-Tasbih,B
+SP99,Senior,Preliminary,Fiqh,"The Prophet said ""Hajj is ..."". Which rite completes the sentence?",Arafah,Mina,Sa'y,Tawaf,A
+SP100,Senior,Preliminary,Fiqh,"What is performing Umrah, leaving ihram, then Hajj in the same season called?",Qiran,Tamattu',Badal,Ifrad,B
+SP101,Senior,Preliminary,Fiqh,"What is performing Hajj alone, without Umrah, called?",Nafl,Qiran,Ifrad,Tamattu',C
+SP102,Senior,Preliminary,Fiqh,What is performing Hajj and Umrah together in one ihram called?,Tamattu',Ifrad,Qiran,Qada',C
+SP103,Senior,Preliminary,Fiqh,What are the places where pilgrims must enter ihram called?,Mas'a,Mataf,Jamarat,Miqat,D
+SP104,Senior,Preliminary,Fiqh,Which is the miqat for the people of Madinah?,Yalamlam,Qarn al-Manazil,Al-Juhfah,Dhul-Hulayfah,D
+SP105,Senior,Preliminary,Fiqh,Where do pilgrims spend the night after leaving Arafah?,Makkah,Muzdalifah,Mina,Jeddah,B
+SP106,Senior,Preliminary,Fiqh,Which date is the Day of Tarwiyah?,9th Dhul-Hijjah,13th Dhul-Hijjah,10th Dhul-Hijjah,8th Dhul-Hijjah,D
+SP107,Senior,Preliminary,Fiqh,Which are the Days of Tashriq?,11th to 13th Dhul-Hijjah,9th to 11th Muharram,1st to 3rd Shawwal,8th to 10th Dhul-Hijjah,A
+SP108,Senior,Preliminary,Fiqh,How many days in a row must a person fast as expiation for deliberately breaking a Ramadan fast?,10,60,3,30,B
+SP109,Senior,Preliminary,Fiqh,What is paid by someone permanently unable to fast?,Fidyah,Jizyah,Diyah,Kaffarah,A
+SP110,Senior,Preliminary,Fiqh,"What is staying in the mosque for worship, especially in the last ten days of Ramadan, called?",I'tikaf,Tahajjud,Ribat,Khalwah,A
+SP111,Senior,Preliminary,Fiqh,Six days of fasting are recommended in which month after Ramadan?,Dhul-Qa'dah,Shawwal,Rajab,Sha'ban,B
+SP112,Senior,Preliminary,Fiqh,On which date is the fast of 'Ashura?,9th Dhul-Hijjah,10th Muharram,15th Sha'ban,27th Rajab,B
+SP113,Senior,Preliminary,Fiqh,How long is the 'iddah of a widow who is not pregnant?,Forty days,One year,Four months and ten days,Three months,C
+SF-F1,Senior,Final,Fiqh,What is a sale with excessive uncertainty about the goods or price called?,Salam,Gharar,Murabahah,Riba,B
+SF-F2,Senior,Final,Fiqh,What is the science of dividing inheritance called?,Fara'id,Tajwid,Mustalah,Usul,A
+SF-F3,Senior,Final,Fiqh,What share does a husband inherit when his wife leaves children?,One quarter,One half,One eighth,One sixth,A
+SF-F4,Senior,Final,Fiqh,What share does a wife inherit when her husband leaves children?,One quarter,One sixth,One third,One eighth,D
+SF-F5,Senior,Final,Fiqh,What share does an only daughter inherit when there is no son?,Two thirds,One third,One half,One quarter,C
+SF-F6,Senior,Final,Fiqh,What is the most a person may leave by will to those who are not heirs?,One quarter,One half,One third,One tenth,C
+SF-F7,Senior,Final,Fiqh,What is the rate of zakah on crops watered by rain?,5%,10%,2.5%,20%,B
+SF-F8,Senior,Final,Fiqh,What is the rate of zakah on crops watered by irrigation?,5%,20%,2.5%,10%,A
+SF-F9,Senior,Final,Fiqh,What is the smallest number of camels on which zakah is due?,10,30,5,40,C
+SF-F10,Senior,Final,Fiqh,What is the smallest number of sheep or goats on which zakah is due?,30,5,100,40,D
+SF-F11,Senior,Final,Fiqh,What is the smallest number of cattle on which zakah is due?,40,30,5,100,B
+SF-F12,Senior,Final,Fiqh,What is a divorce sought by the wife in return for compensation called?,Zihar,Talaq,Khul',Li'an,C
+SF-F13,Senior,Final,Fiqh,"Complete the legal maxim: ""Certainty is not removed by ...""",necessity,custom,hardship,doubt,D
+SF-F14,Senior,Final,Fiqh,What is a concession that eases a ruling because of hardship called?,Rukhsah,'Azimah,Hadd,Fatwa,A
+SF-F15,Senior,Final,Fiqh,Ar-Risalah of Ibn Abi Zayd al-Qayrawani is a text of which school?,Maliki,Hanbali,Shafi'i,Hanafi,A
+SS7,Senior,Spare,Fiqh,What is interest or usury called in Islamic law?,Riba,Gharar,Maysir,Rishwah,A
+SS8,Senior,Spare,Fiqh,What is the gift the groom must give the bride at marriage called?,Mahr,Nafaqah,Hibah,Walimah,A
+SP114,Senior,Preliminary,Hadith,What is a mutawatir hadith?,One narrated by so many at every level that a lie is impossible,One with a broken chain,One found only in Sahih al-Bukhari,One narrated by a single companion,A
+SP115,Senior,Preliminary,Hadith,What is a hadith that does not reach the level of mutawatir called?,Qudsi,Mursal,Ahad,Mawdu',C
+SP116,Senior,Preliminary,Hadith,Which grade lies between sahih and da'if?,Marfu',Mawdu',Hasan,Mutawatir,C
+SP117,Senior,Preliminary,Hadith,What is a fabricated hadith called?,Da'if,Mursal,Gharib,Mawdu',D
+SP118,Senior,Preliminary,Hadith,What is a report that stops at a companion's own words called?,Mursal,Marfu',Mawquf,Maqtu',C
+SP119,Senior,Preliminary,Hadith,What is a report attributed to the Prophet himself called?,Maqtu',Marfu',Mawquf,Mu'allaq,B
+SP120,Senior,Preliminary,Hadith,What is a report that stops at a Successor (Tabi'i) called?,Maqtu',Munqati',Marfu',Mawquf,A
+SP121,Senior,Preliminary,Hadith,What is a hadith called when a Successor reports from the Prophet without naming the companion?,Mawquf,Hasan,Mu'allaq,Mursal,D
+SP122,Senior,Preliminary,Hadith,"What is a hadith called when the start of its chain, on the compiler's side, is dropped?",Mursal,Marfu',Mu'allaq,Mashhur,C
+SP123,Senior,Preliminary,Hadith,What is the science of grading narrators as reliable or unreliable called?,Al-Jarh wat-Ta'dil,Usul al-Fiqh,'Ilm al-Kalam,An-Nasikh wal-Mansukh,A
+SP124,Senior,Preliminary,Hadith,What is the science of hadith terminology called?,Mustalah al-Hadith,Usul al-Fiqh,'Ilm al-Fara'id,'Ulum al-Qur'an,A
+SP125,Senior,Preliminary,Hadith,Who counts as a Companion (Sahabi)?,One who met the Prophet as a believer and died a Muslim,Anyone born before the Hijrah,Anyone who narrated a hadith,Anyone who lived in Madinah,A
+SP126,Senior,Preliminary,Hadith,What is the generation after the Companions called?,The Muhajirun,The Ansar,The Khulafa',The Tabi'un,D
+SP127,Senior,Preliminary,Hadith,What was Imam al-Bukhari's own name?,Ahmad ibn Shu'ayb,Sulayman ibn al-Ash'ath,Muslim ibn al-Hajjaj,Muhammad ibn Isma'il,D
+SP128,Senior,Preliminary,Hadith,What was the full name of Imam Muslim?,Muslim ibn al-Hajjaj,Muhammad ibn Yazid,Malik ibn Anas,Muhammad ibn 'Isa,A
+SP129,Senior,Preliminary,Hadith,"What does ""muttafaq 'alayh"" (agreed upon) mean?",Narrated by all six books,Narrated by both al-Bukhari and Muslim,Agreed by the four imams,Agreed by all the companions,B
+SP130,Senior,Preliminary,Hadith,Which of these is NOT one of the six books (Kutub as-Sittah)?,Sunan an-Nasa'i,Musnad Ahmad,Jami' at-Tirmidhi,Sunan Abi Dawud,B
+SP131,Senior,Preliminary,Hadith,"Who compiled the Musnad, one of the largest collections of hadith?",Abu Hanifah,Ash-Shafi'i,Malik ibn Anas,Ahmad ibn Hanbal,D
+SP132,Senior,Preliminary,Hadith,Who wrote Riyad as-Salihin?,Ibn Hajar,An-Nawawi,As-Suyuti,Ibn Kathir,B
+SP133,Senior,Preliminary,Hadith,Who wrote Bulugh al-Maram?,Adh-Dhahabi,An-Nawawi,Ibn Hajar al-'Asqalani,Ibn Taymiyyah,C
+SP134,Senior,Preliminary,Hadith,Fath al-Bari is a commentary on which book?,Sahih Muslim,Sunan Abi Dawud,Sahih al-Bukhari,Al-Muwatta',C
+SP135,Senior,Preliminary,Hadith,Which khalifah ordered the official writing down of hadith?,Harun ar-Rashid,Mu'awiyah,Umar ibn al-Khattab,Umar ibn Abdul-Aziz,D
+SP136,Senior,Preliminary,Hadith,Which scholar is known as the first to compile hadith on that khalifah's order?,Sufyan ath-Thawri,Sa'id ibn al-Musayyib,Al-Hasan al-Basri,Ibn Shihab az-Zuhri,D
+SP137,Senior,Preliminary,Hadith,"What is the second hadith in An-Nawawi's ""Forty Hadith"" known as?",The hadith of Jibril,The hadith of intentions,The hadith of sincere advice,The hadith of the halal and haram,A
+SP138,Senior,Preliminary,Hadith,"Which companion narrated ""Islam is built upon five""?",Mu'adh ibn Jabal,Anas ibn Malik,Abu Hurayrah,Abdullah ibn Umar,D
+SP139,Senior,Preliminary,Hadith,"Which companion narrated ""The religion is sincere advice""?",Abu Dharr,Abu Musa al-Ash'ari,Tamim ad-Dari,Salman al-Farisi,C
+SP140,Senior,Preliminary,Hadith,"""The halal is clear and the haram is clear."" What lies between them?",Permissible matters,Forgotten matters,Doubtful matters,Recommended matters,C
+SP141,Senior,Preliminary,Hadith,"""In the body is a piece of flesh; if it is sound, the whole body is sound."" What is it?",The liver,The heart,The brain,The tongue,B
+SP142,Senior,Preliminary,Hadith,"Complete: ""Whoever introduces into this matter of ours what is not part of it, it is ...""",rejected,doubtful,forgiven,disliked,A
+SP143,Senior,Preliminary,Hadith,"""Whoever sees an evil, let him change it with his hand; if he cannot, with his tongue; if he cannot, with ...""",his silence,his heart,his wealth,his family,B
+SP144,Senior,Preliminary,Hadith,Hating an evil in the heart alone is described in that hadith as the weakest of what?,Patience,Faith,Deeds,Knowledge,B
+SP145,Senior,Preliminary,Hadith,"Complete the hadith: ""There should be neither harm nor ...""",reciprocating harm,hidden sin,broken trust,wasted wealth,A
+SP146,Senior,Preliminary,Hadith,"Complete: ""This world is a prison for the believer and ... for the disbeliever.""",a market,a journey,a paradise,a test,C
+SP147,Senior,Preliminary,Hadith,"When a person dies, his deeds end except three. Which of these is NOT one of them?",A righteous child who prays for him,Knowledge that benefits,Ongoing charity,Wealth left to his heirs,D
+SP148,Senior,Preliminary,Hadith,How many kinds of people will Allah shade on the Day when there is no shade but His?,Five,Ten,Three,Seven,D
+SP149,Senior,Preliminary,Hadith,"Complete: ""Whoever takes a path in search of knowledge, Allah makes easy for him a path to ...""",wealth,honour,Paradise,leadership,C
+SP150,Senior,Preliminary,Hadith,"Complete: ""Convey from me, even if it is ...""",one book,one verse,one day,one word of advice,B
+SF-H1,Senior,Final,Hadith,"Which chain is known as ""the golden chain""?",Az-Zuhri from Salim from his father,Al-A'mash from Abu Salih from Abu Hurayrah,Hammam from Abu Hurayrah,Malik from Nafi' from Ibn Umar,D
+SF-H2,Senior,Final,Hadith,Which of these is NOT a condition for a hadith to be sahih?,Upright narrators,Freedom from hidden defects,A connected chain,Being narrated by a large number,D
+SF-H3,Senior,Final,Hadith,What is a hidden defect that weakens an apparently sound hadith called?,'Illah,Shudhudh,Irsal,Tadlis,A
+SF-H4,Senior,Final,Hadith,What is a hadith called when a reliable narrator contradicts those more reliable than him?,Mudraj,Shadhdh,Maqlub,Munkar,B
+SF-H5,Senior,Final,Hadith,What is it called when a narrator hides a defect in the chain by using unclear wording?,Idraj,Ta'liq,Tadlis,Irsal,C
+SF-H6,Senior,Final,Hadith,What is a chain with two or more narrators missing in a row called?,Mursal,Mu'allaq,Mu'dal,Munqati',C
+SF-H7,Senior,Final,Hadith,What is a chain with one narrator missing in the middle called?,Mu'dal,Munqati',Musnad,Muttasil,B
+SF-H8,Senior,Final,Hadith,Who compiled Al-Mustadrak 'ala as-Sahihayn?,At-Tabarani,Al-Bayhaqi,Ad-Daraqutni,Al-Hakim,D
+SF-H9,Senior,Final,Hadith,"Whose ""Muqaddimah"" is the classic textbook of hadith sciences?",Ibn al-Jawzi,Ibn as-Salah,Ibn Kathir,Ibn Khaldun,B
+SF-H10,Senior,Final,Hadith,Who wrote Nukhbat al-Fikar?,An-Nawawi,Ibn Hajar al-'Asqalani,Al-'Iraqi,As-Suyuti,B
+SF-H11,Senior,Final,Hadith,Which companion narrated the most hadith after Abu Hurayrah?,Abdullah ibn Abbas,A'ishah,Abdullah ibn Umar,Anas ibn Malik,C
+SF-H12,Senior,Final,Hadith,What is a chain with few narrators between the compiler and the Prophet called?,Musalsal,Mudabbaj,Nazil (low),'Ali (high),D
+SF-H13,Senior,Final,Hadith,What is a hadith narrated by only one narrator at some level of its chain called?,Gharib,Mashhur,'Aziz,Mutawatir,A
+SF-H14,Senior,Final,Hadith,What is a hadith narrated by no fewer than two narrators at every level called?,Mashhur,'Aziz,Mursal,Gharib,B
+SF-H15,Senior,Final,Hadith,"What is a hadith narrated by three or more at every level, without reaching mutawatir, called?",Mashhur,Gharib,Hasan,'Aziz,A
+SS9,Senior,Spare,Hadith,Which kind of collection arranges hadith under each companion's name rather than by topic?,Mu'jam,Jami',Musnad,Sunan,C
+SS10,Senior,Spare,Hadith,"Which companion, called ""the interpreter of the Qur'an"", narrated many hadith?",Abdullah ibn Abbas,Zayd ibn Thabit,Abdullah ibn Mas'ud,Ubayy ibn Ka'b,A
