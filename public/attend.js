@@ -3,14 +3,15 @@
    #/there on the dashboard). Everything happens in the browser: the photo is drawn on a canvas and is never
    sent to the server. The background (assets/img/attend-card.jpg) comes from the Figma "Graphics" page frame
    "Attendance / I will be at the 36th ITC", with the script word added in Blacklife; the photo goes in the
-   ring (centre 540,726, radius 260), the name on a peach pill under it and the zone under that.
+   arch (480 x 540 from 300,462: a half circle on top, rounded corners below), the name on a peach pill over
+   its bottom edge and the zone under that.
    ES5 on purpose, like camp.js, for old phones. */
 (function () {
   'use strict';
   var C = window.CAMP; if (!C) return;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var esc = C.esc, toast = C.toast;
-  var W = 1080, H = 1350, CX = 540, CY = 726, R = 260, MAXSIDE = 1600, FILE = 'I-will-be-at-the-36th-ITC.jpg';
+  var W = 1080, H = 1350, AX = 300, AY = 462, AW = 480, AH = 540, CX = AX + AW / 2, CY = AY + AH / 2, MAXSIDE = 1600, FILE = 'I-will-be-at-the-36th-ITC.jpg';
   var HF = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
   /* kept while the page is open, so the card survives the page redrawing itself when camp data changes */
   var st = { name: '', zone: '', img: null, zoom: 1, dx: 0, dy: 0, rot: 0 };
@@ -22,16 +23,18 @@
   var zoneNames = function () { return (C.db().zones || []).map(function (z) { return typeof z === 'string' ? z : z.name; }).filter(Boolean); };
 
   /* ---------------------------------------------------------------- the photo */
-  /* the photo's size on the card: it always covers the ring, and zoom makes it larger */
+  /* the arch the photo shows through */
+  function arch(x) { var r = AW / 2, c = 26; x.beginPath(); x.moveTo(AX, AY + r); x.arc(CX, AY + r, r, Math.PI, 0); x.lineTo(AX + AW, AY + AH - c); x.arcTo(AX + AW, AY + AH, AX + AW - c, AY + AH, c); x.lineTo(AX + c, AY + AH); x.arcTo(AX, AY + AH, AX, AY + AH - c, c); x.closePath(); }
+  /* the photo's size on the card: it always covers the arch, and zoom makes it larger */
   function photoBox() {
     var turned = st.rot % 2 === 1, iw = turned ? st.img.height : st.img.width, ih = turned ? st.img.width : st.img.height;
-    var s = 2 * R / Math.min(iw, ih) * st.zoom;
+    var s = Math.max(AW / iw, AH / ih) * st.zoom;
     return { s: s, w: iw * s, h: ih * s };
   }
-  /* keeps the photo from being dragged so far that the ring shows a gap */
+  /* keeps the photo from being dragged so far that the arch shows a gap */
   function clamp() {
     if (!st.img) return;
-    var b = photoBox(), mx = (b.w - 2 * R) / 2, my = (b.h - 2 * R) / 2;
+    var b = photoBox(), mx = (b.w - AW) / 2, my = (b.h - AH) / 2;
     st.dx = Math.max(-mx, Math.min(mx, st.dx)); st.dy = Math.max(-my, Math.min(my, st.dy));
   }
   /* a photo from a phone camera can be 12 megapixels: keep a copy no larger than MAXSIDE, which old phones can redraw */
@@ -56,7 +59,7 @@
     var x = cv.getContext('2d');
     x.setTransform(1, 0, 0, 1, 0, 0); x.shadowColor = 'transparent'; x.globalAlpha = 1;
     x.drawImage(back, 0, 0, W, H);
-    x.save(); x.beginPath(); x.arc(CX, CY, R, 0, Math.PI * 2); x.closePath(); x.clip();
+    x.save(); arch(x); x.clip();
     if (st.img) {
       var b = photoBox();
       x.translate(CX + st.dx, CY + st.dy); x.rotate(st.rot * Math.PI / 2);
@@ -64,25 +67,25 @@
     } else if (preview) {
       /* nothing chosen yet: a faint figure and a prompt */
       x.fillStyle = 'rgba(255,255,255,.16)';
-      x.beginPath(); x.arc(CX, CY - 50, 84, 0, Math.PI * 2); x.fill();
-      x.beginPath(); x.arc(CX, CY + 250, 190, Math.PI, 0); x.fill();
-      x.fillStyle = 'rgba(255,255,255,.85)'; x.textAlign = 'center'; x.font = '700 30px ' + HF; x.fillText('Your photo here', CX, CY + 150);
+      x.beginPath(); x.arc(CX, CY - 60, 92, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.arc(CX, AY + AH + 30, 200, Math.PI, 0); x.fill();
+      x.fillStyle = 'rgba(255,255,255,.85)'; x.textAlign = 'center'; x.font = '700 30px ' + HF; x.fillText('Your photo here', CX, CY + 96);
     }
     x.restore();
-    /* the name, on a pill that overlaps the bottom of the ring */
+    /* the name, on a pill that overlaps the bottom of the arch */
     var name = st.name.replace(/\s+/g, ' ').trim(), shown = name || (preview ? 'Your name' : '');
     if (shown) {
       var size = 46; x.font = '800 ' + size + 'px ' + HF;
       while (size > 26 && x.measureText(shown).width > 800) { size -= 2; x.font = '800 ' + size + 'px ' + HF; }
       while (shown.length > 1 && x.measureText(shown).width > 800) shown = shown.slice(0, -2) + '…';
-      var tw = x.measureText(shown).width, pw = Math.max(260, tw + 88), ph = 84, px = CX - pw / 2, py = 988;
+      var tw = x.measureText(shown).width, pw = Math.max(260, tw + 88), ph = 84, px = CX - pw / 2, py = 964;
       var g = x.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, '#fde3cc'); g.addColorStop(1, '#f6a565');
       x.save(); x.shadowColor = 'rgba(8,8,51,.45)'; x.shadowBlur = 26; x.shadowOffsetY = 10; rrect(x, px, py, pw, ph, ph / 2); x.fillStyle = g; x.fill(); x.restore();
       x.globalAlpha = name ? 1 : 0.55; x.fillStyle = '#2b2a7e'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(shown, CX, py + ph / 2 + 2); x.textBaseline = 'alphabetic'; x.globalAlpha = 1;
     }
     if (st.zone) {
       x.font = '700 30px ' + HF; x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.shadowColor = 'rgba(8,8,51,.5)'; x.shadowBlur = 12;
-      x.fillText(st.zone + ' zone', CX, 1116); x.shadowColor = 'transparent';
+      x.fillText(st.zone + ' zone', CX, 1104); x.shadowColor = 'transparent';
     }
   }
   function redraw() {
@@ -117,7 +120,7 @@
       C.fg('Your name', '<input class="input" id="at-name" type="text" maxlength="40" autocomplete="name" placeholder="As you want it on the card" value="' + esc(st.name) + '">') +
       (zones.length ? C.fg('Your zone (optional)', C.sel('at-zone', zones, st.zone, 'Leave out')) : '') +
       '<label class="btn ' + (has ? 'btn--quiet' : 'btn--primary') + ' at-pick">' + (has ? 'Change the photo' : 'Choose your photo') + '<input type="file" id="at-file" accept="image/*" hidden></label>' +
-      (has ? '<div class="at-tune"><label for="at-zoom">Zoom</label><input type="range" id="at-zoom" min="1" max="3" step="0.01" value="' + st.zoom + '"><button class="btn btn--sm btn--quiet" id="at-rot">Turn</button></div><p class="at-hint">Drag the photo inside the ring to move it.</p>' : '') +
+      (has ? '<div class="at-tune"><label for="at-zoom">Zoom</label><input type="range" id="at-zoom" min="1" max="3" step="0.01" value="' + st.zoom + '"><button class="btn btn--sm btn--quiet" id="at-rot">Turn</button></div><p class="at-hint">Drag the photo inside the frame to move it.</p>' : '') +
       '<button class="btn btn--primary" id="at-save">Download the card</button>' +
       (navigator.share ? '<button class="btn btn--quiet" id="at-share">Share</button>' : '') +
       '<p class="at-hint" id="at-note">Your photo stays on this device. It is not sent to the camp or kept anywhere.</p>' +
@@ -128,11 +131,11 @@
     var drag = null;
     /* where on the 1080 x 1350 card a touch or click landed */
     var at = function (e) { var r = cv.getBoundingClientRect(), p = e.touches && e.touches[0] ? e.touches[0] : e, k = W / r.width; return { x: (p.clientX - r.left) * k, y: (p.clientY - r.top) * k }; };
-    var down = function (e) { if (!st.img) return; var p = at(e); if (Math.pow(p.x - CX, 2) + Math.pow(p.y - CY, 2) > R * R) return; drag = { x: p.x, y: p.y, dx: st.dx, dy: st.dy }; if (e.type === 'mousedown') e.preventDefault(); };
+    var down = function (e) { if (!st.img) return; var p = at(e); if (p.x < AX || p.x > AX + AW || p.y < AY || p.y > AY + AH) return; drag = { x: p.x, y: p.y, dx: st.dx, dy: st.dy }; if (e.type === 'mousedown') e.preventDefault(); };
     var move = function (e) { if (!drag) return; var p = at(e); st.dx = drag.dx + p.x - drag.x; st.dy = drag.dy + p.y - drag.y; clamp(); redraw(); if (e.cancelable) e.preventDefault(); };
     var up = function () { drag = null; };
     cv.addEventListener('mousedown', down); cv.addEventListener('mousemove', move); cv.addEventListener('mouseup', up); cv.addEventListener('mouseleave', up);
-    /* a touch that starts outside the ring scrolls the page as usual */
+    /* a touch that starts outside the arch scrolls the page as usual */
     cv.addEventListener('touchstart', down, { passive: true }); cv.addEventListener('touchmove', move, { passive: false }); cv.addEventListener('touchend', up); cv.addEventListener('touchcancel', up);
   }
 
