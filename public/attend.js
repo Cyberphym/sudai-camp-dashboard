@@ -15,9 +15,11 @@
   var HF = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
   /* kept while the page is open, so the card survives the page redrawing itself when camp data changes */
   var st = { name: '', zone: '', img: null, zoom: 1, dx: 0, dy: 0, rot: 0 };
+  /* browsers keep pictures for a day: raise this number whenever attend-card.jpg changes, so everyone gets the new one at once */
+  var BG_VERSION = 2;
   var bg = null, queued = false;
 
-  function loadBg() { return bg || (bg = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { bg = null; no(); }; i.src = 'assets/img/attend-card.jpg'; })); }
+  function loadBg() { return bg || (bg = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { bg = null; no(); }; i.src = 'assets/img/attend-card.jpg?v=' + BG_VERSION; })); }
   function fonts() { if (!document.fonts || !document.fonts.load) return Promise.resolve(); return Promise.all(['800 44px "Hanken Grotesk"', '700 30px "Hanken Grotesk"'].map(function (f) { return document.fonts.load(f); })).catch(function () {}); }
   function rrect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   var zoneNames = function () { return (C.db().zones || []).map(function (z) { return typeof z === 'string' ? z : z.name; }).filter(Boolean); };
