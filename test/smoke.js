@@ -54,6 +54,8 @@ function fakeUpstash() {
     check('state has the competitions', state.competitions.length >= 20);
     check('index page served', (await call('GET', '/')).status === 200);
     check('public page served at /live', (await call('GET', '/live')).body.includes('CAMP_PUBLIC'));
+    const card = await call('GET', '/assets/img/attend-card.jpg');
+    check('"I will be there" card: the page script and its background are served', (await call('GET', '/live')).body.includes('attend.js') && (await call('GET', '/attend.js')).status === 200 && card.status === 200 && card.body.length > 100000);
     check('wrong code refused', (await call('POST', '/api/op', { code: 'nope', ops: [] })).status === 403);
     const saved = JSON.parse((await call('POST', '/api/op', delegate('p1', 'Test Delegate', '08012345678'))).body);
     check('record saved and version bumped', saved.participants.length === 1 && saved.version > state.version);

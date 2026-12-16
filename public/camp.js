@@ -180,7 +180,7 @@
 
   /* ---------------------------------------------------------------- shell */
   var MENU = [['#/overview', 'Overview', 'home'], ['#/schedule', 'Schedule', 'cal'], ['#/participants', 'Participants', 'people'], ['#/competitions', 'Competitions', 'star'], ['#/leaderboard', 'Leaderboard', 'chart'], ['#/submissions', 'Zone submissions', 'inbox'], ['#/quiz', 'Quiz competition', 'quiz'], ['#/games', 'Virtual games', 'game'], ['#/settings', 'Settings', 'cog']];
-  var PUBNAV = [['#/leaderboard', 'Medal table'], ['#/competitions', 'Results'], ['#/schedule', 'Schedule'], ['#/play', 'Play']];
+  var PUBNAV = [['#/leaderboard', 'Medal table'], ['#/competitions', 'Results'], ['#/schedule', 'Schedule'], ['#/play', 'Play'], ['#/there', 'I will be there']];
   function shell(crumb, inner) {
     var hash = location.hash || (PUBLIC ? '#/leaderboard' : '#/overview');
     if (PUBLIC) return '<div class="pub"><header class="pub__top"><img src="assets/img/logo-white.svg" alt="SUDAI Youth-wing"><div class="pub__name"><b>' + esc(db.settings.campName) + '</b><small>' + esc(db.settings.theme || '') + '</small></div>' + (mode === 'server' ? '<span id="net" class="tag tag--' + (online ? 'good' : 'bad') + '">' + (online ? 'Live' : 'Offline') + '</span>' : '') + '</header>' +
@@ -636,9 +636,9 @@
   /* ---------------------------------------------------------------- router and events */
   function render() {
     var hash = location.hash.replace(/^#\/?/, '') || (PUBLIC ? 'leaderboard' : 'overview'), p = hash.split('/'), inner, crumb;
-    if (PUBLIC && ['leaderboard', 'competitions', 'competition', 'schedule', 'play', 'zone', 'quiz'].indexOf(p[0]) < 0) { p = ['leaderboard']; hash = 'leaderboard'; }
+    if (PUBLIC && ['leaderboard', 'competitions', 'competition', 'schedule', 'play', 'zone', 'quiz', 'there'].indexOf(p[0]) < 0) { p = ['leaderboard']; hash = 'leaderboard'; }
     if (p[0] === 'competition') { inner = view.competition(p[1]); crumb = 'Competitions / <b>Results</b>'; }
-    else if (view[p[0]]) { inner = view[p[0]](p[1]); crumb = '<b>' + ({ overview: 'Overview', schedule: 'Schedule', participants: 'Participants', competitions: 'Competitions', leaderboard: 'Leaderboard', settings: 'Settings', games: 'Virtual games', play: 'Play a game', zone: 'Zone representatives', submissions: 'Zone submissions', quiz: 'Quiz competition' }[p[0]]) + '</b>'; }
+    else if (view[p[0]]) { inner = view[p[0]](p[1]); crumb = '<b>' + ({ overview: 'Overview', schedule: 'Schedule', participants: 'Participants', competitions: 'Competitions', leaderboard: 'Leaderboard', settings: 'Settings', games: 'Virtual games', play: 'Play a game', zone: 'Zone representatives', submissions: 'Zone submissions', quiz: 'Quiz competition', there: 'I will be there' }[p[0]]) + '</b>'; }
     else { inner = head('Not found', 'This page does not exist', '', '<a class="btn" href="#/overview">Go to overview</a>'); crumb = ''; }
     var y = window.scrollY, same = render.last === hash; render.last = hash; pending = false;
     $('#app').innerHTML = shell(crumb, inner); document.body.classList.remove('nav-open');
@@ -655,6 +655,7 @@
     if (window.CAMP_GAMES) window.CAMP_GAMES.bind(p);
     if (window.CAMP_ZONE) window.CAMP_ZONE.bind(p);
     if (window.CAMP_QUIZ) window.CAMP_QUIZ.bind(p);
+    if (window.CAMP_ATTEND) window.CAMP_ATTEND.bind(p);
     $$('[data-session]').forEach(function (li) { li.addEventListener('click', function () { sessionModal(byId('sessions', li.dataset.session)); }); });
 
     if (p[0] === 'schedule') {

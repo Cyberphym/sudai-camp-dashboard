@@ -688,3 +688,14 @@ body.is-quiz .qz-stage--station .qz-opts { flex: 1; } body.is-quiz .qz-stage--st
 .qz--screen .qz-q { font-size: clamp(22px, 3.4vw, 58px); } .qz--screen .qz-opt { min-height: clamp(60px, 13vh, 150px); font-size: clamp(17px, 2.3vw, 40px); }
 .qz--screen .qz-eyebrow { font-size: clamp(12px, 1.3vw, 20px); } .qz--screen .qz-num { min-height: clamp(60px, 16vh, 170px); }
 .stack .qz-link .btn { width: auto; flex: none; }
+
+/* ---- "I will be there" card (public/attend.js) ---- */
+.at { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 420px); gap: 24px; align-items: start; }
+.at-card { border-radius: 6px; overflow: hidden; background: #2b2a7e; box-shadow: 0 10px 30px rgba(20, 20, 34, .18); }
+.at-cv { display: block; width: 100%; height: auto; } .at-cv.has-photo { cursor: grab; }
+.at-form .stack .btn { width: 100%; } .at-pick { cursor: pointer; }
+.at-tune { display: flex; align-items: center; gap: 12px; } .at-tune label { font: 700 13px/1.3 var(--head); color: var(--navy-700); }
+.at-tune input[type=range] { flex: 1; min-width: 0; accent-color: var(--red); } .stack .at-tune .btn { width: auto; flex: none; }
+.at-hint { font-size: 13px; color: var(--grey-700); }
+.at-shot { display: block; width: 100%; max-width: 340px; margin: 0 auto 12px; border-radius: 4px; }
+@media (max-width: 800px) { .at { grid-template-columns: 1fr; gap: 16px; } .at-card { max-width: 440px; width: 100%; margin: 0 auto; } }
