@@ -144,6 +144,8 @@
   /* called by camp.js after every page is drawn */
   window.CAMP_ATTEND = {
     bind: function (p) {
+      /* on the public page the card stands alone: no menu, so people who follow the link just make their card */
+      document.body.classList.toggle('is-there', p[0] === 'there');
       if (p[0] !== 'there') return;
       var cv = $('#at-cv'); if (!cv) return;
       redraw(); bindDrag(cv);
