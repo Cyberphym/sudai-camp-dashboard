@@ -87,8 +87,12 @@
     }
     if (st.zone) {
       x.font = '700 30px ' + HF; x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.shadowColor = 'rgba(8,8,51,.5)'; x.shadowBlur = 12;
-      x.fillText(st.zone + ' zone', CX, 1104); x.shadowColor = 'transparent';
+      x.fillText(st.zone + ' zone', CX, 1090); x.shadowColor = 'transparent';
     }
+    /* the challenge to whoever sees the card, between the name (and zone) and the date and venue */
+    var cy = st.zone ? 1158 : 1138, cg = x.createLinearGradient(0, cy - 36, 0, cy + 6); cg.addColorStop(0, '#fff3e6'); cg.addColorStop(1, '#f8b987');
+    x.font = '800 46px ' + HF; x.textAlign = 'center'; x.fillStyle = cg; x.shadowColor = 'rgba(8,8,51,.55)'; x.shadowBlur = 14; x.shadowOffsetY = 3;
+    x.fillText('Will you be there?', CX, cy); x.shadowColor = 'transparent'; x.shadowOffsetY = 0;
   }
   function redraw() {
     if (queued) return; queued = true;
