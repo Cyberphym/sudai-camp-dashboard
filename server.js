@@ -24,6 +24,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const SEED = require('./public/seed.js');
 const zones = require('./zones.js');
 const quizcomp = require('./quizcomp.js');
+const spellbee = require('./spellbee.js');
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 /* Fill in anything a data file or backup is missing, so one incomplete file cannot stop every later save. */
@@ -33,6 +34,7 @@ function normalise(d) {
   if (!Array.isArray(d.zones) || !d.zones.length) d.zones = clone(SEED.zones);
   zones.ensureCodes(d);   /* each zone's code for the zone page (zones.js) */
   quizcomp.ensure(d);     /* the quiz competition: question bank, runs and scores (quizcomp.js) */
+  spellbee.ensure(d);     /* the spelling bee: word list, turns and scores (spellbee.js) */
   if (!d.settings || typeof d.settings !== 'object' || Array.isArray(d.settings)) d.settings = {};
   if (!Array.isArray(d.settings.categories)) d.settings.categories = SEED.settings.categories.slice();
   if (!d.settings.campName) d.settings.campName = SEED.settings.campName;
@@ -180,12 +182,12 @@ setInterval(() => { const now = Date.now(); for (const [ip, f] of fails) if (now
 function publicView(locked) {
   return Object.assign({}, db, {
     participants: db.participants.map((p) => { const q = Object.assign({}, p); delete q.phone; delete q.reg; return q; }),
-    access: 'public', locked: !!locked, nominations: [], zoneCodes: {}, quiz: undefined,
+    access: 'public', locked: !!locked, nominations: [], zoneCodes: {}, quiz: undefined, bee: undefined,
   });
 }
 /* what a signed-in officer receives: everything except the quiz competition's questions and scores,
-   which only go out through /api/quiz, a question at a time */
-const fullView = () => Object.assign({}, db, { access: 'full', quiz: undefined });
+   which only go out through /api/quiz, a question at a time, and the spelling bee's words (/api/bee) */
+const fullView = () => Object.assign({}, db, { access: 'full', quiz: undefined, bee: undefined });
 
 function send(res, status, body, type) {
   const data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
@@ -220,12 +222,15 @@ const game = require('./game.js')(() => db, () => save());
 const zonePage = zones(() => db, () => save(), settle);
 /* quiz competition (quizcomp.js): preliminary runs and the final, on stations the quiz master accepts */
 const quizPage = quizcomp(() => db, () => save(), settle);
+/* spelling bee (spellbee.js): the word master's console, the finalists' buzzers and the audience screen */
+const beePage = spellbee(() => db, () => save(), settle);
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
     if (url.pathname.startsWith('/api/game') && await game(req, res, url, { send, readBody, checkCode, TOO_MANY })) return;
     if (url.pathname.startsWith('/api/quiz') && await quizPage(req, res, url, { send, readBody, checkCode, attempt, TOO_MANY })) return;
+    if (url.pathname.startsWith('/api/bee') && await beePage(req, res, url, { send, readBody, checkCode, TOO_MANY })) return;
     if (url.pathname.startsWith('/api/zone') && await zonePage(req, res, url, { send, readBody, attempt, TOO_MANY })) return;
     /* commit: the deployed git commit, which Render provides, so an update can be confirmed as live */
     if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version, storage: UPSTASH_URL && UPSTASH_TOKEN ? 'upstash' : 'file', saved: !dirty, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null });
@@ -266,9 +271,9 @@ const server = http.createServer(async (req, res) => {
       if (!body.data || typeof body.data !== 'object' || !Array.isArray(body.data.sessions) || !Array.isArray(body.data.participants)) return send(res, 400, { error: 'That file is not a camp backup' });
       /* the new version must be higher than the current one, or devices already showing that number would not reload */
       const before = db.version;
-      /* a backup downloaded from the dashboard has no quiz questions or scores in it: keep the ones here */
-      const quizNow = db.quiz;
-      await backup(true); if (!body.data.quiz) body.data.quiz = quizNow; db = normalise(body.data); db.version = Math.max(before, db.version) + 1; await settle(save());
+      /* a backup downloaded from the dashboard has no quiz questions, spelling bee words or their scores in it: keep the ones here */
+      const quizNow = db.quiz, beeNow = db.bee;
+      await backup(true); if (!body.data.quiz) body.data.quiz = quizNow; if (!body.data.bee) body.data.bee = beeNow; db = normalise(body.data); db.version = Math.max(before, db.version) + 1; await settle(save());
       return send(res, 200, fullView());
     }
     if (req.method !== 'GET') return send(res, 405, { error: 'Not allowed' });
@@ -292,11 +297,11 @@ async function start() {
     console.error('\nCould not read the camp data from the ' + store.name + ':\n  ' + e.message + '\nNothing has been changed. Fix the problem (or restore a backup) and start the server again.\n');
     process.exit(1);
   }
-  const hadCodes = data && data.zoneCodes ? Object.keys(data.zoneCodes).length : -1, hadQuiz = !!(data && data.quiz && (data.quiz.bank || []).length);
+  const hadCodes = data && data.zoneCodes ? Object.keys(data.zoneCodes).length : -1, hadQuiz = !!(data && data.quiz && (data.quiz.bank || []).length), hadBee = !!(data && data.bee && (data.bee.bank || []).length);
   db = normalise(data ? data : clone(SEED));
   const upgraded = upgradeSeed(db, SEED); if (upgraded) db.version += 1;
   /* save straight away when the starting list or the zone codes added anything, so new zone codes stay the same after a restart */
-  if (!data || upgraded || hadCodes !== Object.keys(db.zoneCodes).length || hadQuiz !== !!db.quiz.bank.length) await settle(save());
+  if (!data || upgraded || hadCodes !== Object.keys(db.zoneCodes).length || hadQuiz !== !!db.quiz.bank.length || hadBee !== !!db.bee.bank.length) await settle(save());
   backup(); setInterval(backup, 60 * 60 * 1000).unref();
   server.listen(PORT, '0.0.0.0', announce);
 }

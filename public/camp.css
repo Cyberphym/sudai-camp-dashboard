@@ -683,6 +683,27 @@ body.is-quiz .qz-stage--station .qz-opts { flex: 1; } body.is-quiz .qz-stage--st
   .qz-opts { grid-template-columns: 1fr; } .qz-scores small { font-size: 10px; } .qz-ctl .btn, .qz-pick { flex: 1 1 100%; } .qz-ctl #qz-full { display: none; }
   .qz-gap { display: none; } .qz-szone { min-width: 150px; } .qz-big b.qz-code { font-size: 22vw; }
 }
+/* Spelling bee (bee.js): uses the quiz styles above, plus these */
+.bee-zone { font: 600 .55em/1.3 var(--head); color: rgba(255,255,255,.78); margin-left: .4em; white-space: nowrap; }
+.bee-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(40px, 5.4vw, 74px), 1fr)); gap: clamp(4px, .6vw, 8px); }
+.bee-board .qz-num { min-height: clamp(36px, 5vh, 58px); font-size: clamp(14px, 1.6vw, 24px); border-radius: 4px; }
+.bee-envs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+.bee-marks { display: flex; gap: 6px; flex: none; }
+.bee-mark { display: flex; align-items: center; justify-content: center; width: clamp(30px, 3.4vw, 48px); height: clamp(30px, 3.4vw, 48px); border-radius: 50%; background: rgba(255,255,255,.18); color: rgba(255,255,255,.7); font: 800 clamp(14px, 1.6vw, 22px)/1 var(--head); }
+.bee-mark.is-ok { background: #1f9d55; color: var(--white); } .bee-mark.is-no { background: var(--red); color: var(--white); }
+.qz-big .qz-verdict { align-self: center; margin-top: 8px; }
+.bee-theme { font-size: clamp(30px, 5vw, 72px); } .qz-big b.bee-reveal { font-size: clamp(34px, 7vw, 104px); letter-spacing: .04em; overflow-wrap: anywhere; }
+.bee-duel li { padding: 12px 10px; } .bee-duel small { white-space: normal; text-align: center; }
+.bee-word { margin-top: 16px; padding: 16px 18px; border: 2px solid var(--navy-800); border-radius: 6px; background: var(--white); display: flex; flex-direction: column; gap: 6px; }
+.bee-word small { font: 700 12px/1.3 var(--head); letter-spacing: .06em; text-transform: uppercase; color: var(--grey-700); }
+.bee-word b { font: 800 clamp(30px, 5vw, 56px)/1.1 var(--head); color: var(--navy-800); letter-spacing: .02em; overflow-wrap: anywhere; }
+.bee-word p { color: var(--grey-700); }
+.bee-judge { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.bee-judge button { min-height: 64px; border-radius: 6px; color: var(--white); font: 800 20px/1.2 var(--head); cursor: pointer; } .bee-yes { background: #1f9d55; } .bee-no { background: var(--red); }
+.bee-msg { font: 700 clamp(18px, 2.4vw, 30px)/1.3 var(--head); text-align: center; } .bee-msg.is-me { padding: 10px; border-radius: 6px; background: #1f9d55; }
+.bee-buzz { flex: 1; min-height: 180px; width: 100%; display: flex; align-items: center; justify-content: center; border-radius: 16px; border: 4px solid rgba(255,255,255,.35); background: rgba(0,0,0,.22); color: rgba(255,255,255,.6); font: 800 clamp(40px, 12vw, 96px)/1 var(--head); text-transform: uppercase; letter-spacing: .04em; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.bee-buzz.is-on { background: var(--red); border-color: var(--white); color: var(--white); cursor: pointer; } .bee-buzz.is-on:active { transform: scale(.98); }
+.bee-buzz.is-off { font-size: clamp(22px, 6vw, 40px); }
 /* the audience screen is read from the back of the hall: larger type */
 .qz--screen .qz-stage { gap: clamp(12px, 2.4vh, 28px); padding: clamp(18px, 3.4vw, 60px); }
 .qz--screen .qz-q { font-size: clamp(22px, 3.4vw, 58px); } .qz--screen .qz-opt { min-height: clamp(60px, 13vh, 150px); font-size: clamp(17px, 2.3vw, 40px); }
