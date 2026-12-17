@@ -183,15 +183,17 @@
   var CROWN = '<svg class="gm-pod__crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M6 34L2 8l17 13L32 2l13 19 17-13-4 26z" fill="#f2c94c" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="2.5" r="2.5" fill="#fff4c2"/></svg>';
   /* how many players stand on the podium: the first three who scored at least one point */
   var podCount = function (top) { var n = 0; while (n < 3 && top[n] && top[n].score > 0) n++; return n; };
+  /* opts.places (quiz competition, spelling bee): the list is a finished result, so everyone in the first three stands on it,
+     each with the place given in `pos`, and no score is shown when there is none */
   function podium(top, opts) {
     opts = opts || {};
-    var pos = [], i, n = podCount(top);
-    for (i = 0; i < n; i++) pos[i] = i && top[i].score === top[i - 1].score ? pos[i - 1] : i + 1;
+    var pos = [], i, n = opts.places ? Math.min(3, top.length) : podCount(top);
+    for (i = 0; i < n; i++) pos[i] = opts.places ? Math.min(3, top[i].pos || i + 1) : i && top[i].score === top[i - 1].score ? pos[i - 1] : i + 1;
     return '<div class="gm-pod' + (opts.small ? ' gm-pod--sm' : '') + '">' + [1, 0, 2].map(function (i) {
       var p = i < n ? top[i] : null; if (!p) return '<div class="gm-pod__col gm-pod__col--' + (i + 1) + ' is-empty"><div class="gm-pod__step"></div></div>';
       var me = opts.me && p.name === opts.me, initials = p.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
       return '<div class="gm-pod__col gm-pod__col--' + (i + 1) + ' gm-pod__col--m' + pos[i] + (me ? ' is-me' : '') + '">' +
-        '<div class="gm-pod__who">' + (pos[i] === 1 ? CROWN : '') + '<span class="gm-pod__face">' + esc(initials) + '</span><b>' + esc(p.name) + (me ? ' <em>(you)</em>' : '') + '</b>' + (p.zone ? '<small>' + esc(p.zone) + '</small>' : '') + '<span class="gm-pod__score">' + p.score + '</span></div>' +
+        '<div class="gm-pod__who">' + (pos[i] === 1 ? CROWN : '') + '<span class="gm-pod__face">' + esc(initials) + '</span><b>' + esc(p.name) + (me ? ' <em>(you)</em>' : '') + '</b>' + (p.zone ? '<small>' + esc(p.zone) + '</small>' : '') + (p.score == null ? '' : '<span class="gm-pod__score">' + p.score + '</span>') + '</div>' +
         '<div class="gm-pod__step"><span>' + pos[i] + '</span><small>' + ['', 'Gold', 'Silver', 'Bronze'][pos[i]] + '</small></div></div>';
     }).join('') + '</div>';
   }
@@ -456,6 +458,7 @@
 
   /* called by camp.js after every page is drawn */
   window.CAMP_GAMES = {
+    podium: podium, fx: fx,   /* the quiz competition and the spelling bee end on the same podium and confetti */
     bind: function (p) {
       var route = p[0] === 'play' ? 'play' : p[0] === 'games' && C.canEdit() ? 'games' : '';
       document.body.classList.toggle('is-play', p[0] === 'play');

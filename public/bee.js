@@ -103,7 +103,7 @@
     var L = v.live, head = eyebrow(esc(v.level) + ' spelling bee · ' + STAGE[v.stage]), h;
     if (!L) {
       if (v.last) return head + '<div class="qz-big">' + (v.last.who ? '<p>' + person(v.last.who) + '</p>' : '') + (v.last.big === '' ? '' : '<b>' + v.last.big + '</b>') + '<small>' + esc(v.last.small) + '</small>' + lastWord(v.last.word) + '</div>';
-      if (v.result) return head + '<h2 class="qz-h">' + (v.published ? 'Final result' : 'The final is over') + '</h2><div class="qz-cols">' + rankList(v.result, { medals: 1 }) + '</div>';
+      if (v.result) return head + '<h2 class="qz-h">' + (v.published ? 'Final result' : 'The final is over') + '</h2>' + (window.CAMP_GAMES && window.CAMP_GAMES.podium ? window.CAMP_GAMES.podium(v.result.slice(0, 3), { places: 1 }) + (v.result.length > 3 ? '<div class="qz-cols qz-rest">' + rankList(v.result.slice(3), { medals: 1 }) + '</div>' : '') : '<div class="qz-cols">' + rankList(v.result, { medals: 1 }) + '</div>');
       if (v.stage === 'r3') return head + '<h2 class="qz-h">Two finalists, ' + v.r3.themes.length + ' themes, on the buzzers</h2><div class="qz-cols">' + rankList(v.r3.rows) + '</div><p class="qz-note">The word master announces the theme and reads the word. First to buzz spells it.</p>';
       if (v.stage === 'r2') return head + '<h2 class="qz-h">As many words as possible in ' + v.rules.r2 + ' seconds</h2><div class="qz-cols">' + rankList(v.r2.rows, { line: 2, empty: 'Waiting for the first contestant.' }) + '</div><p class="qz-note">The best two go to round 3.</p>';
       if (v.stage === 'r1') return head + '<h2 class="qz-h">An envelope of ' + v.rules.env + ' words each</h2><div class="qz-cols">' + rankList(v.r1.rows, { line: v.rules.keep, empty: 'Waiting for the first finalist.' }) + '</div><p class="qz-note">The best ' + v.rules.keep + ' go to round 2.</p>';
@@ -373,6 +373,10 @@
 
   function draw() {
     var el = $('#bee'); if (!el || !st.v) return;
+    /* confetti, once, when the final result comes up on the audience screen or the console */
+    var G = window.CAMP_GAMES, won = (st.route === 'screen' || (st.route === 'console' && st.tab === 'run')) && !st.v.live && !st.v.last && !!st.v.result;
+    if (won && st.fx !== st.v.level && G && G.fx) G.fx('win');
+    st.fx = won ? st.v.level : '';
     if (st.route === 'console') drawConsole(el, st.v); else if (st.route === 'typist') drawTypist(el, st.v); else if (st.route === 'screen') drawScreen(el, st.v); else if (st.route === 'station') drawStation(el, st.v);
     tickClock();
   }

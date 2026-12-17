@@ -96,12 +96,20 @@
   var lastChip = function (L) { return L.last == null ? '' : '<span class="qz-chip ' + (L.last === true ? 'is-ok' : L.last === 'skip' ? '' : 'is-no') + '">' + (L.last === true ? 'Correct' : L.last === 'skip' ? 'Skipped' : 'Wrong') + '</span>'; };
   var verdict = function (L) { return '<p class="qz-verdict ' + (L.ok ? 'is-ok' : 'is-no') + '">' + (L.ok ? 'Correct: 1 point for ' + esc(L.zone) : L.c == null ? 'No answer in time' : 'Wrong answer') + '</p>'; };
 
+  /* the final result: the medal zones on the podium (the one the virtual games use), the other finalists listed under it.
+     While zones are still level on a medal place, the plain list shows instead, until sudden death has separated them. */
+  var settled = function (v) { var r = v.final && v.final.done ? v.final.rows : []; return r.length > 0 && !r.slice(0, 4).some(function (x, i) { return x.pos !== i + 1; }); };
+  function result(v) {
+    var G = window.CAMP_GAMES, rows = v.final.rows;
+    if (!G || !G.podium || !settled(v)) return '<div class="qz-cols">' + rankList(rows, { medals: true }) + '</div>';
+    return G.podium(rows.slice(0, 3).map(function (r) { return { name: r.zone, score: r.score, pos: r.pos }; }), { places: 1 }) + (rows.length > 3 ? '<div class="qz-cols qz-rest">' + rankList(rows.slice(3)) + '</div>' : '');
+  }
   /* what the audience sees; the console shows the same above its controls (tap = the quiz master can pick the number) */
   function stage(v, tap) {
     var L = v.live, h = '';
     if (!L) {
       if (v.last) return eyebrow(esc(v.level) + ' quiz · Preliminary round') + '<div class="qz-big"><p>' + esc(v.last.zone) + '</p><b>' + v.last.score + '</b><small>' + (v.last.kept ? 'correct answers · ' + v.last.wrong + ' wrong · ' + v.last.skipped + ' skipped' : 'This run was cancelled and does not count') + '</small></div>';
-      if (v.final) return eyebrow(esc(v.level) + ' quiz · ' + (v.final.done ? 'Final result' : 'Final')) + '<h2 class="qz-h">' + (v.final.done ? (v.published ? 'Final result' : 'The final is over') : 'The final is about to continue') + '</h2><div class="qz-cols">' + rankList(v.final.rows, { medals: v.final.done }) + '</div>';
+      if (v.final) return eyebrow(esc(v.level) + ' quiz · ' + (v.final.done ? 'Final result' : 'Final')) + '<h2 class="qz-h">' + (v.final.done ? (v.published ? 'Final result' : 'The final is over') : 'The final is about to continue') + '</h2>' + (v.final.done ? result(v) : '<div class="qz-cols">' + rankList(v.final.rows) + '</div>');
       return eyebrow(esc(v.level) + ' quiz · Preliminary round') + '<h2 class="qz-h">' + (v.prelim.rows.length ? 'Standings after ' + v.prelim.rows.length + (v.prelim.rows.length === 1 ? ' zone' : ' zones') : 'Waiting for the first zone') + '</h2>' +
         (v.prelim.rows.length ? '<div class="qz-cols">' + rankList(v.prelim.rows, { max: 12, line: v.prelim.places }) + '</div><p class="qz-note">The top ' + v.prelim.places + ' zones go to the final.</p>' : '<p class="qz-note">Each zone has ' + (v.rules ? v.rules.run / 60 : 2) + ' minutes. One point for every correct answer.</p>');
     }
@@ -268,6 +276,10 @@
   function draw() {
     var el = $('#qz'); if (!el || !st.v) return;
     if (st.route === 'console') drawConsole(el, st.v); else if (st.route === 'screen') drawScreen(el, st.v); else if (st.route === 'station') drawStation(el, st.v);
+    /* confetti, once, when the final result comes up on the audience screen or the console */
+    var G = window.CAMP_GAMES, won = st.route !== 'station' && !st.v.live && !st.v.last && settled(st.v) && !!$('.gm-pod', el);
+    if (won && st.fx !== st.v.level && G && G.fx) G.fx('win');
+    st.fx = won ? st.v.level : '';
     tickClock();
   }
   var routeOf = function (p) { if (p[0] !== 'quiz') return ''; if (p[1] === 'screen') return 'screen'; if (C.PUBLIC || p[1] === 'station') return 'station'; return C.canEdit() ? 'console' : ''; };
