@@ -41,6 +41,7 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
     let hv = await view();
     check('the console lists the contestants entered in the competition', hv.people.length === 7 && hv.people[0].name === 'Speller 1' && hv.people[0].zone === zs[0] && hv.stage === 'prelim' && hv.bank.total === 275);
 
+    check('a preliminary word has 15 seconds for Junior and 10 for Senior', hv.rules.preSecs === 15 && (await call('GET', '/api/bee/host?level=Senior', null, officer)).d.rules.preSecs === 10);
     /* preliminary: three numbers each. Right answers: 3, 3, 2, 2, 1, 1, 0, so the 5th and 6th are level */
     const target = [3, 3, 2, 2, 1, 1, 0]; let num = 1, hidden = true;
     for (let i = 0; i < 7; i++) {
@@ -50,6 +51,7 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
         hv = await host('pre-pick', { num });
         const text = hv.live.word.text, sc = await screen();
         if (!bank.some((x) => x.word === text && x.stage === 'Preliminary') || sc.raw.indexOf('"' + text + '"') > -1 || sc.d.live.num !== num) hidden = false;
+        if (w === 1 && i === 0) { const before = hv.live; hv = await host('pre-clock'); check('the word’s clock starts when the word master starts it', !before.ticking && before.left === 15000 && hv.live.ticking && hv.live.left <= 15000 && hv.live.left > 14000 && (await screen()).d.live.ticking); }
         if (w === 2 && i === 0) {
           const wk = (await screen()).d.live.wk;
           await host('letters', { text: 'adv-en t', wk }); await host('letters', { text: 'ZZZ', wk: wk - 1 });

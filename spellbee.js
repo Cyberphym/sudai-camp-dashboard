@@ -3,7 +3,9 @@
    Spelling Bee competition (COMP), so the names come from that competition's entries.
 
    Preliminary  each contestant comes forward and picks PRE_WORDS numbers from the board, one word behind each
-                number, one point for each word spelt correctly. The top FINALISTS go to the final.
+                number, one point for each word spelt correctly. Each word has a time limit (PRE_MS: 15 seconds
+                for Junior, 10 for Senior) from the moment the word master starts the clock; when it runs out
+                the screens say so and the word master marks the word. The top FINALISTS go to the final.
    Round 1      each finalist picks an envelope of ENV_WORDS words and spells them all. The best R1_KEEP stay.
    Round 2      quick fire: as many words as possible in R2_MS. The best two stay.
    Round 3      THEMES themes, THEME_WORDS words each, on buzzers. The word master announces the theme, reads
@@ -30,6 +32,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const LEVELS = ['Junior', 'Senior'], STAGES = ['Preliminary', 'Round 1', 'Round 2', 'Round 3', 'Spare'];
 const COMP = { Junior: 'c13', Senior: 'c14' };   /* the competitions the results go into */
 const PRE_WORDS = 3, FINALISTS = 5, ENV_WORDS = 5, R1_KEEP = 3, R2_MS = 60000, THEMES = 5, THEME_WORDS = 2;
+const PRE_MS = { Junior: 15000, Senior: 10000 };   /* time to spell one preliminary word */
 const ARM_MS = 1000;   /* the buzzers come on this long after the word master's tap, so both phones hear of it first and switch on together */
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const BANK_FILE = path.join(__dirname, 'spellbank.csv');
@@ -250,7 +253,8 @@ module.exports = function (getDb, save, settle) {
     if (L.c) v.who = who(L.level, L.c);
     if (L.kind === 'pre') {
       const mine = S.pre[L.c] ? S.pre[L.c].words : [];
-      Object.assign(v, { phase: L.num ? 'word' : 'pick', num: L.num, n: mine.length + 1, of: PRE_WORDS, marks: mine.map((w) => w.ok), board: { n: boardOf(L.level).length, gone: S.gone } });
+      Object.assign(v, { phase: L.num ? 'word' : 'pick', num: L.num, n: mine.length + 1, of: PRE_WORDS, marks: mine.map((w) => w.ok), board: { n: boardOf(L.level).length, gone: S.gone },
+        total: PRE_MS[L.level], left: L.deadline ? Math.max(0, L.deadline - now) : PRE_MS[L.level], ticking: !!L.deadline && now < L.deadline, up: !!L.deadline && now >= L.deadline });
       if (host && L.id) v.word = shown(L.id);
     } else if (L.kind === 'sd') {
       Object.assign(v, { stage: L.stage, who: who(L.level, L.ids[L.i]), list: L.ids.map((c) => ({ who: who(L.level, c), ok: c in L.res ? L.res[c] : null })) });
@@ -278,7 +282,7 @@ module.exports = function (getDb, save, settle) {
   function tables(level, host) {
     const S = St(level), F = S.final, pre = prelimRank(S);
     const wordsOf = (list) => list.map((w) => ({ text: (word(w.id) || { word: '(removed)' }).word, ok: w.ok, num: w.num }));
-    const v = { level, stage: S.published ? 'published' : F ? F.stage : 'prelim', published: S.published, rules: { pre: PRE_WORDS, finalists: FINALISTS, env: ENV_WORDS, keep: R1_KEEP, r2: R2_MS / 1000, themes: THEMES, each: THEME_WORDS },
+    const v = { level, stage: S.published ? 'published' : F ? F.stage : 'prelim', published: S.published, rules: { preSecs: PRE_MS[level] / 1000, pre: PRE_WORDS, finalists: FINALISTS, env: ENV_WORDS, keep: R1_KEEP, r2: R2_MS / 1000, themes: THEMES, each: THEME_WORDS },
       prelim: { places: Math.min(FINALISTS, pre.length), through: F ? F.ids : [], rows: pre.map((r) => { const x = row(level, r); if (host) x.words = wordsOf(S.pre[r.id].words); return x; }) } };
     if (F) {
       v.r1 = { out: F.r1out, done: F.stage !== 'r1', rows: r1Rank(S).map((r) => { const x = row(level, r); x.env = F.r1.env[r.id]; if (host) x.words = wordsOf(F.r1.res[r.id]); return x; }), todo: F.ids.filter((c) => !F.r1.res[c]).map((c) => who(level, c)) };
@@ -336,21 +340,23 @@ module.exports = function (getDb, save, settle) {
         const c = person(); if (!c) return 'Choose the contestant coming forward.';
         if (S.pre[c] && S.pre[c].words.length >= PRE_WORDS) return 'That contestant has already spelt ' + PRE_WORDS + ' words.';
         if (!boardOf(level).length) return 'There are no preliminary words for ' + level + '. Add them under Words.';
-        live = { kind: 'pre', level, c, num: null, id: null, last: null }; lastTurn = null; return null;
+        live = { kind: 'pre', level, c, num: null, id: null, deadline: 0, last: null }; lastTurn = null; return null;
       }
       case 'pre-pick': {
         if (!is('pre')) return 'Call a contestant first.';
         if (live.num) return 'A number has already been picked. Mark the word, or replace it.';
         const num = Number(body.num), board = boardOf(level);
         if (!(num >= 1 && num <= board.length) || S.gone.indexOf(num) > -1) return 'Pick a number that is still on the board.';
-        live.num = num; live.id = board[num - 1]; return null;
+        live.num = num; live.id = board[num - 1]; live.deadline = 0; return null;
       }
-      case 'pre-replace': if (!is('pre') || !live.num) return 'There is no word to replace.'; S.gone.push(live.num); live.num = null; live.id = null; return save(), null;
+      /* the word master has read the word: the contestant's time starts */
+      case 'pre-clock': if (!is('pre') || !live.num) return 'Pick a number first.'; if (!live.deadline) live.deadline = Date.now() + PRE_MS[level]; return null;
+      case 'pre-replace': if (!is('pre') || !live.num) return 'There is no word to replace.'; S.gone.push(live.num); live.num = null; live.id = null; live.deadline = 0; return save(), null;
       case 'pre-mark': {
         if (!is('pre') || !live.num) return 'Pick a number first.';
         const mineW = (S.pre[live.c] || (S.pre[live.c] = { words: [], at: '' })).words;
         mineW.push({ num: live.num, id: live.id, ok }); S.gone.push(live.num); S.sd.prelim = {};
-        live.last = reveal(live.id, ok, live.c); live.num = null; live.id = null;
+        live.last = reveal(live.id, ok, live.c); live.num = null; live.id = null; live.deadline = 0;
         if (mineW.length >= PRE_WORDS) { S.pre[live.c].at = new Date().toISOString(); lastTurn = { level, who: who(level, live.c), big: right(mineW), small: 'of ' + PRE_WORDS + ' words correct', word: live.last }; live = null; }
         return save(), null;
       }

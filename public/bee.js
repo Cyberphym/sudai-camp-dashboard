@@ -56,7 +56,9 @@
   }
 
   /* ---------------------------------------------------------------- the clock and the buzzer */
-  var leftMs = function () { var L = st.v && st.v.live; if (!L || !L.left) return 0; return L.paused || L.phase !== 'open' ? L.left : Math.max(0, L.left - (Date.now() - st.at)); };
+  /* the clock runs in the quick-fire round while it is open, and on a preliminary word once the word master has started it */
+  var running = function (L) { return L.kind === 'pre' ? !!L.ticking : L.phase === 'open' && !L.paused; };
+  var leftMs = function () { var L = st.v && st.v.live; if (!L || !L.left) return 0; return running(L) ? Math.max(0, L.left - (Date.now() - st.at)) : L.left; };
   var armed = function () { var L = st.v && st.v.live; return !!L && L.kind === 'r3' && L.phase === 'armed' && Date.now() >= st.armAt; };
   function tickClock() {
     var L = st.v && st.v.live, n = $('#qz-secs'), bar = $('#qz-bar'), bz = $('#bee-buzz'), on = $('#bee-on');
@@ -65,8 +67,8 @@
     if (!L || !n) return;
     var ms = leftMs(); n.textContent = Math.ceil(ms / 1000);
     if (bar) bar.style.width = (100 * ms / L.total) + '%';
-    n.parentNode.classList.toggle('is-low', L.phase === 'open' && ms < 10000);
-    if (!L.paused && L.phase === 'open' && ms === 0 && Date.now() - st.at > 300) poll();
+    n.parentNode.classList.toggle('is-low', running(L) && ms < (L.kind === 'pre' ? 5000 : 10000));
+    if (running(L) && ms === 0 && Date.now() - st.at > 300) poll();
   }
   var clock = function (L) { return '<div class="qz-clock' + (L.paused ? ' is-paused' : '') + '"><span id="qz-secs"></span><div class="qz-clock__track"><i id="qz-bar"></i></div>' + (L.paused ? '<b>Paused</b>' : '') + '</div>'; };
 
@@ -106,10 +108,11 @@
       if (v.stage === 'r2') return head + '<h2 class="qz-h">As many words as possible in ' + v.rules.r2 + ' seconds</h2><div class="qz-cols">' + rankList(v.r2.rows, { line: 2, empty: 'Waiting for the first contestant.' }) + '</div><p class="qz-note">The best two go to round 3.</p>';
       if (v.stage === 'r1') return head + '<h2 class="qz-h">An envelope of ' + v.rules.env + ' words each</h2><div class="qz-cols">' + rankList(v.r1.rows, { line: v.rules.keep, empty: 'Waiting for the first finalist.' }) + '</div><p class="qz-note">The best ' + v.rules.keep + ' go to round 2.</p>';
       return head + '<h2 class="qz-h">' + (v.prelim.rows.length ? 'Standings after ' + v.prelim.rows.length + (v.prelim.rows.length === 1 ? ' contestant' : ' contestants') : 'Waiting for the first contestant') + '</h2>' +
-        (v.prelim.rows.length ? '<div class="qz-cols">' + rankList(v.prelim.rows, { max: 12, line: v.prelim.places }) + '</div>' : '') + '<p class="qz-note">Each contestant picks ' + v.rules.pre + ' numbers and spells the word behind each. The top ' + v.rules.finalists + ' go to the final.</p>';
+        (v.prelim.rows.length ? '<div class="qz-cols">' + rankList(v.prelim.rows, { max: 12, line: v.prelim.places }) + '</div>' : '') + '<p class="qz-note">Each contestant picks ' + v.rules.pre + ' numbers and spells the word behind each, with ' + v.rules.preSecs + ' seconds for a word. The top ' + v.rules.finalists + ' go to the final.</p>';
     }
     if (L.kind === 'pre') {
       h = head + '<div class="qz-runhead"><h2 class="qz-h">' + person(L.who) + '</h2>' + marks(L.marks, L.of) + '</div>';
+      if (L.phase !== 'pick') h += L.up ? '<p class="qz-verdict is-no">Time is up</p>' : L.ticking ? clock(L) : '<p class="qz-note">' + v.rules.preSecs + ' seconds to spell the word, from when the word master starts the clock.</p>';
       return h + (L.phase === 'pick' ? '<p class="qz-note">Word ' + L.n + ' of ' + L.of + ': pick a number.</p>' + lastWord(L.last) + board(L, tap) : (L.letters ? '<p class="qz-note">Number ' + L.num + ' · word ' + L.n + ' of ' + L.of + '</p><div class="qz-big">' + tiles(L.letters) + '</div>' : '<div class="qz-big"><p>Number</p><b>' + L.num + '</b><small>Word ' + L.n + ' of ' + L.of + '</small></div>'));
     }
     if (L.kind === 'sd') {
@@ -246,7 +249,7 @@
     if (v.busy) return '<p class="qz-warn">The ' + esc(v.busy) + ' spelling bee has a turn in progress. Switch to ' + esc(v.busy) + ' to carry on, or finish it first.</p>';
     if (L && L.kind === 'pre') {
       if (L.phase === 'pick') { note = esc(L.who.name) + ' calls out a number: select it on the board above.'; h = btn('cancel', 'Stop this turn', { confirm: 'Stop ' + L.who.name + '’s turn? Words already marked are kept, and the contestant can be called again.' }); }
-      else { card = wordCard(L, 'pre-mark', FOR_YOU + ' · number ' + L.num); h = btn('pre-replace', 'Replace this word', { confirm: 'Take this word out and let ' + L.who.name + ' pick another number? Use this if the word was read wrongly or is faulty.' }); }
+      else { card = wordCard(L, 'pre-mark', FOR_YOU + ' · number ' + L.num); if (L.up) note = 'Time is up. Mark the word: Wrong, unless the spelling was finished in time.'; h = (L.ticking || L.up ? '' : btn('pre-clock', 'Read the word, then start the clock (' + v.rules.preSecs + ' seconds)', { primary: 1 })) + btn('pre-replace', 'Replace this word', { confirm: 'Take this word out and let ' + L.who.name + ' pick another number? Use this if the word was read wrongly or is faulty.' }); }
     } else if (L && L.kind === 'sd') { card = wordCard(L, 'sd-mark', FOR_YOU + ' · tie-break word for ' + esc(L.who.name)); h = btn('sd-replace', 'Replace this word') + btn('cancel', 'Cancel the tie-break'); }
     else if (L && L.kind === 'r1') {
       if (L.phase === 'pick') { note = esc(L.who.name) + ' picks an envelope: select it above.'; h = btn('cancel', 'Stop this turn'); }
