@@ -16,6 +16,10 @@
    the finalists' phones) and the audience screen (/live#/bee/screen). A buzzer shows a short code and only
    works after the word master has accepted it and given it to a finalist.
 
+   Letters: a typist (an officer on a second device, #/bee/typist) types the letters as the contestant spells,
+   helped if they wish by the browser's speech recognition, and the audience screen shows them. They are for the
+   audience only and never decide a mark. Held in memory for the word being spelt.
+
    Data: db.bee = { bank, state: { Junior, Senior }, stations }. It is never part of /api/state: a word reaches
    the console when it is that word's turn, and the audience screen only after it has been marked. The bank
    starts from spellbank.csv (beside this file) and is replaced by importing the committee's sheet on the
@@ -134,6 +138,7 @@ module.exports = function (getDb, save, settle) {
   let live = null;      /* the turn in progress */
   let lastTurn = null;  /* the turn just finished, shown until the next one starts */
   let active = 'Junior';
+  const spell = { key: '', seq: 0, text: '' };   /* the letters typed for the word being spelt; seq goes up with every new word */
   const stations = new Map();   /* token -> { id, code, ok, who, seen } */
   let loaded = null;
   const Z = () => { const db = getDb(); if (!db.bee) ensure(db); if (loaded !== db.bee) { loaded = db.bee; stations.clear(); db.bee.stations.forEach((s) => stations.set(s.t, { id: s.id, code: s.code, ok: true, who: s.who || '', seen: Date.now() })); live = null; lastTurn = null; } return db.bee; };
@@ -144,6 +149,17 @@ module.exports = function (getDb, save, settle) {
   const shown = (id) => { const w = word(id); return w ? { text: w.word, note: w.note || '' } : { text: '(this word is no longer in the list: replace it)', note: '' }; };
   const keepStations = () => { Z().stations = Array.from(stations.entries()).filter((e) => e[1].ok).map((e) => ({ t: e[0], id: e[1].id, code: e[1].code, who: e[1].who })); };
   const stationOf = (who) => Array.from(stations.values()).filter((s) => s.ok && s.who === who);
+
+  /* which spelling is in progress ('' when no word is being spelt); a new one clears the typed letters */
+  function wordKey() {
+    const L = live; if (!L) return '';
+    if (L.kind === 'pre') return L.num ? 'p' + L.c + L.num : '';
+    if (L.kind === 'sd') return 's' + L.i + L.id;
+    if (L.kind === 'r1') return L.env ? 'e' + L.c + L.res.length : '';
+    if (L.kind === 'r2') return L.phase === 'open' || (L.phase === 'over' && L.pending) ? 'q' + L.c + L.words.length : '';
+    return L.phase === 'buzzed' || L.phase === 'pass' ? 'b' + St(L.level).final.r3.i + L.attempt : '';
+  }
+  const cur = () => { const k = wordKey(); if (k !== spell.key) { spell.key = k; spell.seq += 1; spell.text = ''; } return k; };
 
   /* the contestants: the names entered in the level's Spelling Bee competition */
   function people(level) {
@@ -230,7 +246,7 @@ module.exports = function (getDb, save, settle) {
   /* host: the word master's console, which is the only place a word is sent before it has been marked */
   function liveView(host, s) {
     if (!live) return null;
-    const L = live, S = St(L.level), F = S.final, now = Date.now(), v = { kind: L.kind, level: L.level, last: L.last || null };
+    const L = live, S = St(L.level), F = S.final, now = Date.now(), k = cur(), v = { kind: L.kind, level: L.level, last: L.last || null, wk: spell.seq, spell: !!k, letters: k ? spell.text : '' };
     if (L.c) v.who = who(L.level, L.c);
     if (L.kind === 'pre') {
       const mine = S.pre[L.c] ? S.pre[L.c].words : [];
@@ -248,11 +264,12 @@ module.exports = function (getDb, save, settle) {
       if (host && L.phase === 'over' && L.pending) v.word = shown(L.pending);
       v.pending = L.phase === 'over' && !!L.pending;
     } else {
-      const R = F.r3, cur = R.words[R.i];
-      Object.assign(v, { phase: L.phase, n: R.i + 1, of: R.words.length, theme: cur.theme, armIn: L.phase === 'armed' ? Math.max(0, L.armAt - now) : 0,
+      const R = F.r3, now3 = R.words[R.i];
+      Object.assign(v, { phase: L.phase, n: R.i + 1, of: R.words.length, theme: now3.theme, armIn: L.phase === 'armed' ? Math.max(0, L.armAt - now) : 0,
         first: L.first ? who(L.level, L.first) : null, attempt: L.attempt ? who(L.level, L.attempt) : null, result: L.result ? { who: L.result.c ? who(L.level, L.result.c) : null, ok: L.result.ok } : null,
         scores: F.r3ids.map((c) => ({ who: who(L.level, c), score: R.scores[c] || 0, buzzer: stationOf(c).some((x) => now - x.seen < 8000) })) });
-      if (host || L.phase === 'shown') v.word = shown(cur.id);
+      if (host || L.phase === 'shown') v.word = shown(now3.id);
+      if (L.phase === 'shown') v.spelt = L.spelt || '';
       if (s) { v.mine = F.r3ids.indexOf(s.who) > -1; v.me = s.who; }
     }
     return v;
@@ -300,7 +317,8 @@ module.exports = function (getDb, save, settle) {
     const st = () => Array.from(stations.values()).filter((x) => x.id === body.id)[0];
     const is = (kind) => mine && live.kind === kind;
     const person = () => { const c = String(body.c || ''); return people(level).some((p) => p.id === c) ? c : ''; };
-    const reveal = (id, good, c) => ({ text: (word(id) || { word: '' }).word, ok: good, who: who(level, c) });
+    cur(); const spelt = spell.text;   /* what the typist has for the word about to be marked */
+    const reveal = (id, good, c) => ({ text: (word(id) || { word: '' }).word, ok: good, who: who(level, c), spelt });
     switch (a) {
       case 'station-accept': { const s = st(); if (!s) return 'That buzzer is no longer connected.'; s.ok = true; keepStations(); return save(), null; }
       case 'station-remove': { for (const [t, s] of stations) if (s.id === body.id) stations.delete(t); keepStations(); return save(), null; }
@@ -435,7 +453,7 @@ module.exports = function (getDb, save, settle) {
       case 'r3-replace': { if (!is('r3') || live.phase === 'shown') return 'There is no word to replace.'; const id = spare(level); if (!id) return NO_SPARE; F.r3.words[F.r3.i].id = id; startWord(level); return save(), null; }
       case 'r3-mark': {
         if (!is('r3') || (live.phase !== 'buzzed' && live.phase !== 'pass')) return 'Nobody has buzzed yet.';
-        const c = live.attempt;
+        const c = live.attempt; live.spelt = spelt;
         if (ok) { F.r3.scores[c] = (F.r3.scores[c] || 0) + 1; live.result = { c, ok: true }; live.phase = 'shown'; }
         else if (live.phase === 'buzzed') { live.phase = 'pass'; live.attempt = other(F, c); }
         else { live.result = { c: null, ok: false }; live.phase = 'shown'; }
@@ -444,8 +462,8 @@ module.exports = function (getDb, save, settle) {
       case 'r3-none': if (!is('r3') || (live.phase !== 'armed' && live.phase !== 'pass')) return 'The buzzers are not on.'; live.result = { c: null, ok: false }; live.phase = 'shown'; return null;
       case 'r3-next': {
         if (!is('r3') || live.phase !== 'shown') return 'Finish this word first.';
-        const R = F.r3, cur = R.words[R.i];
-        R.log.push({ id: cur.id, theme: cur.theme, first: live.first, won: live.result.c }); R.i += 1;
+        const R = F.r3, was = R.words[R.i];
+        R.log.push({ id: was.id, theme: was.theme, first: live.first, won: live.result.c }); R.i += 1;
         if (R.i >= R.words.length) {
           const rows = r3Rank(S);
           if (rows.length > 1 && rows[0].score === rows[1].score) { const id = spare(level); if (!id) { R.i -= 1; R.log.pop(); return NO_SPARE; } R.words.push({ id, theme: 'Tie-break' }); }
@@ -509,7 +527,10 @@ module.exports = function (getDb, save, settle) {
     const ok = h.checkCode(req, body.code); if (!ok) return refuse(ok), true;
     const level = levelOf(body.level); active = level;
     if (p === '/api/bee/host') {
-      const a = String(body.action || ''), err = act(level, a, body);
+      const a = String(body.action || '');
+      /* the typist's letters for the word being spelt; letters for an earlier word are dropped */
+      if (a === 'letters') { cur(); if (live && live.level === level && spell.key && Number(body.wk) === spell.seq) spell.text = String(body.text || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 45); return send(res, 200, { ok: true, wk: spell.seq }), true; }
+      const err = act(level, a, body);
       if (err) return send(res, 400, Object.assign(hostView(level), { error: err })), true;
       if (['publish', 'reset', 'final-setup', 'round-close', 'r2-save', 'r3-next'].indexOf(a) > -1) await settle(save());
       return send(res, 200, hostView(level)), true;

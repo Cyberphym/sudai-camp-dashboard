@@ -50,7 +50,14 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
         hv = await host('pre-pick', { num });
         const text = hv.live.word.text, sc = await screen();
         if (!bank.some((x) => x.word === text && x.stage === 'Preliminary') || sc.raw.indexOf('"' + text + '"') > -1 || sc.d.live.num !== num) hidden = false;
+        if (w === 2 && i === 0) {
+          const wk = (await screen()).d.live.wk;
+          await host('letters', { text: 'adv-en t', wk }); await host('letters', { text: 'ZZZ', wk: wk - 1 });
+          const sc2 = (await screen()).d.live;
+          check('the typist’s letters show on the audience screen, and letters for an earlier word are dropped', sc2.letters === 'ADVENT' && sc2.spell === true && (await call('POST', '/api/bee/host', { code: 'nope', level: 'Junior', action: 'letters', text: 'A', wk })).status === 403);
+        }
         hv = await host('pre-mark', { ok: w < target[i] }); num += 1;
+        if (w === 2 && i === 0) check('the letters go with the marked word', hv.last.word.spelt === 'ADVENT' && !(await screen()).d.live);
         if (w === 0 && i === 0) check('once marked, the word is shown to the audience', (await screen()).d.live.last.text === text);
       }
     }

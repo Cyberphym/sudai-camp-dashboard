@@ -2,6 +2,8 @@
    #/bee on the dashboard       the word master's console (officers): call contestants, see each word, mark it
    /live#/bee                   a finalist's buzzer for round 3: shows a code until the word master accepts it
    /live#/bee/screen            the audience screen for the projector (also #/bee/screen on the dashboard)
+   #/bee/typist on the dashboard a second officer types the letters as the contestant spells (the browser's speech
+                                recognition can help, in Chrome); the audience screen shows them. They never decide a mark.
    A word is only sent to the console. The audience screen and the buzzers get it after it has been marked.
    Uses the quiz competition's styles (.qz-…) with a few of its own (.bee-…). ES5 on purpose, like camp.js. */
 (function () {
@@ -13,7 +15,7 @@
   var TKEY = 'sudai-bee-station', LKEY = 'sudai-bee-level';
   var read = function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   var keep = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-  var st = { v: null, at: 0, route: '', poll: null, tick: null, sig: '', busy: false, fetching: false, level: read(LKEY) === 'Senior' ? 'Senior' : 'Junior', tab: 'run', who: '', csv: '', preview: null, armKey: '', armAt: 0, buzzed: '' };
+  var st = { v: null, at: 0, route: '', poll: null, tick: null, sig: '', busy: false, fetching: false, level: read(LKEY) === 'Senior' ? 'Senior' : 'Junior', tab: 'run', who: '', csv: '', preview: null, armKey: '', armAt: 0, buzzed: '', twk: -1, text: '', sending: false, dirty: false };
   var token = read(TKEY);
 
   /* ---------------------------------------------------------------- talking to the server */
@@ -22,7 +24,7 @@
   function post(path, body) { return fetch('api/bee/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(json); }
   function get() {
     if (st.route === 'console') return fetch('api/bee/host?level=' + st.level, { cache: 'no-store', headers: codeHeader() }).then(json);
-    if (st.route === 'screen') return fetch('api/bee/screen', { cache: 'no-store' }).then(json);
+    if (st.route === 'screen' || st.route === 'typist') return fetch('api/bee/screen', { cache: 'no-store' }).then(json);
     if (!token) return post('station/hello', {});
     return fetch('api/bee/station?t=' + encodeURIComponent(token), { cache: 'no-store' }).then(json).then(function (v) { return v.gone ? post('station/hello', {}) : v; });
   }
@@ -43,8 +45,8 @@
     st.sig = sig; draw();
   }
   function poll() { if (document.hidden || !st.route || st.fetching) return; st.fetching = true; var r = st.route; get().then(function (v) { st.fetching = false; if (st.route === r) take(v); }, function (e) { st.fetching = false; if (e && e.status === 403) { stop(); toast(e.error || 'Sign in again'); } }); }
-  function start(route) { if (st.route !== route) { stop(); st.v = null; } st.route = route; if (!st.poll) { st.poll = setInterval(poll, route === 'station' ? 350 : 700); st.tick = setInterval(tickClock, 100); } poll(); }
-  function stop() { clearInterval(st.poll); clearInterval(st.tick); st.poll = st.tick = null; st.route = ''; st.sig = ''; }
+  function start(route) { if (st.route !== route) { stop(); st.v = null; } st.route = route; if (!st.poll) { st.poll = setInterval(poll, route === 'console' ? 700 : 350); st.tick = setInterval(tickClock, 100); } poll(); }
+  function stop() { micOff(); clearInterval(st.poll); clearInterval(st.tick); st.poll = st.tick = null; st.route = ''; st.sig = ''; }
   function host(action, extra) {
     if (st.busy) return Promise.resolve();
     var me = C.me(), body = { code: me && me.code, by: me && me.name, level: st.level, action: action }, k;
@@ -73,7 +75,9 @@
   var person = function (p) { return p ? esc(p.name) + (p.zone ? ' <small class="bee-zone">' + esc(p.zone) + '</small>' : '') : ''; };
   var plain = function (p) { return p ? p.name + (p.zone ? ' (' + p.zone + ')' : '') : ''; };
   var marks = function (list, of) { var h = '', i; for (i = 0; i < of; i++) h += '<span class="bee-mark ' + (i < list.length ? (list[i] ? 'is-ok' : 'is-no') : '') + '">' + (i < list.length ? (list[i] ? '✓' : '✗') : i + 1) + '</span>'; return '<div class="bee-marks">' + h + '</div>'; };
-  var lastWord = function (w) { return w ? '<p class="qz-verdict ' + (w.ok ? 'is-ok' : 'is-no') + '">' + esc(w.text) + ' · ' + (w.ok ? 'correct' : 'wrong') + '</p>' : ''; };
+  var lastWord = function (w) { return w ? '<p class="qz-verdict ' + (w.ok ? 'is-ok' : 'is-no') + '">' + esc(w.text) + ' · ' + (w.ok ? 'correct' : 'wrong') + (!w.ok && w.spelt ? ' · spelt ' + esc(w.spelt) : '') + '</p>' : ''; };
+  /* the letters the typist has for the word being spelt */
+  var tiles = function (t) { return t ? '<div class="bee-letters">' + t.split('').map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : ''; };
   var STAGE = { prelim: 'Preliminary round', r1: 'Final · Round 1', r2: 'Final · Round 2 · Quick fire', r3: 'Final · Round 3 · Buzzers', done: 'Final result', published: 'Final result' };
   function rankList(rows, o) {
     o = o || {};
@@ -106,30 +110,102 @@
     }
     if (L.kind === 'pre') {
       h = head + '<div class="qz-runhead"><h2 class="qz-h">' + person(L.who) + '</h2>' + marks(L.marks, L.of) + '</div>';
-      return h + (L.phase === 'pick' ? '<p class="qz-note">Word ' + L.n + ' of ' + L.of + ': pick a number.</p>' + lastWord(L.last) + board(L, tap) : '<div class="qz-big"><p>Number</p><b>' + L.num + '</b><small>Word ' + L.n + ' of ' + L.of + '</small></div>');
+      return h + (L.phase === 'pick' ? '<p class="qz-note">Word ' + L.n + ' of ' + L.of + ': pick a number.</p>' + lastWord(L.last) + board(L, tap) : (L.letters ? '<p class="qz-note">Number ' + L.num + ' · word ' + L.n + ' of ' + L.of + '</p><div class="qz-big">' + tiles(L.letters) + '</div>' : '<div class="qz-big"><p>Number</p><b>' + L.num + '</b><small>Word ' + L.n + ' of ' + L.of + '</small></div>'));
     }
     if (L.kind === 'sd') {
-      return eyebrow(esc(v.level) + ' spelling bee · Tie-break') + '<h2 class="qz-h">' + person(L.who) + '</h2><p class="qz-note">One word each. It repeats until the contestants are apart.</p>' + lastWord(L.last) +
+      return eyebrow(esc(v.level) + ' spelling bee · Tie-break') + '<h2 class="qz-h">' + person(L.who) + '</h2><p class="qz-note">One word each. It repeats until the contestants are apart.</p>' + lastWord(L.last) + tiles(L.letters) +
         '<ul class="qz-sd">' + L.list.map(function (x) { return '<li class="' + (x.ok == null ? (x.who.id === L.who.id ? 'is-in' : '') : x.ok ? 'is-ok' : 'is-no') + '">' + esc(x.who.name) + '<small>' + (x.ok == null ? (x.who.id === L.who.id ? 'Spelling…' : '') : x.ok ? 'Correct' : 'Wrong') + '</small></li>'; }).join('') + '</ul>';
     }
     if (L.kind === 'r1') {
       h = head + '<div class="qz-runhead"><h2 class="qz-h">' + person(L.who) + '</h2>' + marks(L.marks, L.of) + '</div>';
-      return h + (L.phase === 'pick' ? '<p class="qz-note">Pick an envelope.</p>' + envelopes(L, tap) : '<div class="qz-big"><p>Envelope ' + esc(L.env) + '</p><b>' + Math.min(L.n, L.of) + '</b><small>Word ' + Math.min(L.n, L.of) + ' of ' + L.of + '</small>' + lastWord(L.last) + '</div>');
+      return h + (L.phase === 'pick' ? '<p class="qz-note">Pick an envelope.</p>' + envelopes(L, tap) : (L.letters ? '<p class="qz-note">Envelope ' + esc(L.env) + ' · word ' + Math.min(L.n, L.of) + ' of ' + L.of + '</p><div class="qz-big">' + tiles(L.letters) + '</div>' : '<div class="qz-big"><p>Envelope ' + esc(L.env) + '</p><b>' + Math.min(L.n, L.of) + '</b><small>Word ' + Math.min(L.n, L.of) + ' of ' + L.of + '</small>' + lastWord(L.last) + '</div>'));
     }
     if (L.kind === 'r2') {
       h = head + '<div class="qz-runhead"><h2 class="qz-h">' + person(L.who) + '</h2><div class="qz-score"><small>Correct</small><b>' + L.score + '</b></div></div>';
       if (L.phase === 'ready') return h + '<div class="qz-big"><p>Get ready</p><b>' + v.rules.r2 + '</b><small>seconds to spell as many words as possible</small></div>';
       if (L.phase === 'over') return h + '<div class="qz-big"><p>Time is up</p><b>' + L.score + '</b><small>' + (L.score === 1 ? 'word' : 'words') + ' spelt correctly</small>' + lastWord(L.last) + '</div>';
-      return h + clock(L) + '<div class="qz-big"><p>Word ' + L.n + '</p>' + lastWord(L.last) + '</div>';
+      return h + clock(L) + '<div class="qz-big"><p>Word ' + L.n + '</p>' + (L.letters ? tiles(L.letters) : lastWord(L.last)) + '</div>';
     }
     h = eyebrow(esc(v.level) + ' spelling bee · ' + STAGE.r3 + ' · Word ' + L.n + ' of ' + L.of) + '<p class="qz-note">Theme</p><h2 class="qz-h bee-theme">' + esc(L.theme) + '</h2>';
-    var mid = L.phase === 'ready' ? '<p>Listen for the word</p>' : L.phase === 'armed' ? '<p id="bee-on">Get ready…</p>' : L.phase === 'buzzed' ? '<p>' + esc(L.first.name) + ' buzzed first</p><small>Spelling…</small>' : L.phase === 'pass' ? '<p>Over to ' + esc(L.attempt.name) + '</p><small>' + esc(L.first ? L.first.name : '') + ' did not get it</small>'
-      : '<p>' + (L.result.ok ? 'Correct: a point for ' + esc(L.result.who.name) : 'No point') + '</p>' + (L.word ? '<b class="bee-reveal">' + esc(L.word.text) + '</b>' : '');
+    var mid = L.phase === 'ready' ? '<p>Listen for the word</p>' : L.phase === 'armed' ? '<p id="bee-on">Get ready…</p>' : L.phase === 'buzzed' ? '<p>' + esc(L.first.name) + ' buzzed first</p>' + (tiles(L.letters) || '<small>Spelling…</small>') : L.phase === 'pass' ? '<p>Over to ' + esc(L.attempt.name) + '</p>' + (tiles(L.letters) || '<small>' + esc(L.first ? L.first.name : '') + ' did not get it</small>')
+      : '<p>' + (L.result.ok ? 'Correct: a point for ' + esc(L.result.who.name) : 'No point') + '</p>' + (L.word ? '<b class="bee-reveal">' + esc(L.word.text) + '</b>' : '') + (!L.result.ok && L.spelt ? '<small>Spelt ' + esc(L.spelt) + '</small>' : '');
     return h + '<div class="qz-big">' + mid + '</div>' + duel(L);
   }
 
   /* ---------------------------------------------------------------- audience screen */
   function drawScreen(el, v) { el.innerHTML = '<div class="qz-stage" id="qz-stage">' + stage(v) + '</div>'; }
+
+  /* ---------------------------------------------------------------- the typist */
+  /* Speech recognition (Chrome): what it hears is turned into letters and added to the box, where the typist corrects it.
+     It hears letter names as words ("see" for C, "are" for R), and often a run of letters as one word. */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = { on: false, rec: null, base: '', lang: 'en-NG' };
+  var NAMES = { a: 'A', ay: 'A', eh: 'A', hey: 'A', b: 'B', be: 'B', bee: 'B', c: 'C', see: 'C', sea: 'C', d: 'D', dee: 'D', e: 'E', f: 'F', ef: 'F', eff: 'F', g: 'G', gee: 'G', h: 'H', aitch: 'H', age: 'H', i: 'I', eye: 'I', j: 'J', jay: 'J', k: 'K', kay: 'K',
+    l: 'L', el: 'L', ell: 'L', elle: 'L', m: 'M', em: 'M', n: 'N', en: 'N', and: 'N', o: 'O', oh: 'O', owe: 'O', p: 'P', pee: 'P', pea: 'P', q: 'Q', queue: 'Q', cue: 'Q', r: 'R', ar: 'R', are: 'R', s: 'S', es: 'S', ess: 'S', t: 'T', tee: 'T', tea: 'T',
+    u: 'U', you: 'U', v: 'V', vee: 'V', w: 'W', x: 'X', ex: 'X', y: 'Y', why: 'Y', z: 'Z', zed: 'Z', zee: 'Z' };
+  function toLetters(t) {
+    var out = '', dbl = false;
+    String(t).toLowerCase().replace(/double[ -]?(you|u)\b/g, ' w ').replace(/[^a-z]+/g, ' ').split(' ').forEach(function (w) {
+      if (!w || w === 'capital') return;
+      if (w === 'double') { dbl = true; return; }
+      var l = NAMES[w] || w.toUpperCase(); out += dbl ? l + l : l; dbl = false;
+    });
+    return out;
+  }
+  function push() {
+    if (st.sending) { st.dirty = true; return; }
+    var v = st.v, me = C.me(); if (!v || !v.live) return;
+    var done = function () { st.sending = false; if (st.dirty) { st.dirty = false; push(); } };
+    st.sending = true; post('host', { code: me && me.code, level: v.level, action: 'letters', text: st.text, wk: st.twk }).then(done, done);
+  }
+  var HINT = '<p class="bee-type__hint">The letters appear here, and on the audience screen, as you type.</p>';
+  function setText(t) {
+    st.text = String(t).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 45);
+    var inp = $('#bt-in'), pv = $('#bt-pv'); if (inp && inp.value !== st.text) inp.value = st.text;
+    if (pv) pv.innerHTML = tiles(st.text) || HINT;
+    push();
+  }
+  function micBtn() { var b = $('#bt-mic'); if (b) { b.textContent = mic.on ? 'Microphone assist is on: turn off' : 'Turn on microphone assist'; b.classList.toggle('btn--primary', mic.on); b.classList.toggle('btn--quiet', !mic.on); } }
+  function micListen() {
+    var r = new SR(); r.lang = mic.lang; r.continuous = true; r.interimResults = true; mic.rec = r; mic.base = st.text;
+    r.onresult = function (e) {
+      if (mic.rec !== r) return;
+      var fin = '', inter = '', i;
+      for (i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += ' ' + e.results[i][0].transcript; else inter += ' ' + e.results[i][0].transcript; }
+      if (!(st.v && st.v.live && st.v.live.spell)) return;   /* nobody is spelling: ignore the talking in between */
+      mic.base += toLetters(fin); setText(mic.base + toLetters(inter));
+    };
+    r.onerror = function (e) {
+      if (mic.rec !== r) return;
+      if (e.error === 'language-not-supported' && mic.lang !== 'en-GB') { mic.lang = 'en-GB'; return; }
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') { micOff(); toast(e.error === 'audio-capture' ? 'No microphone was found on this device.' : 'The microphone is blocked for this page. Allow it in the browser, then try again.'); }
+      else if (e.error === 'network') { micOff(); toast('Microphone assist needs the internet. Carry on typing.'); }
+    };
+    r.onend = function () { if (mic.on && mic.rec === r) { try { micListen(); } catch (x) { micOff(); } } };   /* the browser stops listening after a pause: start again */
+    r.start();
+  }
+  function micDrop() { var r = mic.rec; mic.rec = null; if (r) { try { r.abort(); } catch (e) {} } }
+  function micOff() { mic.on = false; micDrop(); micBtn(); }
+  /* after the typist edits the box, or a new word starts: forget what was half heard and listen afresh */
+  function micFresh() { if (!mic.on) return; micDrop(); try { micListen(); } catch (e) { micOff(); } }
+  function drawTypist(el, v) {
+    var L = v.live, wk = L ? L.wk : 0, on = !!(L && L.spell), inp = $('#bt-in', el);
+    if (!inp) {
+      el.innerHTML = '<section class="card"><div class="card__body"><div class="stack bee-type"><p class="bee-type__who" id="bt-who"></p>' +
+        '<input class="input bee-type__in" id="bt-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="45" aria-label="Letters as the contestant spells">' +
+        '<div class="bee-type__pv" id="bt-pv"></div><div class="bee-type__row"><button class="btn btn--quiet" id="bt-clear">Clear the letters</button>' + (SR ? '<button class="btn btn--quiet" id="bt-mic"></button>' : '') + '</div>' +
+        '<p class="qz-hint">Type each letter as the contestant says it. The audience screen shows the letters at once. They are for the audience only: the word master’s Correct or Wrong is the result. The box clears by itself for the next word.</p>' +
+        '<p class="qz-hint">' + (SR ? 'Microphone assist listens through this device and adds the letters it hears; correct them as you go. It needs the internet, sends the sound to the browser’s speech service, and mishears letters that sound alike (B, D, E, P, T; M, N), so keep watching the box.' : 'Microphone assist is not available in this browser. It works in Chrome.') + '</p></div></div></section>';
+      inp = $('#bt-in', el); st.twk = -1;
+      inp.addEventListener('input', function () { setText(inp.value); mic.base = st.text; micFresh(); });
+      $('#bt-clear', el).addEventListener('click', function () { setText(''); mic.base = ''; micFresh(); inp.focus(); });
+      var mb = $('#bt-mic', el); if (mb) mb.addEventListener('click', function () { if (mic.on) { micOff(); return; } mic.on = true; try { micListen(); } catch (e) { micOff(); toast('Could not start the microphone.'); } micBtn(); inp.focus(); });
+      micBtn();
+    }
+    if (st.twk !== wk) { st.twk = wk; st.text = ''; inp.value = ''; mic.base = ''; micFresh(); $('#bt-pv', el).innerHTML = HINT; }
+    var was = inp.disabled; inp.disabled = !on; if (on && was) inp.focus();
+    var name = L && (L.kind === 'r3' ? L.attempt : L.who);
+    $('#bt-who', el).innerHTML = on ? '<b>' + person(name) + '</b> is spelling' : L ? 'Wait for the next word' + (name ? ': ' + esc(name.name) : '') : 'No turn in progress. The box opens when a contestant has a word to spell.';
+  }
 
   /* ---------------------------------------------------------------- a finalist's buzzer */
   function buzz() {
@@ -224,6 +300,7 @@
     var base = liveBase();
     return '<section class="card qz-card"><div class="card__head"><h2>Links to open</h2></div><div class="card__body"><div class="stack">' +
       '<p><b>Buzzers:</b> on each of the two finalists’ phones open the link below. It shows a 4-character code; accept that code here and choose whose buzzer it is.</p><div class="qz-link"><input class="input" readonly value="' + esc(base + '#/bee') + '"><button class="btn btn--sm" data-copy="' + esc(base + '#/bee') + '">Copy</button></div>' +
+      '<p><b>Typist:</b> a second officer opens the dashboard on another device, signs in and goes to <a href="#/bee/typist"><u>the typist page</u></a> to type the letters as each contestant spells. The audience screen shows them.</p>' +
       '<p><b>Audience screen:</b> open this on the laptop connected to the projector. It never shows a word before it has been marked.</p><div class="qz-link"><input class="input" readonly value="' + esc(base + '#/bee/screen') + '"><button class="btn btn--sm" data-copy="' + esc(base + '#/bee/screen') + '">Copy</button></div></div></div></section>' +
       '<section class="card qz-card"><div class="card__head"><h2>Buzzers</h2><span class="tag tag--plain">' + v.stations.filter(function (s) { return s.ok; }).length + ' accepted</span></div>' +
       (v.stations.length ? '<div class="table-wrap"><table><thead><tr><th>Code</th><th>Status</th><th>Finalist</th><th></th></tr></thead><tbody>' + v.stations.map(function (s) {
@@ -293,14 +370,16 @@
 
   function draw() {
     var el = $('#bee'); if (!el || !st.v) return;
-    if (st.route === 'console') drawConsole(el, st.v); else if (st.route === 'screen') drawScreen(el, st.v); else if (st.route === 'station') drawStation(el, st.v);
+    if (st.route === 'console') drawConsole(el, st.v); else if (st.route === 'typist') drawTypist(el, st.v); else if (st.route === 'screen') drawScreen(el, st.v); else if (st.route === 'station') drawStation(el, st.v);
     tickClock();
   }
-  var routeOf = function (p) { if (p[0] !== 'bee') return ''; if (p[1] === 'screen') return 'screen'; if (C.PUBLIC || p[1] === 'buzzer') return 'station'; return C.canEdit() ? 'console' : ''; };
+  var routeOf = function (p) { if (p[0] !== 'bee') return ''; if (p[1] === 'screen') return 'screen'; if (p[1] === 'typist') return C.canEdit() ? 'typist' : ''; if (C.PUBLIC || p[1] === 'buzzer') return 'station'; return C.canEdit() ? 'console' : ''; };
   C.view.bee = function (sub) {
     var r = routeOf(['bee', sub]);
     if (r === 'screen' || r === 'station') return '<div class="qz qz--' + r + '" id="bee"><p class="gm-wait">Connecting…</p></div>';
-    return C.head('Competitions', 'Spelling bee', 'Run the Junior and Senior spelling bee: three words each in the preliminary round, then a final of envelopes, quick fire and buzzers for the top five.', '<a class="btn btn--quiet" href="live.html#/bee/screen" target="_blank" rel="noopener">Open the audience screen</a>') +
+    if (sub === 'typist') return C.head('Spelling bee', 'Typist', 'Type the letters as each contestant spells. They show on the audience screen.', '<a class="btn btn--quiet" href="#/bee">Back to the console</a>') +
+      (r ? '<div id="bee"><p class="gm-wait">Connecting…</p></div>' : '<section class="card"><div class="card__body"><p>Sign in to type the letters.</p><p style="margin-top:12px"><button class="btn btn--primary" data-signin>Sign in</button></p></div></section>');
+    return C.head('Competitions', 'Spelling bee', 'Run the Junior and Senior spelling bee: three words each in the preliminary round, then a final of envelopes, quick fire and buzzers for the top five.', '<a class="btn btn--quiet" href="#/bee/typist" target="_blank" rel="noopener">Open the typist page</a><a class="btn btn--quiet" href="live.html#/bee/screen" target="_blank" rel="noopener">Open the audience screen</a>') +
       (r ? '<div class="qz qz--console" id="bee"><p class="gm-wait">Loading…</p></div>' : '<section class="card"><div class="card__body"><p>Sign in to run the spelling bee.</p><p style="margin-top:12px"><button class="btn btn--primary" data-signin>Sign in to run the spelling bee</button></p></div></section>');
   };
   /* called by camp.js after every page is drawn, after the quiz's own bind (which clears is-quiz on other pages) */
