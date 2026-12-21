@@ -287,7 +287,7 @@
     var r = routeOf(['quiz', sub]);
     if (r === 'screen' || r === 'station') return '<div class="qz qz--' + r + '" id="qz"><p class="gm-wait">Connecting…</p></div>';
     return C.head('Competitions', 'Quiz competition', 'Run the Junior and Senior quiz: a timed preliminary run for every zone, then a final for the top five on their own stations.', '<a class="btn btn--quiet" href="live.html#/quiz/screen" target="_blank" rel="noopener">Open the audience screen</a>') +
-      (r ? '<div class="qz qz--console" id="qz"><p class="gm-wait">Loading…</p></div>' : '<section class="card"><div class="card__body"><p>Sign in to run the quiz.</p><p style="margin-top:12px"><button class="btn btn--primary" data-signin>Sign in to run the quiz</button></p></div></section>');
+      (r ? '<div class="qz qz--console" id="qz"><p class="gm-wait">Loading…</p></div>' : C.me() ? '<section class="card"><div class="card__body"><p>Your account does not include the quiz competition. Ask an admin to add it.</p></div></section>' : '<section class="card"><div class="card__body"><p>Sign in to run the quiz.</p><p style="margin-top:12px"><button class="btn btn--primary" data-signin>Sign in to run the quiz</button></p></div></section>');
   };
   /* called by camp.js after every page is drawn */
   window.CAMP_QUIZ = {

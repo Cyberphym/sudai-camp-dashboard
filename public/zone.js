@@ -157,9 +157,11 @@
   }
   C.view.submissions = function () {
     var db = C.db();
+    if (!C.canEdit() && C.me()) return C.head('Zone submissions', 'Representatives put forward by zones', 'Your account does not include Zone submissions. Ask an admin to add it.', '');
     if (!C.canEdit()) return C.head('Zone submissions', 'Representatives put forward by zones', 'Zone coordinators put forward their representatives on the zone page. Only signed-in officers can see and check them.', '<button class="btn btn--primary" data-signin>Sign in to check</button>');
     var all = db.nominations || [], count = function (s) { return all.filter(function (n) { return n.status === s; }).length; };
-    var tabs = [['pending', 'Awaiting check', count('pending')], ['accepted', 'Accepted', count('accepted')], ['rejected', 'Not accepted', count('rejected')], ['codes', 'Zone codes', null]];
+    var tabs = [['pending', 'Awaiting check', count('pending')], ['accepted', 'Accepted', count('accepted')], ['rejected', 'Not accepted', count('rejected')]].concat(C.can('admin') ? [['codes', 'Zone codes', null]] : []);
+    if (ss.tab === 'codes' && !C.can('admin')) ss.tab = 'pending';   /* the zones' codes are for admins */
     var top = C.head('Zone submissions', 'Representatives put forward by zones', 'Zone coordinators put forward their representatives on the zone page, with their zone’s code. Check each name against the camp registration (registered and paid) before accepting it: an accepted name joins the competition.',
       '<label class="switch"><input type="checkbox" id="zn-openall"' + (db.settings.zoneClosed ? '' : ' checked') + '><i></i><span>Zones can put forward names</span></label>') +
       '<div class="tabs">' + tabs.map(function (t) { return '<button class="tab' + (ss.tab === t[0] ? ' is-active' : '') + '" data-ztab="' + t[0] + '">' + t[1] + (t[2] != null ? ' (' + t[2] + ')' : '') + '</button>'; }).join('') + '</div>';

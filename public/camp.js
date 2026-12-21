@@ -17,6 +17,7 @@
     home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z', cal: 'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10z',
     people: 'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.330 0-7 1.170-7 3.500V19h14v-2.500C15 14.170 10.330 13 8 13zm8 0c-.290 0-.620.020-.970.050A4.200 4.200 0 0 1 17 16.500V19h6v-2.500c0-2.330-4.670-3.500-7-3.500z',
     star: 'M12 17.270L18.180 21l-1.640-7.030L22 9.240l-7.190-.610L12 2 9.190 8.630 2 9.240l5.460 4.730L5.820 21z', chart: 'M5 9.200h3V19H5V9.200zM10.600 5h2.800v14h-2.800V5zm5.600 8H19v6h-2.800v-6z',
+    key: 'M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z',
     cog: 'M19.140 12.940a7.070 7.070 0 0 0 0-1.880l2.030-1.580a.500.500 0 0 0 .120-.610l-1.920-3.320a.500.500 0 0 0-.590-.220l-2.390.960a7 7 0 0 0-1.620-.940l-.360-2.540A.490.490 0 0 0 13.920 2h-3.840a.490.490 0 0 0-.480.410l-.360 2.540a7 7 0 0 0-1.620.940l-2.390-.960a.490.490 0 0 0-.590.220L2.720 8.470a.480.480 0 0 0 .120.610l2.030 1.580a7.070 7.070 0 0 0 0 1.880l-2.030 1.580a.500.500 0 0 0-.120.610l1.920 3.320c.120.220.370.290.590.220l2.390-.960c.500.380 1.030.700 1.620.940l.360 2.540c.050.240.240.410.480.410h3.840c.240 0 .440-.170.470-.410l.360-2.540a7 7 0 0 0 1.620-.940l2.390.960c.220.080.470 0 .590-.220l1.920-3.320a.480.480 0 0 0-.120-.610l-2.010-1.580zM12 15.600A3.600 3.600 0 1 1 12 8.400a3.600 3.600 0 0 1 0 7.200z',
     plus: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z', search: 'M9.500 3a6.500 6.500 0 0 1 4.940 10.730l.270.270h.790l5 5-1.500 1.500-5-5v-.790l-.270-.270A6.500 6.500 0 1 1 9.500 3zm0 2a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z',
     menu: 'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z', inbox: 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 12h-4a3 3 0 0 1-6 0H5V5h14v10z',
@@ -97,9 +98,11 @@
   var codeHeader = function () { return me && me.code ? { 'X-Camp-Code': encodeURIComponent(me.code) } : {}; };
   /* the server answered without the officer's data: the stored code is no longer accepted (it was changed) */
   function checkAccess(d) {
+    /* the server says which account this is with every full copy, so a change an admin makes reaches the device */
+    if (me && d.access === 'full' && d.me) { if (!d.me.main) me.name = d.me.name; me.user = d.me.user; me.role = d.me.role; me.areas = d.me.areas; saveMe(); }
     if (!me || !me.code || d.access !== 'public' || d.locked) return;
     me = null; try { localStorage.removeItem(MEKEY); } catch (e) {}
-    toast('Your access code is no longer accepted. Sign in again.');
+    toast('Your sign-in is no longer accepted. Sign in again.');
   }
   var store = {
     init: function () {
@@ -112,7 +115,10 @@
       if (mode === 'local') { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} return Promise.resolve(true); }
       return fetch('api/op', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: me && me.code, by: me && me.name, ops: ops, note: note }) })
         .then(function (r) {
-          if (r.status === 403) { me = null; localStorage.removeItem(MEKEY); toast('Your access code was not accepted. Sign in again.'); return store.refresh(true).then(function () { return false; }); }
+          if (r.status === 403) return r.json().catch(function () { return {}; }).then(function (d) {
+            /* denied: signed in, but the account does not include this section; otherwise the sign-in itself was refused */
+            if (d.denied) toast(d.error); else { me = null; localStorage.removeItem(MEKEY); toast('Your sign-in was not accepted. Sign in again.'); }
+            return store.refresh(true).then(function () { return false; }); });
           /* any other refusal (for example too many wrong codes): show why and reload the server's copy, which drops the unsaved change */
           if (!r.ok) return r.json().catch(function () { return {}; }).then(function (d) { toast(d.error || 'The change was not saved. Try again.'); return store.refresh(true).then(function () { return false; }); });
           return r.json().then(function (d) { db = d; return true; });
@@ -131,7 +137,13 @@
   var pending = false;
 
   var PUBLIC = !!window.CAMP_PUBLIC;   /* live.html: the read-only page shared with everyone */
-  var canEdit = function () { return !!me && !PUBLIC; };
+  /* Accounts: an admin can change everything; an officer only the sections ticked for their account (the server
+     checks this too). can('zones') asks about one section; canEdit() asks about the section of the page being shown. */
+  var SECTIONS = [['schedule', 'Schedule'], ['participants', 'Participants'], ['competitions', 'Competitions'], ['zones', 'Zone submissions'], ['quiz', 'Quiz competition'], ['bee', 'Spelling bee'], ['games', 'Virtual games']];
+  var AREA = { overview: 'schedule', schedule: 'schedule', participants: 'participants', competitions: 'competitions', competition: 'competitions', leaderboard: 'competitions', submissions: 'zones', quiz: 'quiz', bee: 'bee', games: 'games', settings: 'admin', accounts: 'admin' };
+  var can = function (area) { return !!me && !PUBLIC && (mode !== 'server' || me.role === 'admin' || (area !== 'admin' && (me.areas || []).indexOf(area) > -1)); };
+  var canEdit = function (area) { return can(area || AREA[(location.hash.replace(/^#\/?/, '') || 'overview').split('/')[0]] || 'admin'); };
+  var saveMe = function () { try { localStorage.setItem(MEKEY, JSON.stringify(me)); } catch (e) {} };
   var byId = function (c, id) { return db[c].filter(function (r) { return r.id === id; })[0]; };
   var say = function (ops, note) { return store.commit(ops, note).then(function (ok) { render(); return ok; }); };
 
@@ -188,7 +200,7 @@
       '<nav class="pub__nav" aria-label="Sections">' + PUBNAV.map(function (m) { var on = hash.indexOf(m[0]) === 0 || (m[0] === '#/competitions' && hash.indexOf('#/competition/') === 0); return '<a class="' + (on ? 'is-active' : '') + '" href="' + m[0] + '">' + m[1] + '</a>'; }).join('') + '</nav>' +
       '<main class="page view-in" id="page">' + inner + '</main><footer class="pub__foot">Updates on its own every few seconds. ' + esc(db.settings.venue || '') + '</footer></div>';
     return '<div class="shell"><aside class="side" id="side"><div class="side__brand"><img src="assets/img/logo-white.svg" alt="SUDAI Youth-wing"><span>Camp</span></div>' +
-      '<nav class="side__nav" aria-label="Dashboard"><p class="side__group">' + esc(db.settings.campName) + '</p>' + MENU.map(function (m) { var on = hash.indexOf(m[0]) === 0 || (m[0] === '#/competitions' && hash.indexOf('#/competition/') === 0); return '<a class="side__link' + (on ? ' is-active' : '') + '" href="' + m[0] + '">' + icon(m[2]) + '<span>' + m[1] + '</span></a>'; }).join('') + '</nav>' +
+      '<nav class="side__nav" aria-label="Dashboard"><p class="side__group">' + esc(db.settings.campName) + '</p>' + MENU.concat(mode === 'server' && can('admin') ? [['#/accounts', 'Accounts', 'key']] : []).map(function (m) { var on = hash.indexOf(m[0]) === 0 || (m[0] === '#/competitions' && hash.indexOf('#/competition/') === 0); return '<a class="side__link' + (on ? ' is-active' : '') + '" href="' + m[0] + '">' + icon(m[2]) + '<span>' + m[1] + '</span></a>'; }).join('') + '</nav>' +
       '<div class="side__foot">' + (me ? 'Signed in as <a href="#/settings">' + esc(me.name) + '</a> · <a href="#" id="signout">Sign out</a>' : 'Viewing only · <a href="#" data-signin>Sign in to edit</a>') + '<br>' + (mode === 'server' ? 'Shared camp data' : 'Saved on this device only') + ' · <a href="live.html" target="_blank" rel="noopener">Public page</a></div></aside>' +
       '<div class="main"><header class="top"><button class="top__burger" id="burger" aria-label="Menu">' + icon('menu') + '</button><p class="top__crumb">' + crumb + '</p><div class="top__right">' +
       (mode === 'server' ? '<span id="net" class="tag tag--' + (online ? 'good' : 'bad') + '">' + (online ? 'Live' : 'Offline') + '</span>' : '<span class="tag tag--warn">This device only</span>') +
@@ -213,18 +225,21 @@
   var txt = function (id, value, type, ph) { return '<input class="input" id="' + id + '" type="' + (type || 'text') + '" value="' + esc(value == null ? '' : value) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>'; };
   var TONE = { Held: 'good', Completed: 'good', 'In progress': 'info', 'Not held': 'bad', Rescheduled: 'warn', Upcoming: 'plain' };
   var tag = function (s) { return '<span class="tag tag--' + (TONE[s] || 'plain') + '">' + esc(s) + '</span>'; };
-  var need = function () { if (canEdit()) return true; signIn(); return false; };
+  var need = function () { if (canEdit()) return true; if (me && !PUBLIC) toast('Your account does not include this section. Ask an admin to add it.'); else signIn(); return false; };
 
   function signIn(then) {
-    var m = modal('Sign in to edit', '<p>Anyone can view the dashboard. To add or change records, enter your name' + (mode === 'server' ? ' and the camp access code.' : '.') + '</p><div class="stack">' + fg('Your name', txt('si-name', me ? me.name : '', 'text', 'e.g. Bro. Hassan (Director of Studies)')) + (mode === 'server' ? fg('Access code', txt('si-code', '', 'password')) : '') + '</div>',
+    var srv = mode === 'server';
+    var m = modal('Sign in to edit', '<p>Anyone can view the dashboard. To add or change records, ' + (srv ? 'sign in with your username and password. An admin creates your account.' : 'enter your name.') + '</p><div class="stack">' + (srv ? fg('Username', txt('si-name', me && me.user ? me.user : '', 'text')) + fg('Password', txt('si-code', '', 'password')) : fg('Your name', txt('si-name', me ? me.name : '', 'text', 'e.g. Bro. Hassan (Director of Studies)'))) + '</div>',
       '<button class="btn btn--quiet" data-close>Cancel</button><button class="btn btn--primary" id="si-go">Sign in</button>');
     var go = function () {
-      var name = $('#si-name', m.root).value.trim(), code = mode === 'server' ? $('#si-code', m.root).value.trim() : '';
+      var name = $('#si-name', m.root).value.trim(), pw = srv ? $('#si-code', m.root).value.trim() : '';
       if (name.length < 2) { $('#si-name', m.root).classList.add('is-invalid'); return; }
+      /* what the device sends with every request: the main admin's access code, or "username:password" */
+      var code = srv ? (name.toLowerCase() === 'admin' ? pw : name.toLowerCase() + ':' + pw) : '';
       /* reload from the server first, so the officer has the phone and registration numbers before editing anyone */
-      var done = function () { me = { name: name, code: code }; try { localStorage.setItem(MEKEY, JSON.stringify(me)); } catch (e) {} m.close(); toast('Signed in as ' + name); store.refresh(true).then(function () { render(); if (then) then(); }); };
-      if (mode !== 'server') return done();
-      fetch('api/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) }).then(function (r) { return r.json(); }).then(function (d) { if (d.ok) done(); else { $('#si-code', m.root).classList.add('is-invalid'); toast(d.error || 'That access code is not right'); } }).catch(function () { toast('Could not reach the camp server'); });
+      var done = function (who) { me = who ? { name: who.name, code: code, user: who.user, role: who.role, areas: who.areas } : { name: name, code: code }; saveMe(); m.close(); toast('Signed in as ' + me.name); store.refresh(true).then(function () { render(); if (then) then(); }); };
+      if (!srv) return done();
+      fetch('api/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) }).then(function (r) { return r.json(); }).then(function (d) { if (d.ok) done(d.me); else { $('#si-code', m.root).classList.add('is-invalid'); toast(d.error || 'That username or password is not right'); } }).catch(function () { toast('Could not reach the camp server'); });
     };
     $('#si-go', m.root).addEventListener('click', go);
     m.root.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
@@ -257,7 +272,7 @@
     var stat = function (href, label, num, sub, dark) { return '<a class="stat' + (dark ? ' stat--dark' : '') + '" href="' + href + '"><p class="stat__label">' + label + '</p><p class="stat__num">' + num + '</p><p class="stat__sub">' + sub + '</p></a>'; };
     var zs = standings('zone').slice(0, 8);
     var results = db.competitions.filter(function (c) { return c.status === 'Completed'; }).slice(-4).reverse().map(function (c) { var top = ranked(c).filter(function (e) { return e._pos && e._pos <= 3; }), zn = function (e) { return c.entrant === 'zone' ? '' : ' (' + esc(entrantZone(c, e)) + ')'; }; return '<li><div class="rowlist__main"><a class="rowlist__title" href="#/competition/' + c.id + '">' + esc(compLabel(c)) + '</a><span class="rowlist__meta">' + top.map(function (e) { return MEDAL[e._pos] + ': ' + esc(entrantName(c, e)) + zn(e); }).join(' · ') + '</span></div>' + tag('Completed') + '</li>'; }).join('');
-    return head(esc(db.settings.theme || 'Camp dashboard'), esc(db.settings.campName), esc(db.settings.venue || ''), canEdit() ? '<a class="btn btn--primary" href="#/participants">' + icon('plus') + 'Add participants</a>' : '') +
+    return head(esc(db.settings.theme || 'Camp dashboard'), esc(db.settings.campName), esc(db.settings.venue || ''), can('participants') ? '<a class="btn btn--primary" href="#/participants">' + icon('plus') + 'Add participants</a>' : '') +
       '<div class="grid grid--stats">' + stat('#/participants', 'Participants', ps.length, Object.keys(zonesIn).length + ' zones represented', 1) + stat('#/competitions', 'Competitions', done + ' of ' + db.competitions.length, 'completed') + stat('#/schedule', 'Sessions logged', held, 'marked as held') + stat('#/leaderboard', 'Leading zone', zs[0] ? esc(zs[0].key) : '—', zs[0] ? zs[0].p + ' point' + (zs[0].p === 1 ? '' : 's') + ': ' + zs[0].g + ' gold, ' + zs[0].s + ' silver, ' + zs[0].b + ' bronze' : 'No results yet') + '</div>' +
       '<div class="grid grid--2"><div class="grid"><section class="card"><div class="card__head"><h2>' + (day.date === today() ? 'Now and next' : 'Starts ' + esc(day.label)) + '</h2><a class="link" href="#/schedule/' + day.date + '">Full day</a></div><ul class="rowlist">' + (focus.map(sessionRow).join('') || '<li><div class="rowlist__main"><span class="rowlist__meta">Nothing more scheduled today.</span></div></li>') + '</ul></section>' +
       '<section class="card"><div class="card__head"><h2>Latest results</h2><a class="link" href="#/competitions">All competitions</a></div>' + (results ? '<ul class="rowlist">' + results + '</ul>' : '<div class="empty"><b>No results yet</b>Results appear here when a competition is marked as completed.</div>') + '</section></div>' +
@@ -274,7 +289,7 @@
       '<section class="card"><ul class="rowlist rowlist--click">' + (shown.map(sessionRow).join('') || '<li><div class="rowlist__main"><span class="rowlist__meta">Nothing scheduled.</span></div></li>') + '</ul></section>';
   };
   function sessionModal(s, isNew) {
-    var l = logOf(s.id) || {}, ed = canEdit(), c = s.competition && byId('competitions', s.competition);
+    var l = logOf(s.id) || {}, ed = can('schedule'), c = s.competition && byId('competitions', s.competition);
     var body = '<div class="form-grid">' +
       (ed ? fg('Title', txt('s-title', s.title), true) + fg('Day', sel('s-date', db.days.map(function (d) { return [d.date, d.label]; }), s.date)) + fg('Type', sel('s-kind', KINDS, s.kind)) + fg('Starts', txt('s-start', s.start, 'time')) + fg('Ends', txt('s-end', s.end, 'time')) + fg('Facilitator or speaker', txt('s-fac', s.facilitator), true)
         : '<div class="fg fg--wide"><p><b>' + esc(dayOf(s.date).label) + ', ' + t12(s.start) + ' to ' + t12(s.end) + '</b>' + (s.facilitator ? '<br>' + esc(s.facilitator) : '') + '</p></div>') +
@@ -628,7 +643,7 @@
     return head('Settings', 'Camp settings', mode === 'server' ? 'This dashboard is shared: everyone connected to the camp server sees the same data.' : 'No camp server found, so data is kept in this browser only. Start server.js on the camp laptop to share it across devices.', ed ? '<button class="btn btn--primary" id="set-save">Save settings</button>' : '') +
       '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><section class="card"><div class="card__head"><h2>Camp</h2></div><div class="card__body"><div class="stack">' + fg('Camp name', txt('set-name', s.campName)) + fg('Theme', txt('set-theme', s.theme)) + fg('Venue', txt('set-venue', s.venue)) + '</div></div></section>' +
       '<section class="card"><div class="card__head"><h2>Medals and categories</h2></div><div class="card__body"><div class="stack">' + '<p>Every competition awards a gold, silver and bronze to the zones placed 1st, 2nd and 3rd. ' + RANK_RULE + '.</p>' + fg('Classes', '<textarea class="input" id="set-classes" style="min-height:150px">' + esc((s.classes || []).join('\n')) + '</textarea>', false, 'One per line.') + fg('Participant categories', '<textarea class="input" id="set-cats" style="min-height:110px">' + esc(s.categories.join('\n')) + '</textarea>', false, 'One per line.') + '</div></div></section>' +
-      '<section class="card"><div class="card__head"><h2>Officer</h2></div><div class="card__body"><div class="stack">' + (me ? '<p>Signed in as <b>' + esc(me.name) + '</b>. Your name is recorded on every log and change you make.</p><button class="btn" id="set-out">Sign out</button>' : '<p>You are viewing only.</p><button class="btn btn--primary" data-signin>Sign in to edit</button>') + '</div></div></section>' +
+      '<section class="card"><div class="card__head"><h2>Officer</h2></div><div class="card__body"><div class="stack">' + (me ? '<p>Signed in as <b>' + esc(me.name) + '</b>' + (mode === 'server' ? ' (' + (me.role === 'admin' ? 'admin' : 'officer') + ')' : '') + '. Your name is recorded on every log and change you make.</p>' + (mode === 'server' && me.role !== 'admin' ? '<p>You can change: ' + (SECTIONS.filter(function (x) { return can(x[0]); }).map(function (x) { return esc(x[1]); }).join(', ') || 'nothing yet. Ask an admin to add your sections') + '.</p>' : '') + '<div>' + (mode === 'server' && me.user && me.user !== 'admin' ? '<button class="btn" id="set-pw">Change my password</button> ' : '') + '<button class="btn" id="set-out">Sign out</button></div>' : '<p>You are viewing only.</p><button class="btn btn--primary" data-signin>Sign in to edit</button>') + '</div></div></section>' +
       '<section class="card"><div class="card__head"><h2>Public page</h2></div><div class="card__body"><div class="stack"><p>A read-only page for everyone to follow the medal table, results and schedule. It updates on its own and has no sign-in.</p>' + fg('Link to share', '<input class="input" id="pub-link" readonly value="' + esc(location.protocol === 'file:' ? 'live.html' : location.origin + location.pathname.replace(/[^/]*$/, '') + 'live.html') + '">', false, mode === 'server' ? (/^(localhost|127\.)/.test(location.hostname) ? 'This is the camp laptop’s own address. For other people, share the “On other devices” address shown in the server window, with /live on the end.' : 'Works for anyone who can reach this address: people on the camp Wi-Fi, or everyone if the dashboard is hosted online.') : 'Start the camp server to get a link other devices can open.') + '<div><button class="btn" id="pub-copy">Copy link</button> <a class="btn btn--quiet" href="live.html" target="_blank" rel="noopener">Open public page</a></div></div></div></section>' +
       (ed && db.participants.length ? '<section class="card"><div class="card__head"><h2>Participants</h2></div><div class="card__body"><div class="stack"><p>Clear the participant list, for example to remove test data before importing this year’s registrations. The schedule, competitions and logs stay.</p><button class="btn btn--quiet" id="p-clear">Remove all ' + db.participants.length + ' participants</button></div></div></section>' : '') +
       '<section class="card"><div class="card__head"><h2>Backup</h2></div><div class="card__body"><div class="stack"><p>Download a full copy of the camp data at the end of each day.' + (mode === 'server' ? ' The server also keeps one copy per day in its “backups” folder.' : '') + '</p><button class="btn" id="bk-down">Download backup</button>' + (ed ? '<label class="btn btn--quiet" style="cursor:pointer">Restore from a backup file<input type="file" id="bk-up" accept=".json,application/json" hidden></label>' + (mode === 'local' ? '<button class="btn btn--quiet" id="bk-reset">Clear everything on this device</button>' : '') : '') + '</div></div></section></div>';
@@ -639,7 +654,7 @@
     var hash = location.hash.replace(/^#\/?/, '') || (PUBLIC ? 'leaderboard' : 'overview'), p = hash.split('/'), inner, crumb;
     if (PUBLIC && ['leaderboard', 'competitions', 'competition', 'schedule', 'play', 'zone', 'quiz', 'bee', 'there'].indexOf(p[0]) < 0) { p = ['leaderboard']; hash = 'leaderboard'; }
     if (p[0] === 'competition') { inner = view.competition(p[1]); crumb = 'Competitions / <b>Results</b>'; }
-    else if (view[p[0]]) { inner = view[p[0]](p[1]); crumb = '<b>' + ({ overview: 'Overview', schedule: 'Schedule', participants: 'Participants', competitions: 'Competitions', leaderboard: 'Leaderboard', settings: 'Settings', games: 'Virtual games', play: 'Play a game', zone: 'Zone representatives', submissions: 'Zone submissions', quiz: 'Quiz competition', bee: 'Spelling bee', there: 'I will be there' }[p[0]]) + '</b>'; }
+    else if (view[p[0]]) { inner = view[p[0]](p[1]); crumb = '<b>' + ({ overview: 'Overview', schedule: 'Schedule', participants: 'Participants', competitions: 'Competitions', leaderboard: 'Leaderboard', settings: 'Settings', accounts: 'Accounts', games: 'Virtual games', play: 'Play a game', zone: 'Zone representatives', submissions: 'Zone submissions', quiz: 'Quiz competition', bee: 'Spelling bee', there: 'I will be there' }[p[0]]) + '</b>'; }
     else { inner = head('Not found', 'This page does not exist', '', '<a class="btn" href="#/overview">Go to overview</a>'); crumb = ''; }
     var y = window.scrollY, same = render.last === hash; render.last = hash; pending = false;
     $('#app').innerHTML = shell(crumb, inner); document.body.classList.remove('nav-open');
@@ -707,10 +722,19 @@
       $$('[data-remove]').forEach(function (b) { b.addEventListener('click', function () { var e = byId('entries', b.dataset.remove); confirmBox('Remove this entry?', esc(entrantName(c, e)) + ' is taken out of ' + esc(compLabel(c)) + '.', 'Remove', function () { say([{ c: 'entries', id: e.id, v: null }], 'Removed ' + entrantName(c, e) + ' from ' + compLabel(c)); }); }); });
     }
     if (p[0] === 'leaderboard') { $$('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { lb.tab = b.dataset.lb; render(); }); }); $('#lb-print').addEventListener('click', function () { window.print(); }); }
+    if (p[0] === 'accounts') bindAccounts();
     if (p[0] === 'settings') {
       if (!canEdit()) $$('#page .input:not(#pub-link)').forEach(function (el) { el.disabled = true; });
       var ss = $('#set-save'); if (ss) ss.addEventListener('click', function () { var cats = $('#set-cats').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); say([{ settings: { campName: $('#set-name').value.trim() || db.settings.campName, theme: $('#set-theme').value.trim(), venue: $('#set-venue').value.trim(), categories: cats.length ? cats : db.settings.categories, classes: $('#set-classes').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) } }], 'Updated camp settings').then(function (ok) { if (ok) toast('Settings saved'); }); });
       var o2 = $('#set-out'); if (o2) o2.addEventListener('click', out);
+      var cp = $('#set-pw'); if (cp) cp.addEventListener('click', function () {
+        var m = modal('Change my password', '<div class="stack">' + fg('New password', txt('pw-a', '', 'password'), false, 'At least 6 characters.') + fg('New password again', txt('pw-b', '', 'password')) + '</div>', '<button class="btn btn--quiet" data-close>Cancel</button><button class="btn btn--primary" id="pw-go">Change password</button>');
+        $('#pw-go', m.root).addEventListener('click', function () {
+          var a = $('#pw-a', m.root).value.trim(), b = $('#pw-b', m.root).value.trim();
+          if (a !== b) { $('#pw-b', m.root).classList.add('is-invalid'); toast('The two passwords are not the same'); return; }
+          accountCall({ action: 'password', password: a }).then(function (ok) { if (!ok) return; me.code = me.user + ':' + a; saveMe(); m.close(); toast('Password changed'); });
+        });
+      });
       $('#pub-copy').addEventListener('click', function () { var el = $('#pub-link'); el.disabled = false; el.select(); try { navigator.clipboard.writeText(el.value); } catch (e) { document.execCommand('copy'); } toast('Link copied'); });
       $('#bk-down').addEventListener('click', function () { var json = JSON.stringify(db), name = 'camp-backup-' + today() + '.json'; var m = modal('Download backup', '<p>A full copy of the schedule, logs, participants, competitions and scores.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" id="dl" download="' + name + '">Download ' + name + '</a>'); try { $('#dl', m.root).href = URL.createObjectURL(new Blob([json], { type: 'application/json' })); } catch (e) {} });
       var up = $('#bk-up'); if (up) up.addEventListener('change', function () { var f = up.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { var data; try { data = JSON.parse(rd.result); } catch (e) {} if (!data || typeof data !== 'object' || !Array.isArray(data.sessions) || !Array.isArray(data.participants)) { toast('That file is not a camp backup'); return; } normalise(data);
@@ -731,8 +755,53 @@
     }
   }
 
+  /* Accounts (admins only): who can sign in, and which sections each officer can change */
+  function accountCall(body) {
+    body.code = me && me.code;
+    return fetch('api/accounts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { toast(d.error || 'That was not saved. Try again.'); return false; } db = d; return true; }); })
+      .catch(function () { toast('Could not reach the camp server. Check the Wi-Fi and try again.'); return false; });
+  }
+  view.accounts = function () {
+    var why = mode !== 'server' ? 'Accounts work when the dashboard runs on the camp server.' : !me ? 'Sign in as an admin to see and manage accounts.' : !can('admin') ? 'Only an admin can see and manage accounts.' : '';
+    if (why) return head('Accounts', 'Who can sign in', why, !me && mode === 'server' ? '<button class="btn btn--primary" data-signin>Sign in</button>' : '');
+    var names = {}; SECTIONS.forEach(function (x) { names[x[0]] = x[1]; });
+    var list = (db.accounts || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    return head('Accounts', 'Who can sign in', 'Each person signs in with their own username and password. An admin can do everything. An officer sees everything and can change only the sections ticked for them.', '<button class="btn btn--primary" id="ac-add">' + icon('plus') + 'Add account</button>') +
+      '<section class="card"><div class="table-wrap"><table class="cards ac-table"><thead><tr><th>Name</th><th>Username</th><th>Level</th><th>Can change</th><th></th></tr></thead><tbody>' +
+      '<tr><td data-main><span class="cell-title">Main admin</span></td><td data-l="Username">admin</td><td data-l="Level"><span class="tag tag--good">Admin</span></td><td data-l="Can change">Everything</td><td class="acts"><span class="ac-note">Its password is the access code set on the server. It cannot be removed.</span></td></tr>' +
+      list.map(function (a) { var adm = a.role === 'admin';
+        return '<tr><td data-main><span class="cell-title">' + esc(a.name) + '</span></td><td data-l="Username">' + esc(a.user) + '</td><td data-l="Level"><span class="tag' + (adm ? ' tag--good' : '') + '">' + (adm ? 'Admin' : 'Officer') + '</span></td><td data-l="Can change">' + (adm ? 'Everything' : (a.areas || []).map(function (x) { return esc(names[x] || x); }).join(', ') || 'Nothing (view only)') + '</td><td class="acts"><button class="link" data-acedit="' + esc(a.id) + '">Edit</button> <button class="link" data-acdel="' + esc(a.id) + '">Remove</button></td></tr>'; }).join('') +
+      '</tbody></table></div></section>';
+  };
+  function accountModal(a) {
+    var areas = a ? a.areas || [] : [];
+    var m = modal(a ? 'Edit account' : 'Add account', '<div class="stack">' + fg('Name', txt('ac-name', a ? a.name : '', 'text', 'e.g. Bro. Hassan (Director of Studies)'), false, 'Recorded on every log and change they make.') + fg('Username', txt('ac-user', a ? a.user : ''), false, '3 to 20 letters or numbers, no spaces.') + fg(a ? 'New password' : 'Password', txt('ac-pw', ''), false, a ? 'Leave empty to keep the password they have.' : 'At least 6 characters. Give it to the person yourself; they can change it under Settings.') +
+      fg('Level', sel('ac-role', [['officer', 'Officer: only the sections ticked below'], ['admin', 'Admin: everything, with accounts and settings']], a ? a.role : 'officer')) +
+      '<div class="fg" id="ac-areas"><label>Sections this officer can change</label>' + SECTIONS.map(function (x) { return '<label class="ac-check"><input type="checkbox" value="' + x[0] + '"' + (areas.indexOf(x[0]) > -1 ? ' checked' : '') + '><span>' + esc(x[1]) + '</span></label>'; }).join('') + '<small>With none ticked, the officer can sign in and see everything, but change nothing.</small></div></div>',
+      '<button class="btn btn--quiet" data-close>Cancel</button><button class="btn btn--primary" id="ac-save">' + (a ? 'Save account' : 'Add account') + '</button>');
+    var role = $('#ac-role', m.root), show = function () { $('#ac-areas', m.root).style.display = role.value === 'admin' ? 'none' : ''; };
+    role.addEventListener('change', show); show();
+    $('#ac-save', m.root).addEventListener('click', function () {
+      var user = $('#ac-user', m.root).value.trim().toLowerCase(), pw = $('#ac-pw', m.root).value.trim(), mine = a && me.user === a.user;
+      accountCall({ action: 'save', id: a ? a.id : undefined, name: $('#ac-name', m.root).value.trim(), user: user, password: pw, role: role.value, areas: $$('#ac-areas input:checked', m.root).map(function (c) { return c.value; }) }).then(function (ok) {
+        if (!ok) return;
+        /* an admin who changed their own username or password stays signed in */
+        if (mine) { me.code = user + ':' + (pw || me.code.slice(me.code.indexOf(':') + 1)); me.user = user; saveMe(); }
+        m.close(); toast(a ? 'Account saved' : 'Account added'); store.refresh(true).then(render);
+      });
+    });
+  }
+  function bindAccounts() {
+    var add = $('#ac-add'); if (add) add.addEventListener('click', function () { accountModal(null); });
+    var find = function (id) { return (db.accounts || []).filter(function (a) { return a.id === id; })[0]; };
+    $$('[data-acedit]').forEach(function (b) { b.addEventListener('click', function () { var a = find(b.dataset.acedit); if (a) accountModal(a); }); });
+    $$('[data-acdel]').forEach(function (b) { b.addEventListener('click', function () { var a = find(b.dataset.acdel); if (!a) return;
+      confirmBox('Remove ' + esc(a.name) + '’s account?', esc(a.name) + ' will not be able to sign in any more. Everything they recorded stays.', 'Remove', function () { accountCall({ action: 'delete', id: a.id }).then(function (ok) { if (ok) { toast('Account removed'); store.refresh(true).then(render); } }); }); }); });
+  }
+
   /* virtual games (games.js) draws its own pages with these */
-  window.CAMP = { view: view, esc: esc, toast: toast, modal: modal, confirmBox: confirmBox, fg: fg, sel: sel, txt: txt, head: head, signIn: signIn, canEdit: canEdit, say: say, ord: ord, fmtWhen: fmtWhen, icon: icon,
+  window.CAMP = { view: view, esc: esc, toast: toast, modal: modal, confirmBox: confirmBox, fg: fg, sel: sel, txt: txt, head: head, signIn: signIn, canEdit: canEdit, can: can, say: say, ord: ord, fmtWhen: fmtWhen, icon: icon,
     db: function () { return db; }, me: function () { return me; }, mode: function () { return mode; }, PUBLIC: PUBLIC,
     /* zone submissions (zone.js) also uses these */
     whyNot: whyNot, eligText: eligText, compLabel: compLabel, gName: gName, uid: uid, byId: byId, participantModal: participantModal, render: render, tag: tag };

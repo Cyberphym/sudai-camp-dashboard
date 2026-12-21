@@ -339,7 +339,7 @@
   C.view.games = function () {
     var past = (C.db().games || []);
     return C.head('Virtual games', 'Virtual games', 'A live quiz on phones, shown on the projector. Pick a category, share the code, and start when everyone is ready.', '<a class="btn btn--quiet" href="#/play">Join as a player</a>') +
-      (C.canEdit() ? '<div class="gm gm--host" id="gm"><p class="gm-wait">Loading…</p></div>' : '<section class="card"><div class="card__body"><p>Sign in to run a game. Players join at <b>' + esc(liveLink()) + '</b>, under Play.</p><p style="margin-top:12px"><button class="btn btn--primary" data-signin>Sign in to run a game</button></p></div></section>') +
+      (C.canEdit() ? '<div class="gm gm--host" id="gm"><p class="gm-wait">Loading…</p></div>' : C.me() ? '<section class="card"><div class="card__body"><p>Your account does not include Virtual games. Ask an admin to add it.</p></div></section>' : '<section class="card"><div class="card__body"><p>Sign in to run a game. Players join at <b>' + esc(liveLink()) + '</b>, under Play.</p><p style="margin-top:12px"><button class="btn btn--primary" data-signin>Sign in to run a game</button></p></div></section>') +
       '<section class="card" style="margin-top:24px"><div class="card__head"><h2>Past games</h2></div>' + (past.length ? '<div class="table-wrap gm-past"><table><thead><tr><th>Date</th><th>Category</th><th>Players</th><th>Winner</th><th></th></tr></thead><tbody>' + past.map(function (g) {
         var w = g.players[0];
         return '<tr><td>' + esc(C.fmtWhen(g.date)) + '</td><td>' + esc(g.category) + '<br><small>' + g.questions + ' questions</small></td><td>' + g.players.length + '</td><td>' + (w ? esc(w.name) + (w.zone ? ', ' + esc(w.zone) : '') + ' (' + w.score + ')' : '') + '</td>' +

@@ -730,3 +730,8 @@ body.is-quiz .qz-stage--station .qz-opts { flex: 1; } body.is-quiz .qz-stage--st
 .at-shot { display: block; width: 100%; max-width: 340px; margin: 0 auto 12px; border-radius: 4px; }
 @media (max-width: 800px) { .at { grid-template-columns: 1fr; gap: 16px; } .at-card { max-width: 440px; width: 100%; margin: 0 auto; } }
 body.is-there .pub__nav, body.is-there .pub__foot { display: none; }
+
+/* Accounts page */
+.ac-table td.acts .link + .link { margin-left: 16px; }
+.ac-note { font-size: 13px; color: var(--grey-600, #6b6b76); }
+.ac-check { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 15px; cursor: pointer; }

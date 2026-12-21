@@ -25,11 +25,12 @@ const SEED = require('./public/seed.js');
 const zones = require('./zones.js');
 const quizcomp = require('./quizcomp.js');
 const spellbee = require('./spellbee.js');
+const crypto = require('crypto');
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 /* Fill in anything a data file or backup is missing, so one incomplete file cannot stop every later save. */
 function normalise(d) {
-  for (const k of ['sessions', 'logs', 'participants', 'competitions', 'entries', 'activity', 'games', 'nominations']) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ['sessions', 'logs', 'participants', 'competitions', 'entries', 'activity', 'games', 'nominations', 'accounts']) if (!Array.isArray(d[k])) d[k] = [];
   if (!Array.isArray(d.days) || !d.days.length) d.days = clone(SEED.days);
   if (!Array.isArray(d.zones) || !d.zones.length) d.zones = clone(SEED.zones);
   zones.ensureCodes(d);   /* each zone's code for the zone page (zones.js) */
@@ -173,7 +174,83 @@ function attempt(req, test) {
   f.count += 1;
   return false;
 }
-function checkCode(req, code) { return attempt(req, () => String(code || '').trim().toLowerCase() === CODE.toLowerCase()); }
+/* Accounts. The code in CAMP_CODE signs in the main admin (username "admin"), who cannot be removed, so the
+   dashboard can always be opened. Admins create the other accounts (db.accounts): an admin can do everything,
+   an officer only changes the sections ticked for that account. A device sends "username:password" where it
+   used to send the shared code, so every request is checked the same way as before. Passwords are kept as
+   scrypt hashes; a sign-in already checked is remembered in memory, so the 1-second polls stay cheap. */
+const AREAS = ['schedule', 'participants', 'competitions', 'zones', 'quiz', 'bee', 'games'];
+const MAIN = { user: 'admin', name: 'Admin', role: 'admin', areas: AREAS, main: true };
+const pwHash = (pw, salt) => crypto.scryptSync(String(pw), salt, 32).toString('hex');
+const known = new Map();
+function identify(code) {
+  code = String(code || '').trim();
+  if (!code) return false;
+  if (code.toLowerCase() === CODE.toLowerCase()) return MAIN;
+  const i = code.indexOf(':'); if (i < 1) return false;
+  const user = code.slice(0, i).toLowerCase(), a = db.accounts.find((x) => x.user === user);
+  if (!a) return false;
+  const key = crypto.createHash('sha256').update(code).digest('hex'), k = known.get(key);
+  if (!(k && k.id === a.id && k.hash === a.hash)) {
+    const got = Buffer.from(pwHash(code.slice(i + 1), a.salt), 'hex'), want = Buffer.from(String(a.hash), 'hex');
+    if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) return false;
+    known.set(key, { id: a.id, hash: a.hash });
+  }
+  const admin = a.role === 'admin';
+  return { id: a.id, user: a.user, name: a.name, role: admin ? 'admin' : 'officer', areas: admin ? AREAS : AREAS.filter((x) => (a.areas || []).includes(x)) };
+}
+/* the account behind the code sent; false: wrong; null: this address is locked out for now */
+function checkCode(req, code) { return attempt(req, () => identify(code)); }
+const can = (who, area) => !!who && (who.role === 'admin' || (area !== 'admin' && who.areas.includes(area)));
+/* for the quiz, spelling bee and virtual games: the code must also belong to an account with that section */
+const areaCheck = (area) => (req, code) => { const who = checkCode(req, code); return who && !can(who, area) ? false : who; };
+const NOT_YOURS = 'Your account does not include this section. Ask an admin to add it.';
+/* which sections may change each list. Some changes reach into another list: accepting a zone's name adds a
+   participant and an entry, removing a participant removes their entries, a competition is linked to its schedule item. */
+const WHO = { sessions: ['schedule', 'competitions'], logs: ['schedule'], participants: ['participants', 'zones'], competitions: ['competitions'], entries: ['competitions', 'zones', 'participants'], nominations: ['zones'], games: ['games'] };
+function denied(who, ops) {
+  if (who.role === 'admin') return '';
+  const has = (areas) => areas.some((a) => who.areas.includes(a));
+  for (const op of ops) {
+    if (!op || typeof op !== 'object') continue;
+    if (op.settings && typeof op.settings === 'object') { if (!has(['zones']) || Object.keys(op.settings).some((k) => k !== 'zoneClosed')) return 'Only an admin can change the settings.'; continue; }
+    if (typeof op.zoneCode === 'string') return 'Only an admin can give a zone a new code.';
+    if (WHO[op.c] && !has(WHO[op.c])) return NOT_YOURS;
+  }
+  if (ops.filter((o) => o && o.c === 'participants' && o.v === null).length >= 20) return 'Only an admin can remove the whole participant list.';
+  return '';
+}
+const meOf = (who) => ({ user: who.user, name: who.name, role: who.role, areas: who.areas, main: !!who.main });
+const accountOut = (a) => ({ id: a.id, user: a.user, name: a.name, role: a.role === 'admin' ? 'admin' : 'officer', areas: a.areas || [] });
+/* create, change or remove an account (admins), or change your own password. Returns an error text, or '' when done. */
+function account(who, body) {
+  const act = body.action, pw = String(body.password || '').trim();
+  const setPw = (a) => { a.salt = crypto.randomBytes(16).toString('hex'); a.hash = pwHash(pw, a.salt); };
+  if (act === 'password') {
+    const mine = db.accounts.find((a) => a.id === who.id);
+    if (!mine) return 'The main admin’s password is the access code set on the server.';
+    if (pw.length < 6) return 'Use at least 6 characters for the password.';
+    setPw(mine);
+  } else if (!can(who, 'admin')) return 'Only an admin can manage accounts.';
+  else if (act === 'delete') {
+    const i = db.accounts.findIndex((a) => a.id === body.id); if (i < 0) return 'That account is not there any more.';
+    db.accounts.splice(i, 1);
+  } else if (act === 'save') {
+    const user = String(body.user || '').trim().toLowerCase(), name = String(body.name || '').trim().slice(0, 60);
+    let a = body.id ? db.accounts.find((x) => x.id === body.id) : null;
+    if (body.id && !a) return 'That account is not there any more.';
+    if (!/^[a-z0-9._-]{3,20}$/.test(user)) return 'A username is 3 to 20 letters or numbers, with no spaces.';
+    if (user === 'admin' || db.accounts.some((x) => x.user === user && x !== a)) return 'That username is taken. Choose another.';
+    if (name.length < 2) return 'Enter the person’s name.';
+    if (pw ? pw.length < 6 : !a) return 'Use at least 6 characters for the password.';
+    if (!a) { a = { id: 'a' + crypto.randomBytes(5).toString('hex') }; db.accounts.push(a); }
+    a.user = user; a.name = name; a.role = body.role === 'admin' ? 'admin' : 'officer';
+    a.areas = a.role === 'admin' ? [] : AREAS.filter((x) => Array.isArray(body.areas) && body.areas.includes(x));
+    if (pw) setPw(a);
+  } else return 'Not understood';
+  known.clear(); db.version += 1;
+  return '';
+}
 setInterval(() => { const now = Date.now(); for (const [ip, f] of fails) if (now - f.first > WINDOW) fails.delete(ip); }, WINDOW).unref();
 
 /* what anyone without the access code receives: everything except delegates' phone and registration numbers,
@@ -182,12 +259,14 @@ setInterval(() => { const now = Date.now(); for (const [ip, f] of fails) if (now
 function publicView(locked) {
   return Object.assign({}, db, {
     participants: db.participants.map((p) => { const q = Object.assign({}, p); delete q.phone; delete q.reg; return q; }),
-    access: 'public', locked: !!locked, nominations: [], zoneCodes: {}, quiz: undefined, bee: undefined,
+    access: 'public', locked: !!locked, nominations: [], zoneCodes: {}, quiz: undefined, bee: undefined, accounts: undefined,
   });
 }
 /* what a signed-in officer receives: everything except the quiz competition's questions and scores,
-   which only go out through /api/quiz, a question at a time, and the spelling bee's words (/api/bee) */
-const fullView = () => Object.assign({}, db, { access: 'full', quiz: undefined, bee: undefined });
+   which only go out through /api/quiz, a question at a time, and the spelling bee's words (/api/bee).
+   The zones' codes and the list of accounts (never the passwords) go to admins only; me: the account signed in. */
+const fullView = (who) => Object.assign({}, db, { access: 'full', quiz: undefined, bee: undefined, me: meOf(who),
+  zoneCodes: can(who, 'admin') ? db.zoneCodes : {}, accounts: can(who, 'admin') ? db.accounts.map(accountOut) : undefined });
 
 function send(res, status, body, type) {
   const data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
@@ -228,9 +307,9 @@ const beePage = spellbee(() => db, () => save(), settle);
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
-    if (url.pathname.startsWith('/api/game') && await game(req, res, url, { send, readBody, checkCode, TOO_MANY })) return;
-    if (url.pathname.startsWith('/api/quiz') && await quizPage(req, res, url, { send, readBody, checkCode, attempt, TOO_MANY })) return;
-    if (url.pathname.startsWith('/api/bee') && await beePage(req, res, url, { send, readBody, checkCode, TOO_MANY })) return;
+    if (url.pathname.startsWith('/api/game') && await game(req, res, url, { send, readBody, checkCode: areaCheck('games'), TOO_MANY })) return;
+    if (url.pathname.startsWith('/api/quiz') && await quizPage(req, res, url, { send, readBody, checkCode: areaCheck('quiz'), attempt, TOO_MANY })) return;
+    if (url.pathname.startsWith('/api/bee') && await beePage(req, res, url, { send, readBody, checkCode: areaCheck('bee'), TOO_MANY })) return;
     if (url.pathname.startsWith('/api/zone') && await zonePage(req, res, url, { send, readBody, attempt, TOO_MANY })) return;
     /* commit: the deployed git commit, which Render provides, so an update can be confirmed as live */
     if (url.pathname === '/healthz') return send(res, 200, { ok: true, version: db.version, storage: UPSTASH_URL && UPSTASH_TOKEN ? 'upstash' : 'file', saved: !dirty, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null });
@@ -241,40 +320,55 @@ const server = http.createServer(async (req, res) => {
       const sent = req.headers['x-camp-code'];
       let ok = false;
       if (sent !== undefined) { let code = ''; try { code = decodeURIComponent(sent); } catch (e) {} ok = checkCode(req, code); }
-      if (ok) return send(res, 200, fullView());
+      if (ok) return send(res, 200, fullView(ok));
       return send(res, 200, publicView(ok === null));
     }
     if (url.pathname === '/api/check' && req.method === 'POST') {
       const body = await readBody(req), ok = checkCode(req, body.code);
       if (ok === null) return send(res, 429, { ok: false, error: TOO_MANY });
-      return send(res, 200, { ok });
+      return send(res, 200, { ok: !!ok, me: ok ? meOf(ok) : undefined });
+    }
+    if (url.pathname === '/api/accounts' && req.method === 'POST') {
+      const body = await readBody(req), who = checkCode(req, body.code);
+      if (who === null) return send(res, 429, { error: TOO_MANY });
+      if (!who) return send(res, 403, { error: 'Wrong access code' });
+      const err = account(who, body);
+      if (err) return send(res, 400, { error: err });
+      await settle(save());
+      return send(res, 200, fullView(who));
     }
     if (url.pathname === '/api/op' && req.method === 'POST') {
       const body = await readBody(req), ok = checkCode(req, body.code);
       if (ok === null) return send(res, 429, { error: TOO_MANY });
       if (!ok) return send(res, 403, { error: 'Wrong access code' });
       if (!Array.isArray(body.ops)) return send(res, 400, { error: 'Nothing to save' });
+      const no = denied(ok, body.ops);
+      if (no) return send(res, 403, { error: no, denied: true });
       /* removing many participants at once (Settings → Remove all participants): keep a separate copy of the data first */
       if (body.ops.filter((o) => o && o.c === 'participants' && o.v === null).length >= 20) {
         try { await store.backup(JSON.stringify(db), new Date().toISOString().slice(0, 10) + '-before-removal'); }
         catch (e) { console.error('Could not save the copy before removal: ' + e.message); return send(res, 503, { error: 'Could not save a safety copy first, so nothing was removed. Try again in a minute.' }); }
       }
       apply(body.ops, body.by);
-      if (body.note) { db.activity.unshift({ who: String(body.by || 'Officer').slice(0, 60), what: String(body.note).slice(0, 200), when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); }
+      if (body.note) { db.activity.unshift({ who: String((ok.main ? body.by : ok.name) || 'Officer').slice(0, 60), what: String(body.note).slice(0, 200), when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); }
       await settle(save());
-      return send(res, 200, fullView());
+      return send(res, 200, fullView(ok));
     }
     if (url.pathname === '/api/restore' && req.method === 'POST') {
       const body = await readBody(req), ok = checkCode(req, body.code);
       if (ok === null) return send(res, 429, { error: TOO_MANY });
       if (!ok) return send(res, 403, { error: 'Wrong access code' });
+      if (!can(ok, 'admin')) return send(res, 403, { error: 'Only an admin can restore a backup.', denied: true });
       if (!body.data || typeof body.data !== 'object' || !Array.isArray(body.data.sessions) || !Array.isArray(body.data.participants)) return send(res, 400, { error: 'That file is not a camp backup' });
       /* the new version must be higher than the current one, or devices already showing that number would not reload */
       const before = db.version;
       /* a backup downloaded from the dashboard has no quiz questions, spelling bee words or their scores in it: keep the ones here */
       const quizNow = db.quiz, beeNow = db.bee;
+      /* the accounts are never in a backup, and the zones' codes only in an admin's: keep the ones here */
+      body.data.accounts = db.accounts; delete body.data.me;
+      if (!body.data.zoneCodes || !Object.keys(body.data.zoneCodes).length) body.data.zoneCodes = db.zoneCodes;
       await backup(true); if (!body.data.quiz) body.data.quiz = quizNow; if (!body.data.bee) body.data.bee = beeNow; db = normalise(body.data); db.version = Math.max(before, db.version) + 1; await settle(save());
-      return send(res, 200, fullView());
+      return send(res, 200, fullView(ok));
     }
     if (req.method !== 'GET') return send(res, 405, { error: 'Not allowed' });
     let rel = decodeURIComponent(url.pathname); if (rel === '/') rel = '/index.html'; if (rel === '/live') rel = '/live.html';

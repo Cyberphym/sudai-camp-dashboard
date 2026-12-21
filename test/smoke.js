@@ -148,6 +148,28 @@ function fakeUpstash() {
     await call('POST', '/api/op', { code: 'testcode', ops: [{ settings: { zoneClosed: false } }, { zoneCode: 'Agege' }] });
     const newCode = JSON.parse((await call('GET', '/api/state', null, officer)).body).zoneCodes.Agege;
     check("zones: a new code replaces the zone's old one at once", newCode !== zcode && (await call('GET', '/api/zone', null, { 'X-Zone-Code': zcode })).status === 403 && (await call('GET', '/api/zone', null, { 'X-Zone-Code': newCode })).status === 200);
+    /* accounts: the access code is the main admin; an officer signs in as username:password and changes only their sections */
+    const acct = (b) => call('POST', '/api/accounts', Object.assign({ code: 'testcode' }, b)), J = (r) => JSON.parse(r.body);
+    const made = await acct({ action: 'save', user: 'Hassan', name: 'Bro. Hassan', password: 'studies1', role: 'officer', areas: ['schedule'] });
+    const accts = J(made).accounts || [], hid = accts.length && accts[0].id;
+    check('accounts: an admin creates an officer; passwords never leave the server', made.status === 200 && accts.length === 1 && accts[0].user === 'hassan' && !/studies1|"hash"|"salt"/.test(made.body));
+    check('accounts: a taken or reserved username, or a short password, is refused', (await acct({ action: 'save', user: 'hassan', name: 'Other', password: 'another1' })).status === 400 && (await acct({ action: 'save', user: 'admin', name: 'Other', password: 'another1' })).status === 400 && (await acct({ action: 'save', user: 'short', name: 'Other', password: '123' })).status === 400);
+    const hcode = 'hassan:studies1', hcheck = J(await call('POST', '/api/check', { code: hcode }));
+    check('accounts: an officer signs in with username and password', hcheck.ok === true && hcheck.me.role === 'officer' && hcheck.me.areas.join() === 'schedule' && J(await call('POST', '/api/check', { code: 'hassan:wrong' })).ok === false && J(await call('POST', '/api/check', { code: 'testcode' })).me.role === 'admin');
+    const hstate = J(await call('GET', '/api/state?v=0', null, { 'X-Camp-Code': encodeURIComponent(hcode) }));
+    check('accounts: an officer sees the full data but not the zone codes or the accounts', hstate.access === 'full' && hstate.me.name === 'Bro. Hassan' && Object.keys(hstate.zoneCodes).length === 0 && hstate.accounts === undefined && J(await call('GET', '/api/state?v=0', null, officer)).accounts.length === 1 && J(await call('GET', '/api/state?v=0')).accounts === undefined);
+    const hop = (ops) => call('POST', '/api/op', { code: hcode, by: 'Someone else', note: 'officer change', ops });
+    const hok = await hop([{ c: 'logs', id: 's1', v: { status: 'held' } }]), hno = await hop([{ c: 'competitions', id: 'c1', v: null }]);
+    check('accounts: an officer changes their own section only', hok.status === 200 && J(hok).activity[0].who === 'Bro. Hassan' && hno.status === 403 && J(hno).denied === true && J(await call('GET', '/api/state?v=0')).competitions.some((c) => c.id === 'c1'));
+    check('accounts: settings, zone codes, backups and accounts are for admins', (await hop([{ settings: { campName: 'X' } }])).status === 403 && (await hop([{ zoneCode: 'Agege' }])).status === 403 && (await call('POST', '/api/restore', { code: hcode, data: { sessions: [], participants: [] } })).status === 403 && (await call('POST', '/api/accounts', { code: hcode, action: 'save', user: 'friend', name: 'Friend', password: 'friend12' })).status === 400);
+    check('accounts: an officer without the section cannot run the quiz, spelling bee or games', (await call('GET', '/api/quiz/host?level=Junior', null, { 'X-Camp-Code': encodeURIComponent(hcode) })).status === 403 && (await call('GET', '/api/bee/host?level=Junior', null, { 'X-Camp-Code': encodeURIComponent(hcode) })).status === 403 && (await call('POST', '/api/game/host', { code: hcode, action: 'end' })).status === 403);
+    await call('POST', '/api/accounts', { code: hcode, action: 'password', password: 'newpass9' });
+    check('accounts: an officer changes their own password; the old one stops working', J(await call('POST', '/api/check', { code: hcode })).ok === false && J(await call('POST', '/api/check', { code: 'hassan:newpass9' })).ok === true);
+    await acct({ action: 'save', id: hid, user: 'hassan', name: 'Bro. Hassan', role: 'officer', areas: ['schedule', 'quiz'] });
+    check('accounts: an admin adds a section without changing the password', (await call('GET', '/api/quiz/host?level=Junior', null, { 'X-Camp-Code': encodeURIComponent('hassan:newpass9') })).status === 200);
+    await acct({ action: 'delete', id: hid });
+    check('accounts: a removed account cannot sign in', J(await call('POST', '/api/check', { code: 'hassan:newpass9' })).ok === false);
+    await acct({ action: 'save', user: 'keeper', name: 'Kept Officer', password: 'keepme12', role: 'admin' });
     /* an officer accepts a name (it joins the team list), then removes it: gone from the zone's list and from the competition */
     const nid = n1.d.noms[0].id, zget = async () => JSON.parse((await call('GET', '/api/zone', null, { 'X-Zone-Code': newCode })).body);
     await call('POST', '/api/op', { code: 'testcode', ops: [{ c: 'entries', id: 'ezrm', v: { comp: 'c5', zone: 'Agege', score: '', squad: ['p1'] } }, { c: 'nominations', id: nid, v: Object.assign({}, n1.d.noms[0], { id: undefined, status: 'accepted' }) }] });
@@ -168,6 +190,7 @@ function fakeUpstash() {
     const kept = JSON.parse((await b.call('GET', '/api/state', null, officer)).body);
     check('data file: records survive a restart', kept.participants.some((p) => p.id === 'p2' && p.phone === '08022222222'));
     check('data file: zone codes and names put forward survive a restart', kept.zoneCodes['Abeokuta 1'] === codesA['Abeokuta 1'] && kept.nominations.length === 1);
+    check('data file: accounts survive a restart', kept.accounts.some((x) => x.user === 'keeper') && JSON.parse((await b.call('POST', '/api/check', { code: 'keeper:keepme12' })).body).ok === true);
     await b.stop();
     /* data made from an older starting list: the sports set-up is brought up to date without touching used competitions */
     const old = JSON.parse(JSON.stringify(require('../public/seed.js')));
