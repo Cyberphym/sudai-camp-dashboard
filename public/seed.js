@@ -11,7 +11,7 @@
    "School Leavers/Undergraduates",
    "Graduates/Working Class/Others"
   ],
-  "seedVersion": 12,
+  "seedVersion": 13,
   "classes": [
    "KG",
    "Lower C (Pry 1 & 2)",
@@ -2376,6 +2376,17 @@
    "status": "Upcoming",
    "session": "",
    "notes": "Presented in Arabic."
+  },
+  {
+   "id": "c16",
+   "name": "Paper Presentation",
+   "type": "Other",
+   "category": "Business idea pitch",
+   "entrant": "participant",
+   "rank": "high",
+   "status": "Upcoming",
+   "session": "",
+   "notes": "The third category of the Higher Institution Colloquium. People enter by themselves, not through their zone. The pitch is for mentorship, advice and feedback."
   },
   {
    "id": "x01",

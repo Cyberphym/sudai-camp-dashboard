@@ -138,7 +138,7 @@ function fakeUpstash() {
     const n2 = await Z('nominate', { comp: 'c13', name: 'Typed  Name', gender: 'Female', cls: 'KG', reg: 'R-9' });
     check('zones: a name not on the list can be typed in', n2.status === 200 && n2.d.noms.some((n) => n.name === 'Typed Name' && n.reg === 'R-9' && !n.participant));
     check('zones: no more names than the competition allows', (await Z('nominate', { comp: 'c13', name: 'Second Name', gender: 'Male', cls: 'KG' })).status === 409);
-    check('zones: class exams and paper presentation are refused', (await Z('nominate', { comp: 'x01', name: 'Some Name', gender: 'Male' })).status === 404 && (await Z('nominate', { comp: 'c15', name: 'Some Name', gender: 'Male' })).status === 404);
+    check('zones: class exams and paper presentation are refused', (await Z('nominate', { comp: 'x01', name: 'Some Name', gender: 'Male' })).status === 404 && (await Z('nominate', { comp: 'c15', name: 'Some Name', gender: 'Male' })).status === 404 && (await Z('nominate', { comp: 'c16', name: 'Some Name', gender: 'Male' })).status === 404);
     check("zones: another zone's delegate cannot be picked", (await Z('nominate', { comp: 'c8', participant: 'nobody' })).status === 400);
     const zafter = JSON.parse((await call('GET', '/api/state', null, officer)).body), pub1 = JSON.parse((await call('GET', '/api/state')).body);
     check('zones: names put forward wait for officers and are not public; nothing joins a competition yet', zafter.nominations.length === 2 && pub1.nominations.length === 0 && !zafter.entries.some((e) => e.comp === 'c5' || e.comp === 'c13') && zafter.participants.length === 2);
@@ -188,7 +188,7 @@ function fakeUpstash() {
     check('older data: football gets champion-only medals and a 15-player limit', comp('c5').medals === 'champion' && comp('c5').squadMax === 15 && comp('c5').notes.length > 0);
     check('older data: notes an officer wrote are kept', comp('c6').notes === 'Kept by an officer' && comp('c6').unit === 'games');
     const sp = up4.sessions.filter((s) => /^sp/.test(s.id));
-    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 12);
+    check('older data: the sports timetable is added, linked to its competitions', sp.length === 28 && sp.every((s) => comp(s.competition)) && up4.settings.seedVersion === 13);
     const cbs = up4.sessions.filter((s) => /^cbs\d/.test(s.id));
     check('older data: the CBS programs are added, and the unlogged Radio ITC placeholder gives way to them', cbs.length === 36 && cbs.every((s) => s.kind === 'CBS') && !up4.sessions.some((s) => s.id === 's022') && up4.sessions.some((s) => s.id === 's040'));
     check('older data: the sports categories Male and Female read Brothers and Sisters', comp('c5').category === 'Brothers' && comp('c6').category === 'Brothers' && comp('c8').category === 'Sisters' && !up4.competitions.some((c) => /^(Male|Female)$/.test(c.category)));
@@ -198,6 +198,7 @@ function fakeUpstash() {
     check("older data: class exams KG to Upper 2 split into brothers' and sisters', Dawah and Abaahu/Ummuat stay combined", comp('x01').category === 'KG, Brothers' && comp('x01').gender === 'Male' && comp('x11').gender === 'Female' && comp('x17').classes[0] === 'Upper 2 (SS 2 & SS 3)' && !comp('x08').gender && comp('x08').classes[0] === 'Dawah 1' && up4.competitions.filter((c) => c.type === 'Class exam').length === 17);
     check('older data: one Qur’an representative per zone, Quiz teams of two, even when already marked completed', comp('c1').perZone === 1 && comp('c2').perZone === 1 && comp('c3').squadMax === 2 && comp('c4').squadMax === 2);
     check('older data: paper presentation becomes English and Arabic', comp('c10').category === 'English' && comp('c15').category === 'Arabic');
+    check('older data: the business idea pitch is added after the Arabic paper presentation', !!comp('c16') && comp('c16').category === 'Business idea pitch' && up4.competitions.map((c) => c.id).indexOf('c16') === up4.competitions.map((c) => c.id).indexOf('c15') + 1);
     check('older data: zone codes are never sent to the public page', Object.keys(up4.zoneCodes || {}).length === 0);
     /* an item an officer deletes after the upgrade does not come back on the next start */
     await u.call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'delete', ops: [{ c: 'sessions', id: 'sp01', v: null }, { c: 'sessions', id: 'cbs01', v: null }] });
