@@ -148,6 +148,13 @@ function fakeUpstash() {
     await call('POST', '/api/op', { code: 'testcode', ops: [{ settings: { zoneClosed: false } }, { zoneCode: 'Agege' }] });
     const newCode = JSON.parse((await call('GET', '/api/state', null, officer)).body).zoneCodes.Agege;
     check("zones: a new code replaces the zone's old one at once", newCode !== zcode && (await call('GET', '/api/zone', null, { 'X-Zone-Code': zcode })).status === 403 && (await call('GET', '/api/zone', null, { 'X-Zone-Code': newCode })).status === 200);
+    /* an officer accepts a name (it joins the team list), then removes it: gone from the zone's list and from the competition */
+    const nid = n1.d.noms[0].id, zget = async () => JSON.parse((await call('GET', '/api/zone', null, { 'X-Zone-Code': newCode })).body);
+    await call('POST', '/api/op', { code: 'testcode', ops: [{ c: 'entries', id: 'ezrm', v: { comp: 'c5', zone: 'Agege', score: '', squad: ['p1'] } }, { c: 'nominations', id: nid, v: Object.assign({}, n1.d.noms[0], { id: undefined, status: 'accepted' }) }] });
+    const zacc = await zget();
+    await call('POST', '/api/op', { code: 'testcode', ops: [{ c: 'nominations', id: nid, v: null }, { c: 'entries', id: 'ezrm', v: null }] });
+    const zrem = await zget();
+    check('zones: an officer can remove an accepted name, which frees the place', zacc.comps.find((c) => c.id === 'c5').entered.length === 1 && zrem.comps.find((c) => c.id === 'c5').entered.length === 0 && !zrem.noms.some((n) => n.id === nid) && (await call('POST', '/api/zone/nominate', { zcode: newCode, comp: 'c5', participant: 'p1' })).status === 200);
 
     /* keep this last for this server: it locks out 127.0.0.1 */
     let locked = 0;

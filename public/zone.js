@@ -153,7 +153,7 @@
     var acts = n.status === 'pending' ? '<button class="btn btn--primary btn--sm" data-accept="' + esc(n.id) + '">Accept</button> <button class="btn btn--quiet btn--sm" data-reject="' + esc(n.id) + '">Reject</button>' :
       n.status === 'accepted' ? '<span class="zn-meta">Accepted by ' + esc(n.by || 'an officer') + (n.done ? ', ' + esc(C.fmtWhen(n.done)) : '') + '</span>' :
       '<span class="zn-meta">' + esc(n.reason || 'No reason given') + '</span> <button class="link" data-reopen="' + esc(n.id) + '">Check again</button>';
-    return '<tr><td data-l="Zone">' + esc(n.zone) + '</td><td data-l="Competition">' + (c ? '<a class="link" href="#/competition/' + c.id + '">' + esc(C.compLabel(c)) + '</a>' : 'Removed competition') + '</td><td data-main>' + who + '</td><td data-l="Sent">' + esc(C.fmtWhen(n.at)) + '</td><td class="acts">' + acts + '</td></tr>';
+    return '<tr><td data-l="Zone">' + esc(n.zone) + '</td><td data-l="Competition">' + (c ? '<a class="link" href="#/competition/' + c.id + '">' + esc(C.compLabel(c)) + '</a>' : 'Removed competition') + '</td><td data-main>' + who + '</td><td data-l="Sent">' + esc(C.fmtWhen(n.at)) + '</td><td class="acts">' + acts + ' <button class="link zn-remove" data-remove="' + esc(n.id) + '">Remove</button></td></tr>';
   }
   C.view.submissions = function () {
     var db = C.db();
@@ -230,6 +230,30 @@
       m.close(); C.say([{ c: 'nominations', id: n.id, v: rec }], 'Did not accept ' + n.name + ' (' + n.zone + ')' + (c ? ' for ' + C.compLabel(c) : ''));
     });
   }
+  /* an officer takes a name off a zone's list, whatever its status. An accepted name also leaves the competition (its entry, or its place
+     on the zone's team list) while the competition has not started; after that the competition page is where results are changed. */
+  function removeNom(n) {
+    var db = C.db(), c = C.byId('competitions', n.comp), ops = [{ c: 'nominations', id: n.id, v: null }], extra = '', kept = false;
+    if (n.status === 'accepted' && c && n.participant) {
+      var open = c.status === 'Upcoming' && !c.bracket;
+      if (c.entrant === 'zone') {
+        var e = db.entries.filter(function (x) { return x.comp === c.id && x.zone === n.zone && (x.squad || []).indexOf(n.participant) > -1; })[0];
+        if (e && open) {
+          var sq = e.squad.filter(function (id) { return id !== n.participant; });
+          if (!sq.length && (e.score === '' || e.score == null)) ops.push({ c: 'entries', id: e.id, v: null });
+          else { var er = JSON.parse(JSON.stringify(e)); delete er.id; er.squad = sq; ops.push({ c: 'entries', id: e.id, v: er }); }
+          extra = ' They also come off ' + esc(n.zone) + '’s team list.';
+        } else if (e) kept = true;
+      } else {
+        var pe = db.entries.filter(function (x) { return x.comp === c.id && x.participant === n.participant; })[0];
+        if (pe && open) { ops.push({ c: 'entries', id: pe.id, v: null }); extra = ' They also leave the competition.'; } else if (pe) kept = true;
+      }
+    }
+    if (kept) extra = ' ' + esc(C.compLabel(c)) + ' has started, so they stay in it; change that on the competition’s page.';
+    C.confirmBox('Remove ' + esc(n.name) + '?', esc(n.name) + ' is taken off ' + esc(n.zone) + ' zone’s list' + (c ? ' for ' + esc(C.compLabel(c)) : '') + '.' + extra + ' The zone can put forward someone else.', 'Remove', function () {
+      C.say(ops, 'Removed ' + n.name + ' (' + n.zone + ')' + (c ? ' from ' + C.compLabel(c) : '')).then(function (ok) { if (ok) toast(n.name + ' removed'); });
+    });
+  }
   function bindSubs() {
     var db = C.db(), nom = function (id) { return (db.nominations || []).filter(function (n) { return n.id === id; })[0]; };
     $$('[data-ztab]').forEach(function (b) { b.addEventListener('click', function () { ss.tab = b.dataset.ztab; C.render(); }); });
@@ -238,6 +262,7 @@
     var fc = $('#zn-fc'); if (fc) fc.addEventListener('change', function () { ss.comp = fc.value; C.render(); });
     $$('[data-accept]').forEach(function (b) { b.addEventListener('click', function () { var n = nom(b.dataset.accept); if (n) accept(n); }); });
     $$('[data-reject]').forEach(function (b) { b.addEventListener('click', function () { var n = nom(b.dataset.reject); if (n) reject(n); }); });
+    $$('[data-remove]').forEach(function (b) { b.addEventListener('click', function () { var n = nom(b.dataset.remove); if (n) removeNom(n); }); });
     $$('[data-reopen]').forEach(function (b) { b.addEventListener('click', function () {
       var n = nom(b.dataset.reopen); if (!n) return; var rec = JSON.parse(JSON.stringify(n)); delete rec.id; rec.status = 'pending'; rec.reason = ''; delete rec.done;
       C.say([{ c: 'nominations', id: n.id, v: rec }], 'Moved ' + n.name + ' (' + n.zone + ') back to awaiting a check').then(function (ok) { if (ok) toast(n.name + ' is awaiting a check again'); });
