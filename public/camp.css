@@ -592,7 +592,7 @@ body.is-play .gm-fb--bar .gm-fb__icon { width: 46px; height: 46px; } body.is-pla
 .zn-match.is-on { color: var(--green); }
 .zn-why { display: block; font-size: 13px; color: var(--red); }
 .zn-subs td.acts { white-space: nowrap; }
-.zn-linkrow { display: flex; gap: 8px; } .zn-linkrow .input { flex: 1; min-width: 0; }
+.zn-linkrow { display: flex; gap: 8px; } .zn-linkrow .input { flex: 1; min-width: 0; } .zn-linkrow .btn { flex: none; width: auto; }
 .zn-codes td.acts, .zn-subs td.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
 .zn-code-val { font: 800 15px/1.4 var(--head); letter-spacing: .12em; color: var(--navy-700); }
 .zn-codecell { display: inline-flex; align-items: center; gap: 6px; }

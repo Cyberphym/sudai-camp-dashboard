@@ -157,7 +157,7 @@ function fakeUpstash() {
     const hcode = 'hassan:studies1', hcheck = J(await call('POST', '/api/check', { code: hcode }));
     check('accounts: an officer signs in with username and password', hcheck.ok === true && hcheck.me.role === 'officer' && hcheck.me.areas.join() === 'schedule' && J(await call('POST', '/api/check', { code: 'hassan:wrong' })).ok === false && J(await call('POST', '/api/check', { code: 'testcode' })).me.role === 'admin');
     const hstate = J(await call('GET', '/api/state?v=0', null, { 'X-Camp-Code': encodeURIComponent(hcode) }));
-    check('accounts: an officer sees the full data but not the zone codes or the accounts', hstate.access === 'full' && hstate.me.name === 'Bro. Hassan' && Object.keys(hstate.zoneCodes).length === 0 && hstate.accounts === undefined && J(await call('GET', '/api/state?v=0', null, officer)).accounts.length === 1 && J(await call('GET', '/api/state?v=0')).accounts === undefined);
+    check('accounts: an officer without Zone submissions sees the full data but not the zone codes or the accounts', hstate.access === 'full' && hstate.me.name === 'Bro. Hassan' && Object.keys(hstate.zoneCodes).length === 0 && hstate.accounts === undefined && J(await call('GET', '/api/state?v=0', null, officer)).accounts.length === 1 && J(await call('GET', '/api/state?v=0')).accounts === undefined);
     const hop = (ops) => call('POST', '/api/op', { code: hcode, by: 'Someone else', note: 'officer change', ops });
     const hok = await hop([{ c: 'logs', id: 's1', v: { status: 'held' } }]), hno = await hop([{ c: 'competitions', id: 'c1', v: null }]);
     check('accounts: an officer changes their own section only', hok.status === 200 && J(hok).activity[0].who === 'Bro. Hassan' && hno.status === 403 && J(hno).denied === true && J(await call('GET', '/api/state?v=0')).competitions.some((c) => c.id === 'c1'));
@@ -167,6 +167,9 @@ function fakeUpstash() {
     check('accounts: an officer changes their own password; the old one stops working', J(await call('POST', '/api/check', { code: hcode })).ok === false && J(await call('POST', '/api/check', { code: 'hassan:newpass9' })).ok === true);
     await acct({ action: 'save', id: hid, user: 'hassan', name: 'Bro. Hassan', role: 'officer', areas: ['schedule', 'quiz'] });
     check('accounts: an admin adds a section without changing the password', (await call('GET', '/api/quiz/host?level=Junior', null, { 'X-Camp-Code': encodeURIComponent('hassan:newpass9') })).status === 200);
+    await acct({ action: 'save', id: hid, user: 'hassan', name: 'Bro. Hassan', role: 'officer', areas: ['zones'] });
+    const zh = 'hassan:newpass9', zstate = J(await call('GET', '/api/state?v=0', null, { 'X-Camp-Code': encodeURIComponent(zh) }));
+    check('accounts: an officer with Zone submissions sees the zone codes but cannot give a new one', Object.keys(zstate.zoneCodes).length === zstate.zones.length && zstate.accounts === undefined && (await call('POST', '/api/op', { code: zh, ops: [{ zoneCode: 'Agege' }] })).status === 403);
     await acct({ action: 'delete', id: hid });
     check('accounts: a removed account cannot sign in', J(await call('POST', '/api/check', { code: 'hassan:newpass9' })).ok === false);
     await acct({ action: 'save', user: 'keeper', name: 'Kept Officer', password: 'keepme12', role: 'admin' });

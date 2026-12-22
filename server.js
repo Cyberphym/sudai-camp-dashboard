@@ -266,7 +266,7 @@ function publicView(locked) {
    which only go out through /api/quiz, a question at a time, and the spelling bee's words (/api/bee).
    The zones' codes and the list of accounts (never the passwords) go to admins only; me: the account signed in. */
 const fullView = (who) => Object.assign({}, db, { access: 'full', quiz: undefined, bee: undefined, me: meOf(who),
-  zoneCodes: can(who, 'admin') ? db.zoneCodes : {}, accounts: can(who, 'admin') ? db.accounts.map(accountOut) : undefined });
+  zoneCodes: can(who, 'zones') ? db.zoneCodes : {}, accounts: can(who, 'admin') ? db.accounts.map(accountOut) : undefined });
 
 function send(res, status, body, type) {
   const data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
