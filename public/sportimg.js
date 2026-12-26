@@ -55,15 +55,16 @@
   }
 
   /* the matches of round `only` (with the third-place match beside the final), or of every round when `only` is not given */
-  function roundsOf(d, only) {
+  function roundsOf(d, only, done) {
     var rounds = d.rounds.map(function (r) { return { name: r.name, list: r.matches.filter(function (m) { return !m.bye; }) }; });
     if (d.third) rounds[rounds.length - 1].list.push(d.third);
+    if (done) rounds.forEach(function (r) { r.list = r.list.filter(played); });
     return rounds.filter(function (r, i) { return r.list.length && (only === undefined || only === i); });
   }
   /* fixtures: the matches in a grid of cards. One round: one or two columns of large cards, no heading (the pill names the round).
      Every round: a heading for each, and more columns (then scaled down) when there are many. */
-  function fixtures(x, d, only) {
-    var rounds = roundsOf(d, only), single = only !== undefined;
+  function fixtures(x, d, only, done) {
+    var rounds = roundsOf(d, only, done), single = only !== undefined;
     var HEAD = single ? 0 : 44, CH = single ? 128 : 104, GAP = single ? 16 : 12, avail = BOTTOM - TOP, cols = 2, H = 0;
     var height = function (c) { return rounds.reduce(function (n, r) { return n + HEAD + Math.ceil(r.list.length / c) * (CH + GAP); }, 0); };
     if (single) cols = rounds[0].list.length <= 4 ? 1 : 2; else for (cols = 2; cols < 4 && height(cols) > avail; cols++) {}
@@ -122,14 +123,15 @@
       var x = cv.getContext('2d'); x.drawImage(got[0], 0, 0, 1080, 1350);
       var anyPlayed = d.rounds.some(function (r) { return r.matches.some(played); }), one = only === undefined ? null : roundsOf(d, only)[0];
       if (only !== undefined && !one) { C.toast('This round has no matches'); return; }
-      var what = kind === 'bracket' ? 'Knockout bracket' : !one ? (anyPlayed ? 'Fixtures and results' : 'Fixtures') : (one.list.length === 1 ? one.name : only === d.rounds.length - 1 ? 'Final and third place' : one.name + (one.list.every(played) ? ' results' : one.list.some(played) ? ' fixtures and results' : ' fixtures'));
+      if (kind === 'results' && !anyPlayed) { C.toast('No match has a result yet'); return; }
+      var what = kind === 'bracket' ? 'Knockout bracket' : kind === 'results' ? 'Results' : !one ? (anyPlayed ? 'Fixtures and results' : 'Fixtures') : (one.list.length === 1 ? one.name : only === d.rounds.length - 1 ? 'Final and third place' : one.name + (one.list.every(played) ? ' results' : one.list.some(played) ? ' fixtures and results' : ' fixtures'));
       header(x, d, what);
-      if (kind === 'bracket') bracket(x, d); else fixtures(x, d, only);
+      if (kind === 'bracket') bracket(x, d); else fixtures(x, d, only, kind === 'results');
       if (kind === 'bracket' || !one || only === d.rounds.length - 1) tagline(x, d);
       var url; try { url = cv.toDataURL('image/jpeg', 0.92); } catch (e) { C.toast('This browser could not make the image'); return; }
-      var title = kind === 'bracket' ? 'Bracket image' : one ? one.name + ' image' : 'Fixtures image';
-      var file = (d.name + (d.category ? ' ' + d.category : '') + ' ' + (kind === 'bracket' ? 'bracket' : (one ? one.name + ' ' : '') + 'fixtures')).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg';
-      C.modal(title, '<img class="gm-shot" src="' + url + '" alt="' + C.esc(d.name) + ' ' + (kind === 'bracket' ? 'bracket' : 'fixtures') + '"><p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" download="' + file + '" href="' + url + '">Download</a>');
+      var title = kind === 'bracket' ? 'Bracket image' : kind === 'results' ? 'Results image' : one ? one.name + ' image' : 'Fixtures image';
+      var file = (d.name + (d.category ? ' ' + d.category : '') + ' ' + (kind === 'bracket' ? 'bracket' : kind === 'results' ? 'results' : (one ? one.name + ' ' : '') + 'fixtures')).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg';
+      C.modal(title, '<img class="gm-shot" src="' + url + '" alt="' + C.esc(d.name) + ' ' + (kind === 'bracket' ? 'bracket' : kind === 'results' ? 'results' : 'fixtures') + '"><p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" download="' + file + '" href="' + url + '">Download</a>');
     }, function () { C.toast('Could not load the image background. Check your connection.'); });
   }
   window.CAMP_SPORT = { image: image };
