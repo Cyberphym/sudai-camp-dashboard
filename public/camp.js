@@ -550,7 +550,7 @@
     return teams.slice().sort(function (x, y) { return (x._pos || 99) - (y._pos || 99) || x.zone.localeCompare(y.zone); });
   }
   /* when a match is played: the timetable item linked to this competition whose title names the round (and the match number, if it has one) */
-  function matchWhen(c, ref) {
+  function matchSlot(c, ref) {
     var b = c.bracket, list = db.sessions.filter(function (s) { return s.competition === c.id; }).sort(function (x, y) { return (x.date + x.start).localeCompare(y.date + y.start); });
     var fin = function (s) { return /final/i.test(s.title) && !/semi|quarter/i.test(s.title); }, s = null;
     if (ref === 'third') s = list.filter(function (x) { return /third/i.test(x.title); })[0] || list.filter(fin)[0];
@@ -558,15 +558,18 @@
       var c2 = list.filter(n === 1 ? fin : function (x) { return (n === 2 ? /semi-final/i : n === 4 ? /quarter-final/i : new RegExp('round of ' + n * 2 + '\\b', 'i')).test(x.title); });
       var numbered = c2.filter(function (x) { var k = /(?:match|final)\s+(\d+)/i.exec(x.title); return k && Number(k[1]) === mi + 1; });
       s = numbered[0] || (c2.length === 1 ? c2[0] : c2.length === n ? c2[mi] : null); }
-    if (!s) return '';
-    var d = new Date(s.date + 'T12:00:00');
-    return (isNaN(d) ? s.date : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })) + ', ' + t12(s.start);
+    return s || null;
   }
+  function shortDay(iso) { var d = new Date(iso + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+  function matchWhen(c, ref) { var s = matchSlot(c, ref); return s ? shortDay(s.date) + ', ' + t12(s.start) : ''; }
+  /* today (0) or tomorrow (1) on this device, as 2026-12-26 */
+  function isoDay(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   /* the bracket as plain data for the downloadable images (sportimg.js) */
   function koData(c) {
-    var b = c.bracket, one = function (m, ref, label) { return { a: m.a, b: m.b, sa: m.sa, sb: m.sb, pa: m.pa, pb: m.pb, bye: !!m.bye, win: mWinner(m), when: m.bye ? '' : matchWhen(c, ref), label: label || '' }; };
+    var b = c.bracket, one = function (m, ref, label) { var s = m.bye ? null : matchSlot(c, ref);
+      return { a: m.a, b: m.b, sa: m.sa, sb: m.sb, pa: m.pa, pb: m.pb, bye: !!m.bye, win: mWinner(m), when: s ? shortDay(s.date) + ', ' + t12(s.start) : '', date: s ? s.date : '', day: s ? shortDay(s.date) : '', time: s ? t12(s.start) : '', at: s ? s.date + s.start : '', label: label || '' }; };
     var fin = b.rounds[b.rounds.length - 1][0];
-    return { id: c.id, name: c.name, category: c.category || '', status: c.status, teams: teamsOf(c).length, champion: mWinner(fin) || '',
+    return { id: c.id, name: c.name, category: c.category || '', unit: unitOf(c) === 'goals' ? '' : unitOf(c), status: c.status, teams: teamsOf(c).length, champion: mWinner(fin) || '',
       rounds: b.rounds.map(function (round, ri) { return { name: roundName(round.length), matches: round.map(function (m, mi) { return one(m, ri + '-' + mi); }) }; }),
       third: b.third && !b.third.bye ? one(b.third, 'third', 'Third place') : null };
   }
@@ -581,7 +584,7 @@
     var free = db.zones.map(function (z) { return z.name; }).sort().filter(function (z) { return !teams.some(function (e) { return e.zone === z; }); });
     var teamRows = teams.map(function (e) { var n = (e.squad || []).length, avail = db.participants.filter(function (p) { return p.zone === e.zone; }).length;
       return '<li><div class="rowlist__main"><span class="rowlist__title">' + esc(e.zone) + '</span><span class="rowlist__meta">' + n + (c.squadMax > 1 ? ' of ' + c.squadMax : '') + ' ' + player(c, n) + ' registered' + (ed && !n ? ' · ' + avail + ' delegate' + (avail === 1 ? '' : 's') + ' from this zone at camp' : '') + '</span></div>' + (e._pos && e._pos <= 3 ? '<i class="m m--' + e._pos + '">' + MEDAL[e._pos] + '</i>' : '') + '<button class="btn btn--sm btn--quiet" data-squad="' + e.id + '">' + (ed && !b ? 'Team list' : 'View team') + '</button>' + (ed && !b ? '<button class="link" data-remove="' + e.id + '">Remove</button>' : '') + '</li>'; }).join('');
-    var bracket = !b ? '' : '<section class="card"><div class="card__head"><h2>Fixtures and results</h2>' + tag(c.status) + '</div><div class="toolbar ko-dl"><span>Download as an image</span><label class="field ko-dl__round"><select id="ko-round" aria-label="Fixtures of a round"><option value="">Fixtures of a round…</option>' + b.rounds.map(function (round, ri) { return round.some(function (m) { return !m.bye; }) ? '<option value="' + ri + '">' + roundName(round.length) + '</option>' : ''; }).join('') + '</select></label><button class="btn btn--sm btn--quiet" data-koimg="results">Results</button><button class="btn btn--sm btn--quiet" data-koimg="bracket">Bracket</button></div><div class="bracket">' + b.rounds.map(function (round, ri) {
+    var bracket = !b ? '' : '<section class="card"><div class="card__head"><h2>Fixtures and results</h2>' + tag(c.status) + '</div><div class="toolbar ko-dl"><span>Download as an image</span><label class="field ko-dl__round"><select id="ko-round" aria-label="Fixtures of a round"><option value="">Fixtures of a round…</option>' + b.rounds.map(function (round, ri) { return round.some(function (m) { return !m.bye; }) ? '<option value="' + ri + '">' + roundName(round.length) + '</option>' : ''; }).join('') + '</select></label><button class="btn btn--sm btn--quiet" data-koimg="today">Today\'s results</button><button class="btn btn--sm btn--quiet" data-koimg="tomorrow">Tomorrow\'s fixtures</button><button class="btn btn--sm btn--quiet" data-koimg="results">All results</button><button class="btn btn--sm btn--quiet" data-koimg="bracket">Bracket</button></div><div class="bracket">' + b.rounds.map(function (round, ri) {
       return '<div class="bracket__round"><p class="bracket__title">' + roundName(round.length) + '</p>' + round.map(function (m, mi) { return matchCard(c, m, ri + '-' + mi); }).join('') + (ri === b.rounds.length - 1 && b.third ? matchCard(c, b.third, 'third', 'Third place') : '') + '</div>'; }).join('') + '</div></section>';
     var pending = b ? b.rounds.reduce(function (n, round) { return n + round.filter(function (m) { return !m.bye && !mPlayed(m); }).length; }, 0) + (b.third && !b.third.bye && !mPlayed(b.third) ? 1 : 0) : 0;
     return head('Competitions', esc(compLabel(c)), (s ? esc(dayOf(s.date).label) + ', ' + t12(s.start) + '. ' : '') + koSummary(c) + (eligText(c) ? ' ' + esc(eligText(c)) : '') + (c.notes ? ' ' + esc(c.notes) : ''),
@@ -642,7 +645,7 @@
         setC(function (rec) { rec.bracket = buildBracket(teams.map(function (e) { return e.zone; }), champOnly(c)); rec.status = 'In progress'; }, 'Generated the fixtures for ' + compLabel(c) + ' (' + teams.length + ' teams)', 'Fixtures generated'); }); });
     $$('[data-match]').forEach(function (el) { var open = function () { matchModal(c, el.dataset.match); }; el.addEventListener('click', open); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }); });
     var kr = $('#ko-round'); if (kr) kr.addEventListener('change', function () { if (kr.value !== '' && window.CAMP_SPORT) window.CAMP_SPORT.image('fixtures', koData(c), Number(kr.value)); kr.value = ''; });
-    $$('[data-koimg]').forEach(function (bt) { bt.addEventListener('click', function () { if (window.CAMP_SPORT) window.CAMP_SPORT.image(bt.dataset.koimg, koData(c)); }); });
+    $$('[data-koimg]').forEach(function (bt) { bt.addEventListener('click', function () { var k = bt.dataset.koimg; if (window.CAMP_SPORT) window.CAMP_SPORT.image(k, koData(c), k === 'today' ? isoDay(0) : k === 'tomorrow' ? isoDay(1) : undefined); }); });
     var fin = $('#ko-finish'); if (fin) fin.addEventListener('click', function () { setC(function (rec) { rec.status = 'Completed'; }, compLabel(c) + ' marked as completed', 'Completed. Medals added to the leaderboard'); });
     var ro = $('#ko-reopen'); if (ro) ro.addEventListener('click', function () { setC(function (rec) { rec.status = 'In progress'; }, 'Reopened ' + compLabel(c)); });
     var rs = $('#ko-reset'); if (rs) rs.addEventListener('click', function () { confirmBox('Start the draw again?', 'The fixtures and every score entered for ' + esc(compLabel(c)) + ' are removed. The teams and their lists are kept.', 'Remove fixtures', function () { setC(function (rec) { delete rec.bracket; rec.status = 'Upcoming'; }, 'Removed the fixtures for ' + compLabel(c)); }); });

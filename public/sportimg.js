@@ -2,8 +2,8 @@
    The background is assets/img/sports-board.jpg, exported from the Figma "Graphics" page frame
    "Dashboard / Sports board background (fixtures, bracket)": pattern, Youth-wing tab, 36th ITC logo, theme,
    mosque and social footer. Everything else is drawn here on a canvas in Hanken Grotesk.
-   camp.js hands over plain data (koData): { name, category, teams, champion, rounds: [{ name, matches }], third },
-   match = { a, b, sa, sb, pa, pb, bye, win, when, label }. Raise BG_VERSION when the background changes. */
+   camp.js hands over plain data (koData): { name, category, unit, teams, champion, rounds: [{ name, matches }], third },
+   match = { a, b, sa, sb, pa, pb, bye, win, when, date, day, time, at, label }. Raise BG_VERSION when the background changes. */
 (function () {
   'use strict';
   var C = window.CAMP, BG_VERSION = 1, bg = null;
@@ -31,7 +31,7 @@
     x.textAlign = 'center'; x.font = '800 30px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.4)'; x.shadowBlur = 12;
     x.fillText(fit(x, 'Champions: ' + d.champion, 900), 540, 1228); x.shadowColor = 'transparent';
   }
-  /* one match: an optional strip (date and time, label) over the two zones with their scores */
+  /* one match on the bracket: an optional strip (date and time, label) over the two zones with their scores */
   function card(x, m, a, b, w, h, strip, fs) {
     x.shadowColor = 'rgba(8,8,51,.22)'; x.shadowBlur = 12; x.shadowOffsetY = 5; rrect(x, a, b, w, h, 10);
     x.fillStyle = grad(x, b, b + h, '#f6fbff', '#dcefff'); x.fill(); x.shadowColor = 'transparent';
@@ -54,21 +54,65 @@
     });
   }
 
+  /* a zone's crest: a shield with its initials (the zones have no badges) */
+  function initials(n) { var w = String(n).split(/[\s\-]+/).filter(Boolean); return (w.length > 1 ? w[0].charAt(0) + w[1].charAt(0) : String(n).slice(0, 2)).toUpperCase(); }
+  function crest(x, cx, cy, s, name, dim, gold) {
+    var w = s * 0.43, t = cy - s / 2;
+    x.save(); if (dim) x.globalAlpha = 0.5;
+    x.beginPath(); x.moveTo(cx - w, t); x.lineTo(cx + w, t); x.lineTo(cx + w, t + s * 0.52); x.quadraticCurveTo(cx + w, t + s * 0.84, cx, t + s); x.quadraticCurveTo(cx - w, t + s * 0.84, cx - w, t + s * 0.52); x.closePath();
+    x.shadowColor = 'rgba(8,8,51,.25)'; x.shadowBlur = 8; x.shadowOffsetY = 3; x.fillStyle = name ? grad(x, t, t + s, '#3d3ba8', '#0a75b8') : '#c3cbdb'; x.fill(); x.shadowColor = 'transparent';
+    x.lineJoin = 'round'; x.lineWidth = Math.max(2, s * 0.06); x.strokeStyle = gold ? '#f5b942' : '#ffffff'; x.stroke();
+    x.textAlign = 'center'; x.font = '800 ' + Math.round(s * 0.36) + 'px ' + HF; x.fillStyle = '#ffffff'; x.fillText(name ? initials(name) : '?', cx, cy + s * 0.08);
+    x.restore();
+  }
+  /* one match, football style: a dark strip (round, day, time), a crest and name on each side, the score or VS in the middle */
+  function match(x, m, a, b, w, h, strip, unit) {
+    var SH = 34, done = played(m), top = b + SH, s = 64, cy = top + 14 + s / 2, nf = w >= 600 ? 26 : w >= 440 ? 21 : 17, ny = cy + s / 2 + nf + 8, mx = a + w / 2;
+    x.shadowColor = 'rgba(8,8,51,.28)'; x.shadowBlur = 16; x.shadowOffsetY = 6; rrect(x, a, b, w, h, 14); x.fillStyle = grad(x, b, b + h, '#ffffff', '#e4f1fd'); x.fill(); x.shadowColor = 'transparent';
+    x.save(); rrect(x, a, b, w, h, 14); x.clip(); x.fillStyle = grad(x, b, b + SH, '#2b2a7e', '#1b1a5c'); x.fillRect(a, b, w, SH);
+    x.fillStyle = '#e6284b'; x.fillRect(a, b + SH - 3, w, 3); x.restore();
+    x.textAlign = 'center'; x.font = '700 ' + (w >= 440 ? 15 : 13) + 'px ' + HF; x.fillStyle = m.label ? '#fde3cc' : '#ffffff'; x.fillText(fit(x, strip.toUpperCase(), w - 28), mx, b + 22);
+    [[m.a, a + w * 0.21, m.b], [m.b, a + w * 0.79, m.a]].forEach(function (t) {
+      var won = done && m.win === t[0];
+      crest(x, t[1], cy, s, t[0], done && !won, won);
+      x.textAlign = 'center'; x.font = (t[0] && (won || !done) ? '800 ' : '600 ') + nf + 'px ' + HF; x.fillStyle = !t[0] ? '#8a94ad' : done && !won ? '#6b7896' : NAVY;
+      x.fillText(fit(x, t[0] || (m.bye && t[2] ? 'Bye' : 'To be decided'), w * 0.4), t[1], ny);
+    });
+    if (done) {
+      var bw = Math.min(170, w * 0.3), fs = Math.round(Math.min(s * 0.66, bw * 0.34));
+      rrect(x, mx - bw / 2, cy - s / 2 + 2, bw, s - 4, 10); x.fillStyle = grad(x, cy - s / 2, cy + s / 2, '#2b2a7e', '#141422'); x.fill();
+      x.font = '800 ' + fs + 'px ' + HF; x.fillStyle = '#ffffff'; x.fillText(m.sa + '  –  ' + m.sb, mx, cy + fs * 0.35);
+      x.font = '700 ' + (w >= 440 ? 13 : 11) + 'px ' + HF; x.fillStyle = has(m.pa) ? '#c2410c' : BLUE; x.fillText(has(m.pa) ? 'PENALTIES ' + m.pa + ' – ' + m.pb : unit ? 'RESULT' : 'FULL TIME', mx, ny - 3);
+    } else {
+      var r = s * 0.4; x.beginPath(); x.arc(mx, cy, r, 0, Math.PI * 2); x.fillStyle = '#e6284b'; x.fill();
+      x.font = '800 ' + Math.round(r * 0.8) + 'px ' + HF; x.fillStyle = '#ffffff'; x.fillText('VS', mx, cy + r * 0.29);
+      x.strokeStyle = 'rgba(43,42,126,.18)'; x.lineWidth = 2; x.beginPath(); x.moveTo(mx - r - 10, cy); x.lineTo(mx - w * 0.1, cy); x.moveTo(mx + r + 10, cy); x.lineTo(mx + w * 0.1, cy); x.stroke();
+      if (m.time) { x.font = '800 ' + (w >= 440 ? 18 : 14) + 'px ' + HF; x.fillStyle = NAVY; x.fillText(m.time.toUpperCase(), mx, ny - 2); }
+    }
+  }
+
   /* the matches of round `only` (with the third-place match beside the final), or of every round when `only` is not given */
   function roundsOf(d, only, done) {
-    var rounds = d.rounds.map(function (r) { return { name: r.name, list: r.matches.filter(function (m) { return !m.bye; }) }; });
-    if (d.third) rounds[rounds.length - 1].list.push(d.third);
+    var rounds = d.rounds.map(function (r) { return { name: r.name, list: r.matches.filter(function (m) { return !m.bye; }).map(function (m) { m.round = r.name; return m; }) }; });
+    if (d.third) { d.third.round = 'Third place'; rounds[rounds.length - 1].list.push(d.third); }
     if (done) rounds.forEach(function (r) { r.list = r.list.filter(played); });
     return rounds.filter(function (r, i) { return r.list.length && (only === undefined || only === i); });
   }
-  /* fixtures: the matches in a grid of cards. One round: one or two columns of large cards, no heading (the pill names the round).
-     Every round: a heading for each, and more columns (then scaled down) when there are many. */
-  function fixtures(x, d, only, done) {
-    var rounds = roundsOf(d, only, done), single = only !== undefined;
-    var HEAD = single ? 0 : 44, CH = single ? 128 : 104, GAP = single ? 16 : 12, avail = BOTTOM - TOP, cols = 2, H = 0;
+  /* the matches on the timetable for one day (2026-12-27), in time order, whatever their round; only those played when `done` */
+  function dayOf(d, date, done) {
+    var list = []; roundsOf(d, undefined, done).forEach(function (r) { r.list.forEach(function (m) { if (m.date === date) list.push(m); }); });
+    list.sort(function (p, q) { return p.at < q.at ? -1 : p.at > q.at ? 1 : 0; });
+    return list.length ? [{ name: '', list: list }] : [];
+  }
+  /* fixtures: the matches in a grid of cards. One round or one day: one or two columns of large cards, no heading (the pill says which).
+     Every round: a heading for each, and more columns (then scaled down) when there are many. `by` is 'round', 'day' or 'all'. */
+  function fixtures(x, rounds, by, unit) {
+    var single = by !== 'all';
+    var HEAD = single ? 0 : 44, CH = 160, GAP = single ? 18 : 12, avail = BOTTOM - TOP, cols = 2, H = 0;
     var height = function (c) { return rounds.reduce(function (n, r) { return n + HEAD + Math.ceil(r.list.length / c) * (CH + GAP); }, 0); };
-    if (single) cols = rounds[0].list.length <= 4 ? 1 : 2; else for (cols = 2; cols < 4 && height(cols) > avail; cols++) {}
-    H = height(cols); var w = single && cols === 1 ? 640 : (CW - (cols - 1) * GAP) / cols, k = Math.min(single ? 1.5 : 1, avail / H, 1000 / (cols * w + (cols - 1) * GAP)), y = 0;
+    if (single) cols = rounds[0].list.length <= 4 ? 1 : 2; else for (cols = 2; cols < 3 && height(cols) > avail; cols++) {}
+    H = height(cols); var w = single && cols === 1 ? 660 : (CW - (cols - 1) * GAP) / cols, k = Math.min(single ? 1.4 : 1, avail / H, 1000 / (cols * w + (cols - 1) * GAP)), y = 0;
+    var strip = function (m) { var t = played(m) ? m.time : '', p = by === 'day' ? [m.label || String(m.round || '').replace(/finals$/, 'final'), t] : [m.label, m.day, t]; if (!m.time && !played(m)) p.push('Time to be announced'); p = p.filter(Boolean); return p.join('  ·  '); };
     x.save(); x.translate(540, TOP + Math.max(0, (avail - H * k) / 2)); x.scale(k, k); x.translate(-540, 0);
     rounds.forEach(function (r) {
       if (single) return grid(r);
@@ -82,7 +126,7 @@
     function grid(r) {
       for (var i = 0; i < r.list.length; i += cols) {
         var row = r.list.slice(i, i + cols), rw = row.length * w + (row.length - 1) * GAP, a = 540 - rw / 2;
-        row.forEach(function (m, j) { card(x, m, a + j * (w + GAP), y, w, CH, single ? 38 : 30, single ? 28 : cols === 2 ? 23 : cols === 3 ? 21 : 19); });
+        row.forEach(function (m, j) { match(x, m, a + j * (w + GAP), y, w, CH, strip(m), unit); });
         y += CH + GAP;
       }
     }
@@ -115,23 +159,38 @@
     }
   }
 
+  /* kind: 'fixtures' (only = the round's number), 'results' (every match played), 'bracket',
+     'today' (only = a date: that day's results) or 'tomorrow' (only = a date: that day's fixtures) */
   function image(kind, d, only) {
     if (!d || !d.rounds || !d.rounds.length) return;
+    var day = kind === 'today' || kind === 'tomorrow', rounds, what, name, by = 'all';
+    var anyPlayed = d.rounds.some(function (r) { return r.matches.some(played); }) || (d.third && played(d.third));
+    if (kind === 'bracket') { what = 'Knockout bracket'; name = 'bracket'; }
+    else if (day) {
+      rounds = dayOf(d, only, kind === 'today'); by = 'day';
+      if (!rounds.length) { C.toast(kind === 'today' ? 'No match on the timetable for today has a result yet' : 'No match is on the timetable for tomorrow'); return; }
+      what = (kind === 'today' ? 'Results' : 'Fixtures') + '  ·  ' + rounds[0].list[0].day; name = (kind === 'today' ? 'results ' : 'fixtures ') + rounds[0].list[0].day;
+    } else if (kind === 'results') {
+      if (!anyPlayed) { C.toast('No match has a result yet'); return; }
+      rounds = roundsOf(d, undefined, true); what = 'Results'; name = 'results';
+    } else {
+      rounds = roundsOf(d, only);
+      if (!rounds.length) { C.toast('This round has no matches'); return; }
+      if (only === undefined) { what = anyPlayed ? 'Fixtures and results' : 'Fixtures'; name = 'fixtures'; }
+      else { var one = rounds[0]; by = 'round'; name = one.name + ' fixtures';
+        what = one.list.length === 1 ? one.name : only === d.rounds.length - 1 ? 'Final and third place' : one.name + (one.list.every(played) ? ' results' : one.list.some(played) ? ' fixtures and results' : ' fixtures'); }
+    }
     C.toast('Preparing the image…');
     Promise.all([loadBg(), fonts()]).then(function (got) {
       var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
       var x = cv.getContext('2d'); x.drawImage(got[0], 0, 0, 1080, 1350);
-      var anyPlayed = d.rounds.some(function (r) { return r.matches.some(played); }), one = only === undefined ? null : roundsOf(d, only)[0];
-      if (only !== undefined && !one) { C.toast('This round has no matches'); return; }
-      if (kind === 'results' && !anyPlayed) { C.toast('No match has a result yet'); return; }
-      var what = kind === 'bracket' ? 'Knockout bracket' : kind === 'results' ? 'Results' : !one ? (anyPlayed ? 'Fixtures and results' : 'Fixtures') : (one.list.length === 1 ? one.name : only === d.rounds.length - 1 ? 'Final and third place' : one.name + (one.list.every(played) ? ' results' : one.list.some(played) ? ' fixtures and results' : ' fixtures'));
       header(x, d, what);
-      if (kind === 'bracket') bracket(x, d); else fixtures(x, d, only, kind === 'results');
-      if (kind === 'bracket' || !one || only === d.rounds.length - 1) tagline(x, d);
+      if (kind === 'bracket') bracket(x, d); else fixtures(x, rounds, by, d.unit);
+      if (kind === 'bracket' || kind === 'results' || (kind === 'fixtures' && (only === undefined || only === d.rounds.length - 1))) tagline(x, d);
       var url; try { url = cv.toDataURL('image/jpeg', 0.92); } catch (e) { C.toast('This browser could not make the image'); return; }
-      var title = kind === 'bracket' ? 'Bracket image' : kind === 'results' ? 'Results image' : one ? one.name + ' image' : 'Fixtures image';
-      var file = (d.name + (d.category ? ' ' + d.category : '') + ' ' + (kind === 'bracket' ? 'bracket' : kind === 'results' ? 'results' : (one ? one.name + ' ' : '') + 'fixtures')).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg';
-      C.modal(title, '<img class="gm-shot" src="' + url + '" alt="' + C.esc(d.name) + ' ' + (kind === 'bracket' ? 'bracket' : kind === 'results' ? 'results' : 'fixtures') + '"><p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" download="' + file + '" href="' + url + '">Download</a>');
+      var title = name.charAt(0).toUpperCase() + name.slice(1) + ' image';
+      var file = (d.name + (d.category ? ' ' + d.category : '') + ' ' + name).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg';
+      C.modal(title, '<img class="gm-shot" src="' + url + '" alt="' + C.esc(d.name + ' ' + name) + '"><p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" download="' + file + '" href="' + url + '">Download</a>');
     }, function () { C.toast('Could not load the image background. Check your connection.'); });
   }
   window.CAMP_SPORT = { image: image };
