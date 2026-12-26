@@ -804,7 +804,7 @@
   window.CAMP = { view: view, esc: esc, toast: toast, modal: modal, confirmBox: confirmBox, fg: fg, sel: sel, txt: txt, head: head, signIn: signIn, canEdit: canEdit, can: can, say: say, ord: ord, fmtWhen: fmtWhen, icon: icon,
     db: function () { return db; }, me: function () { return me; }, mode: function () { return mode; }, PUBLIC: PUBLIC,
     /* zone submissions (zone.js) also uses these */
-    whyNot: whyNot, eligText: eligText, compLabel: compLabel, gName: gName, uid: uid, byId: byId, participantModal: participantModal, render: render, tag: tag };
+    whyNot: whyNot, eligText: eligText, compLabel: compLabel, gName: gName, uid: uid, nextNo: nextNo, byId: byId, participantModal: participantModal, render: render, tag: tag };
 
   window.addEventListener('hashchange', render);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#modal-root').innerHTML) { $('#modal-root').innerHTML = ''; if (pending) render(); } });

@@ -2,7 +2,7 @@
    #/zone         zone coordinators, on the public page (/live#/zone) or the dashboard: open their zone with its zone code,
                   then put forward representatives for each competition (all except class exams and paper presentation):
                   picked from the zone's delegates on the participant list, or typed in when they are not on it yet.
-   #/submissions  officers: check each name against the camp registration (registered and paid), then accept it (it joins
+   #/submissions  officers: a list of zones; selecting one opens a window with its names. Check each name against the camp registration (registered and paid), then accept it (it joins
                   the competition; a typed name is first matched to a participant or added as one) or reject it with a
                   reason the zone sees. Also the zone codes, and the switch that opens or closes submissions.
    ES5 on purpose, like camp.js, for old phones. */
@@ -15,7 +15,7 @@
   var ZKEY = 'sudai-zone-code';
   var TYPES = ['Qur’an', 'Quiz', 'Sport', 'Other'];
   var zs = { code: (function () { try { return localStorage.getItem(ZKEY) || ''; } catch (e) { return ''; } })(), v: null, err: '', loading: false, sig: '', newOpen: {}, poll: null };
-  var ss = { tab: 'pending', zone: '', comp: '' };
+  var ss = { tab: 'zones', from: '' };
 
   /* ---------------------------------------------------------------- talking to the server */
   function load(quiet) {
@@ -143,26 +143,109 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   }
   var message = function (zone, code) { return 'Put forward ' + zone + ' zone’s representatives for the camp competitions at ' + zoneLink() + ' with your zone code: ' + code; };
-  function subRow(n, db) {
+  /* one name a zone put forward, as a line in that zone's window */
+  function subItem(n, db) {
     var c = C.byId('competitions', n.comp), p = n.participant && C.byId('participants', n.participant);
     var guess = !p && db.participants.filter(function (x) { return x.name.toLowerCase() === n.name.toLowerCase(); })[0];
     var why = c && p ? C.whyNot(c, p) : c ? C.whyNot(Object.assign({}, c, { cats: null }), n) : [];
     var who = '<span class="cell-title">' + esc(n.name) + '</span><span class="zn-meta">' + esc([C.gName(n.gender), n.cls, n.reg ? 'Reg. no. ' + n.reg : ''].filter(Boolean).join(' · ')) + '</span>' +
       '<span class="zn-match' + (p ? ' is-on' : '') + '">' + (p ? 'On the participant list as ' + esc(p.no) : guess ? 'Possible match: ' + esc(guess.no + ' ' + guess.name + ' (' + guess.zone + ')') : 'Not on the participant list yet') + '</span>' +
-      (why.length && n.status === 'pending' ? '<span class="zn-why">May not fit: ' + esc(why.join('; ')) + '</span>' : '');
-    var acts = n.status === 'pending' ? '<button class="btn btn--primary btn--sm" data-accept="' + esc(n.id) + '">Accept</button> <button class="btn btn--quiet btn--sm" data-reject="' + esc(n.id) + '">Reject</button>' :
-      n.status === 'accepted' ? '<span class="zn-meta">Accepted by ' + esc(n.by || 'an officer') + (n.done ? ', ' + esc(C.fmtWhen(n.done)) : '') + '</span>' :
-      '<span class="zn-meta">' + esc(n.reason || 'No reason given') + '</span> <button class="link" data-reopen="' + esc(n.id) + '">Check again</button>';
-    return '<tr><td data-l="Zone">' + esc(n.zone) + '</td><td data-l="Competition">' + (c ? '<a class="link" href="#/competition/' + c.id + '">' + esc(C.compLabel(c)) + '</a>' : 'Removed competition') + '</td><td data-main>' + who + '</td><td data-l="Sent">' + esc(C.fmtWhen(n.at)) + '</td><td class="acts">' + acts + ' <button class="link zn-remove" data-remove="' + esc(n.id) + '">Remove</button></td></tr>';
+      (why.length && n.status === 'pending' ? '<span class="zn-why">May not fit: ' + esc(why.join('; ')) + '</span>' : '') +
+      (n.status === 'accepted' ? '<span class="zn-meta">Accepted by ' + esc(n.by || 'an officer') + (n.done ? ', ' + esc(C.fmtWhen(n.done)) : '') + '</span>' : n.status === 'rejected' ? '<span class="zn-meta">Not accepted: ' + esc(n.reason || 'no reason given') + '</span>' : '<span class="zn-meta">Sent ' + esc(C.fmtWhen(n.at)) + '</span>');
+    var acts = n.status === 'pending' ? '<button class="btn btn--primary btn--sm" data-accept="' + esc(n.id) + '">Accept</button><button class="btn btn--quiet btn--sm" data-reject="' + esc(n.id) + '">Reject</button>' :
+      n.status === 'accepted' ? '<span class="tag tag--good">Accepted</span>' : '<span class="tag tag--bad">Not accepted</span><button class="link" data-reopen="' + esc(n.id) + '">Check again</button>';
+    return '<li class="zn-item"><div class="zn-item__who">' + who + '</div><div class="zn-item__acts">' + acts + '<button class="link zn-remove" data-remove="' + esc(n.id) + '">Remove</button></div></li>';
+  }
+  var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+  var nomsOf = function (zone) { return (C.db().nominations || []).filter(function (n) { return !zone || n.zone === zone; }); };
+  var pendingOf = function (zone) { return nomsOf(zone).filter(function (n) { return n.status === 'pending'; }); };
+  /* a zone's window: everyone the zone put forward, competition by competition, with the officers' buttons */
+  function openZone(zone) {
+    var db = C.db(), noms = nomsOf(zone), pend = noms.filter(function (n) { return n.status === 'pending'; }).length;
+    var count = function (s) { return noms.filter(function (n) { return n.status === s; }).length; };
+    var order = db.competitions.map(function (c) { return c.id; }), ids = noms.map(function (n) { return n.comp; }).filter(function (x, i, a) { return a.indexOf(x) === i; })
+      .sort(function (x, y) { return (order.indexOf(x) < 0 ? 999 : order.indexOf(x)) - (order.indexOf(y) < 0 ? 999 : order.indexOf(y)); });
+    var rank = { pending: 0, rejected: 1, accepted: 2 };
+    var body = !noms.length ? '<p>This zone has no names on its list now.</p>' :
+      '<div class="zn-sum"><span><b>' + noms.length + '</b> ' + (noms.length === 1 ? 'name' : 'names') + '</span><span><b>' + pend + '</b> awaiting a check</span><span><b>' + count('accepted') + '</b> accepted</span><span><b>' + count('rejected') + '</b> not accepted</span></div>' +
+      ids.map(function (id) {
+        var c = C.byId('competitions', id), list = noms.filter(function (n) { return n.comp === id; }).sort(function (x, y) { return rank[x.status] - rank[y.status] || (x.at < y.at ? -1 : 1); });
+        return '<h3 class="zn-group">' + (c ? esc(C.compLabel(c)) : 'Removed competition') + ' <span>' + plural(list.length, 'name', 'names') + '</span></h3><ul class="zn-items">' + list.map(function (n) { return subItem(n, db); }).join('') + '</ul>';
+      }).join('');
+    var m = C.modal(esc(zone) + ' zone', body, '<button class="btn btn--quiet" data-close>Close</button>' + (pend ? '<button class="btn btn--primary" id="zn-allzone">Approve all (' + pend + ')</button>' : ''));
+    $('.modal__box', m.root).classList.add('modal__box--wide');
+    var nom = function (id) { return noms.filter(function (n) { return n.id === id; })[0]; };
+    var on = function (attr, fn) { $$('[data-' + attr + ']', m.root).forEach(function (b) { b.addEventListener('click', function () { var n = nom(b.getAttribute('data-' + attr)); if (n) { ss.from = zone; fn(n); } }); }); };
+    on('accept', accept); on('reject', reject); on('remove', removeNom); on('reopen', checkAgain);
+    var all = $('#zn-allzone', m.root); if (all) all.addEventListener('click', function () { ss.from = zone; approveAll(zone); });
+  }
+  /* after an officer's action that started in a zone's window, show that window again with what changed */
+  function back() { var z = ss.from; ss.from = ''; if (z) openZone(z); }
+  function backOnCancel() { $$('#modal-root [data-close]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(back, 0); }); }); }
+  function checkAgain(n) {
+    var rec = JSON.parse(JSON.stringify(n)); delete rec.id; rec.status = 'pending'; rec.reason = ''; delete rec.done;
+    C.say([{ c: 'nominations', id: n.id, v: rec }], 'Moved ' + n.name + ' (' + n.zone + ') back to awaiting a check').then(function (ok) { if (ok) toast(n.name + ' is awaiting a check again'); back(); });
+  }
+  /* Approve all: every name awaiting a check (of one zone, or of all zones) is accepted in one go. A name not on the participant list
+     is matched to a delegate of the same zone with the same name, or added as a new participant. The limits still hold: a name that
+     would put a zone over its number of representatives or team members stays awaiting a check. */
+  function planAll(zone) {
+    var db = C.db(), people = db.participants.slice(), entries = db.entries.map(function (e) { return JSON.parse(JSON.stringify(e)); });
+    var ops = [], changed = {}, left = [], done = 0, added = 0, misfit = 0;
+    var same = function (x, y) { return String(x).replace(/\s+/g, ' ').trim().toLowerCase() === String(y).replace(/\s+/g, ' ').trim().toLowerCase(); };
+    var person = function (id) { return people.filter(function (x) { return x.id === id; })[0]; };
+    pendingOf(zone).sort(function (x, y) { return x.at < y.at ? -1 : 1; }).forEach(function (n, i) {
+      var c = C.byId('competitions', n.comp); if (!c) { left.push('the competition was removed'); return; }
+      var p = (n.participant && person(n.participant)) || people.filter(function (x) { return x.zone === n.zone && same(x.name, n.name); })[0], fresh = false;
+      if (!p) {
+        if (String(n.name || '').trim().length < 3 || !n.gender) { left.push('no name, or brother or sister not given'); return; }
+        p = { id: C.uid('p') + i, no: C.nextNo(added), name: n.name, gender: n.gender, category: '', zone: n.zone, cls: n.cls || '', house: '', phone: '', reg: n.reg || '' }; fresh = true;
+      }
+      if (c.entrant === 'zone') {
+        if (c.bracket) { left.push('the draw has been made'); return; }
+        var e = entries.filter(function (x) { return x.comp === c.id && x.zone === n.zone; })[0];
+        if (e) {
+          e.squad = e.squad || [];
+          if (e.squad.indexOf(p.id) < 0) { if (c.squadMax && e.squad.length >= c.squadMax) { left.push('the zone’s team list is full'); return; } e.squad.push(p.id); changed[e.id] = 1; }
+        } else { e = { id: C.uid('e') + i, comp: c.id, zone: n.zone, score: '', squad: [p.id] }; entries.push(e); changed[e.id] = 1; }
+      } else if (!entries.some(function (x) { return x.comp === c.id && x.participant === p.id; })) {
+        var have = entries.filter(function (x) { var q = x.comp === c.id && x.participant && person(x.participant); return q && q.zone === p.zone; }).length;
+        if (c.perZone && have >= c.perZone) { left.push('the zone already has its ' + (c.perZone === 1 ? 'representative' : c.perZone + ' representatives')); return; }
+        var ne = { id: C.uid('e') + i, comp: c.id, participant: p.id, score: '' }; entries.push(ne); changed[ne.id] = 1;
+      }
+      if (fresh) { people.push(p); added++; var pv = JSON.parse(JSON.stringify(p)); delete pv.id; ops.push({ c: 'participants', id: p.id, v: pv }); }
+      if (C.whyNot(c, p).length) misfit++;
+      var rec = JSON.parse(JSON.stringify(n)); delete rec.id; rec.status = 'accepted'; rec.participant = p.id; rec.reason = ''; rec.by = meName(); rec.done = new Date().toISOString();
+      ops.push({ c: 'nominations', id: n.id, v: rec }); done++;
+    });
+    entries.forEach(function (e) { if (!changed[e.id]) return; var v = JSON.parse(JSON.stringify(e)); delete v.id; delete v._pos; ops.push({ c: 'entries', id: e.id, v: v }); });
+    /* participants first, then their entries, then the names themselves */
+    var kind = { participants: 0, entries: 1, nominations: 2 }; ops.sort(function (x, y) { return kind[x.c] - kind[y.c]; });
+    var why = left.filter(function (x, i, a) { return a.indexOf(x) === i; });
+    return { ops: ops, done: done, added: added, misfit: misfit, left: left.length, why: why };
+  }
+  function approveAll(zone) {
+    var pl = planAll(zone), of = zone ? ' from ' + zone + ' zone' : '';
+    var stay = pl.left ? ' ' + plural(pl.left, 'name stays', 'names stay') + ' awaiting a check (' + pl.why.join('; ') + ').' : '';
+    if (!pl.done) { toast(pl.left ? 'None can be approved: ' + pl.why.join('; ') : 'Nothing is awaiting a check'); back(); return; }
+    C.confirmBox('Approve ' + plural(pl.done, 'name', 'names') + esc(of) + '?',
+      (pl.done === 1 ? 'The name joins its competition' : 'All ' + pl.done + ' names join their competitions') + ' without being checked one by one against the camp registration (registered and paid).' +
+      (pl.added ? ' ' + plural(pl.added, 'person who is', 'people who are') + ' not on the participant list yet ' + (pl.added === 1 ? 'is' : 'are') + ' added to it.' : '') +
+      (pl.misfit ? ' ' + plural(pl.misfit, 'name does', 'names do') + ' not fit the rules of the competition and ' + (pl.misfit === 1 ? 'is' : 'are') + ' approved anyway.' : '') + esc(stay),
+      'Approve all', function () {
+        C.say(pl.ops, 'Approved ' + plural(pl.done, 'name', 'names') + ' put forward by ' + (zone ? zone + ' zone' : 'zones')).then(function (ok) { if (ok) toast(plural(pl.done, 'name', 'names') + ' approved' + (pl.left ? ', ' + pl.left + ' left awaiting a check' : '')); back(); });
+      });
+    backOnCancel();
   }
   C.view.submissions = function () {
     var db = C.db();
     if (!C.canEdit() && C.me()) return C.head('Zone submissions', 'Representatives put forward by zones', 'Your account does not include Zone submissions. Ask an admin to add it.', '');
     if (!C.canEdit()) return C.head('Zone submissions', 'Representatives put forward by zones', 'Zone coordinators put forward their representatives on the zone page. Only signed-in officers can see and check them.', '<button class="btn btn--primary" data-signin>Sign in to check</button>');
-    var all = db.nominations || [], count = function (s) { return all.filter(function (n) { return n.status === s; }).length; };
-    var tabs = [['pending', 'Awaiting check', count('pending')], ['accepted', 'Accepted', count('accepted')], ['rejected', 'Not accepted', count('rejected')]].concat(C.can('zones') ? [['codes', 'Zone codes', null]] : []);
-    if (ss.tab === 'codes' && !C.can('zones')) ss.tab = 'pending';   /* the zones' codes are for accounts with Zone submissions; only an admin gives a new one */
-    var top = C.head('Zone submissions', 'Representatives put forward by zones', 'Zone coordinators put forward their representatives on the zone page, with their zone’s code. Check each name against the camp registration (registered and paid) before accepting it: an accepted name joins the competition.',
+    var all = db.nominations || [], count = function (s, z) { return all.filter(function (n) { return n.status === s && (!z || n.zone === z); }).length; };
+    var zones = all.map(function (n) { return n.zone; }).filter(function (z, i, a) { return a.indexOf(z) === i; });
+    var tabs = [['zones', 'Zones', zones.length]].concat(C.can('zones') ? [['codes', 'Zone codes', null]] : []);
+    if (ss.tab !== 'codes' || !C.can('zones')) ss.tab = 'zones';   /* the zones' codes are for accounts with Zone submissions; only an admin gives a new one */
+    var top = C.head('Zone submissions', 'Representatives put forward by zones', 'Zone coordinators put forward their representatives on the zone page, with their zone’s code. Select a zone to see its names. Check each name against the camp registration (registered and paid) before accepting it: an accepted name joins the competition.',
       '<label class="switch"><input type="checkbox" id="zn-openall"' + (db.settings.zoneClosed ? '' : ' checked') + '><i></i><span>Zones can put forward names</span></label>') +
       '<div class="tabs">' + tabs.map(function (t) { return '<button class="tab' + (ss.tab === t[0] ? ' is-active' : '') + '" data-ztab="' + t[0] + '">' + t[1] + (t[2] != null ? ' (' + t[2] + ')' : '') + '</button>'; }).join('') + '</div>';
     if (ss.tab === 'codes') {
@@ -173,13 +256,14 @@
         db.zones.map(function (z) { return z.name; }).sort().map(function (z) { return '<tr><td data-main><span class="cell-title">' + esc(z) + '</span></td><td data-l="Code"><span class="zn-codecell"><code class="zn-code-val">' + esc(codes[z] || '—') + '</code>' + (codes[z] ? '<button type="button" class="zn-copy" data-copycode="' + esc(z) + '" title="Copy ' + esc(z) + '’s code" aria-label="Copy ' + esc(z) + '’s code">' + COPY + '</button>' : '') + '</span></td><td class="acts"><button class="link" data-copymsg="' + esc(z) + '">Copy message</button>' + (C.can('admin') ? ' <button class="link" data-newcode="' + esc(z) + '">New code</button>' : '') + '</td></tr>'; }).join('') +
         '</tbody></table></div></section>';
     }
-    var zonesUsed = all.map(function (n) { return n.zone; }).filter(function (z, i, a) { return a.indexOf(z) === i; }).sort();
-    var compsUsed = all.map(function (n) { return n.comp; }).filter(function (z, i, a) { return a.indexOf(z) === i; }).map(function (id) { return C.byId('competitions', id); }).filter(Boolean);
-    var rows = all.filter(function (n) { return n.status === ss.tab && (!ss.zone || n.zone === ss.zone) && (!ss.comp || n.comp === ss.comp); })
-      .sort(function (a, b) { return ss.tab === 'pending' ? (a.at < b.at ? -1 : 1) : ((b.done || b.at) < (a.done || a.at) ? -1 : 1); });
-    return top + '<section class="card"><div class="toolbar"><span class="toolbar__label">Filter by:</span><label class="field">' + sel('zn-fz', zonesUsed, ss.zone, 'All zones').replace('class="input"', '') + '</label><label class="field">' + sel('zn-fc', compsUsed.map(function (c) { return [c.id, C.compLabel(c)]; }), ss.comp, 'All competitions').replace('class="input"', '') + '</label><span class="toolbar__count">' + rows.length + (rows.length === 1 ? ' name' : ' names') + '</span></div>' +
-      (rows.length ? '<div class="table-wrap"><table class="cards zn-subs"><thead><tr><th>Zone</th><th>Competition</th><th>Delegate</th><th>Sent</th><th></th></tr></thead><tbody>' + rows.map(function (n) { return subRow(n, db); }).join('') + '</tbody></table></div>' :
-        '<div class="empty"><b>' + (ss.tab === 'pending' ? 'Nothing awaiting a check' : ss.tab === 'accepted' ? 'No names accepted yet' : 'No names turned down') + '</b>' + (ss.tab === 'pending' ? 'Names zones put forward appear here. Send each coordinator their zone’s code from Zone codes.' : '') + '</div>') + '</section>';
+    var pend = count('pending');
+    zones.sort(function (x, y) { return (count('pending', y) ? 1 : 0) - (count('pending', x) ? 1 : 0) || x.localeCompare(y); });
+    var num = function (n, tone) { return n ? '<span class="tag tag--' + tone + '">' + n + '</span>' : '<span class="zn-nil">0</span>'; };
+    return top + '<section class="card"><div class="toolbar zn-bar"><div class="zn-sum"><span><b>' + all.length + '</b> ' + (all.length === 1 ? 'name' : 'names') + '</span><span><b>' + pend + '</b> awaiting a check</span><span><b>' + count('accepted') + '</b> accepted</span><span><b>' + count('rejected') + '</b> not accepted</span></div>' +
+      (pend ? '<button class="btn btn--primary" id="zn-all">Approve all (' + pend + ')</button>' : '') + '</div>' +
+      (zones.length ? '<div class="table-wrap"><table class="cards zn-zones"><thead><tr><th>Zone</th><th>Names</th><th>Awaiting check</th><th>Accepted</th><th>Not accepted</th><th></th></tr></thead><tbody>' +
+        zones.map(function (z) { return '<tr><td data-main><button class="link cell-title" data-zone="' + esc(z) + '">' + esc(z) + '</button></td><td data-l="Names">' + nomsOf(z).length + '</td><td data-l="Awaiting check">' + num(count('pending', z), 'warn') + '</td><td data-l="Accepted">' + num(count('accepted', z), 'good') + '</td><td data-l="Not accepted">' + num(count('rejected', z), 'bad') + '</td><td class="acts"><button class="btn btn--sm" data-zone="' + esc(z) + '">View names</button></td></tr>'; }).join('') + '</tbody></table></div>' :
+        '<div class="empty"><b>No names yet</b>Names zones put forward appear here, zone by zone. Send each coordinator their zone’s code from Zone codes.</div>') + '</section>';
   };
 
   function finish(n, c, p) {
@@ -187,23 +271,23 @@
     var go = function () {
       var db = C.db(), ops = [];
       if (c.entrant === 'zone') {
-        if (c.bracket) { toast('The draw for ' + C.compLabel(c) + ' has been made, so team lists are fixed'); return; }
+        if (c.bracket) { toast('The draw for ' + C.compLabel(c) + ' has been made, so team lists are fixed'); back(); return; }
         var e = db.entries.filter(function (x) { return x.comp === c.id && x.zone === n.zone; })[0];
         if (e) {
           var sq = (e.squad || []).slice();
-          if (sq.indexOf(p.id) < 0) { if (c.squadMax && sq.length >= c.squadMax) { toast(n.zone + '’s team list is already full (' + c.squadMax + ')'); return; } sq.push(p.id); }
+          if (sq.indexOf(p.id) < 0) { if (c.squadMax && sq.length >= c.squadMax) { toast(n.zone + '’s team list is already full (' + c.squadMax + ')'); back(); return; } sq.push(p.id); }
           var er = JSON.parse(JSON.stringify(e)); delete er.id; er.squad = sq; ops.push({ c: 'entries', id: e.id, v: er });
         } else ops.push({ c: 'entries', id: C.uid('e'), v: { comp: c.id, zone: n.zone, score: '', squad: [p.id] } });
       } else if (!db.entries.some(function (x) { return x.comp === c.id && x.participant === p.id; })) {
         var have = db.entries.filter(function (x) { var q = x.comp === c.id && C.byId('participants', x.participant); return q && q.zone === p.zone; }).length;
-        if (c.perZone && have >= c.perZone) { toast(p.zone + ' already has ' + (c.perZone === 1 ? 'its representative' : c.perZone + ' representatives') + ' in this competition'); return; }
+        if (c.perZone && have >= c.perZone) { toast(p.zone + ' already has ' + (c.perZone === 1 ? 'its representative' : c.perZone + ' representatives') + ' in this competition'); back(); return; }
         ops.push({ c: 'entries', id: C.uid('e'), v: { comp: c.id, participant: p.id, score: '' } });
       }
       var rec = JSON.parse(JSON.stringify(n)); delete rec.id; rec.status = 'accepted'; rec.participant = p.id; rec.reason = ''; rec.by = meName(); rec.done = new Date().toISOString();
       ops.push({ c: 'nominations', id: n.id, v: rec });
-      C.say(ops, 'Accepted ' + p.name + ' (' + n.zone + ') for ' + C.compLabel(c)).then(function (ok) { if (ok) toast(p.name + ' accepted for ' + C.compLabel(c)); });
+      C.say(ops, 'Accepted ' + p.name + ' (' + n.zone + ') for ' + C.compLabel(c)).then(function (ok) { if (ok) toast(p.name + ' accepted for ' + C.compLabel(c)); back(); });
     };
-    if (why.length) C.confirmBox(esc(p.name) + ' may not fit', esc(why.join('; ')) + '.', 'Accept anyway', go); else go();
+    if (why.length) { C.confirmBox(esc(p.name) + ' may not fit', esc(why.join('; ')) + '.', 'Accept anyway', go); backOnCancel(); } else go();
   }
   function accept(n) {
     var db = C.db(), c = C.byId('competitions', n.comp); if (!c) { toast('That competition no longer exists'); return; }
@@ -219,8 +303,9 @@
       if (!hit) { toast('Pick a delegate from the list, or add them as a new participant'); return; }
       m.close(); finish(n, c, hit);
     });
+    backOnCancel();
     $('#zm-new', m.root).addEventListener('click', function () {
-      m.close(); C.participantModal(null, { name: n.name, gender: n.gender, zone: n.zone, cls: n.cls, reg: n.reg, after: function (pid) { var p2 = C.byId('participants', pid); if (p2) finish(n, c, p2); } });
+      m.close(); C.participantModal(null, { name: n.name, gender: n.gender, zone: n.zone, cls: n.cls, reg: n.reg, after: function (pid) { var p2 = C.byId('participants', pid); if (p2) finish(n, c, p2); } }); backOnCancel();
     });
   }
   function reject(n) {
@@ -229,8 +314,9 @@
       '<button class="btn btn--quiet" data-close>Cancel</button><button class="btn btn--primary" id="zr-ok">Do not accept</button>');
     $('#zr-ok', m.root).addEventListener('click', function () {
       var rec = JSON.parse(JSON.stringify(n)); delete rec.id; rec.status = 'rejected'; rec.reason = $('#zr-why', m.root).value.trim().slice(0, 200) || 'Not found in the camp registration'; rec.by = meName(); rec.done = new Date().toISOString();
-      m.close(); C.say([{ c: 'nominations', id: n.id, v: rec }], 'Did not accept ' + n.name + ' (' + n.zone + ')' + (c ? ' for ' + C.compLabel(c) : ''));
+      m.close(); C.say([{ c: 'nominations', id: n.id, v: rec }], 'Did not accept ' + n.name + ' (' + n.zone + ')' + (c ? ' for ' + C.compLabel(c) : '')).then(back);
     });
+    backOnCancel();
   }
   /* an officer takes a name off a zone's list, whatever its status. An accepted name also leaves the competition (its entry, or its place
      on the zone's team list) while the competition has not started; after that the competition page is where results are changed. */
@@ -253,22 +339,16 @@
     }
     if (kept) extra = ' ' + esc(C.compLabel(c)) + ' has started, so they stay in it; change that on the competition’s page.';
     C.confirmBox('Remove ' + esc(n.name) + '?', esc(n.name) + ' is taken off ' + esc(n.zone) + ' zone’s list' + (c ? ' for ' + esc(C.compLabel(c)) : '') + '.' + extra + ' The zone can put forward someone else.', 'Remove', function () {
-      C.say(ops, 'Removed ' + n.name + ' (' + n.zone + ')' + (c ? ' from ' + C.compLabel(c) : '')).then(function (ok) { if (ok) toast(n.name + ' removed'); });
+      C.say(ops, 'Removed ' + n.name + ' (' + n.zone + ')' + (c ? ' from ' + C.compLabel(c) : '')).then(function (ok) { if (ok) toast(n.name + ' removed'); back(); });
     });
+    backOnCancel();
   }
   function bindSubs() {
-    var db = C.db(), nom = function (id) { return (db.nominations || []).filter(function (n) { return n.id === id; })[0]; };
+    var db = C.db();
     $$('[data-ztab]').forEach(function (b) { b.addEventListener('click', function () { ss.tab = b.dataset.ztab; C.render(); }); });
     var oa = $('#zn-openall'); if (oa) oa.addEventListener('change', function () { C.say([{ settings: { zoneClosed: !oa.checked } }], oa.checked ? 'Opened zone submissions' : 'Closed zone submissions').then(function (ok) { if (ok) toast(oa.checked ? 'Zones can put forward names' : 'Zone submissions closed'); }); });
-    var fz = $('#zn-fz'); if (fz) fz.addEventListener('change', function () { ss.zone = fz.value; C.render(); });
-    var fc = $('#zn-fc'); if (fc) fc.addEventListener('change', function () { ss.comp = fc.value; C.render(); });
-    $$('[data-accept]').forEach(function (b) { b.addEventListener('click', function () { var n = nom(b.dataset.accept); if (n) accept(n); }); });
-    $$('[data-reject]').forEach(function (b) { b.addEventListener('click', function () { var n = nom(b.dataset.reject); if (n) reject(n); }); });
-    $$('[data-remove]').forEach(function (b) { b.addEventListener('click', function () { var n = nom(b.dataset.remove); if (n) removeNom(n); }); });
-    $$('[data-reopen]').forEach(function (b) { b.addEventListener('click', function () {
-      var n = nom(b.dataset.reopen); if (!n) return; var rec = JSON.parse(JSON.stringify(n)); delete rec.id; rec.status = 'pending'; rec.reason = ''; delete rec.done;
-      C.say([{ c: 'nominations', id: n.id, v: rec }], 'Moved ' + n.name + ' (' + n.zone + ') back to awaiting a check').then(function (ok) { if (ok) toast(n.name + ' is awaiting a check again'); });
-    }); });
+    $$('[data-zone]').forEach(function (b) { b.addEventListener('click', function () { openZone(b.dataset.zone); }); });
+    var aa = $('#zn-all'); if (aa) aa.addEventListener('click', function () { ss.from = ''; approveAll(''); });
     var cl = $('#zn-copylink'); if (cl) cl.addEventListener('click', function () { copyText(zoneLink(), function () { toast('Link copied'); }); });
     $$('[data-copycode]').forEach(function (b) { b.addEventListener('click', function () { var z = b.dataset.copycode; copyText((db.zoneCodes || {})[z] || '', function () { toast(z + '’s code copied'); }); }); });
     $$('[data-copymsg]').forEach(function (b) { b.addEventListener('click', function () { var z = b.dataset.copymsg; copyText(message(z, (db.zoneCodes || {})[z] || ''), function () { toast('Message for ' + z + ' copied'); }); }); });
