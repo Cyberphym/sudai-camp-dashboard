@@ -1,551 +1,471 @@
 Level,Stage,Group,Word,Meaning
-Junior,Preliminary,,adventure,
-Junior,Preliminary,,afternoon,
-Junior,Preliminary,,airport,
-Junior,Preliminary,,alphabet,
-Junior,Preliminary,,although,
-Junior,Preliminary,,ambulance,
-Junior,Preliminary,,ancient,
-Junior,Preliminary,,animal,
-Junior,Preliminary,,answer,
-Junior,Preliminary,,appear,
-Junior,Preliminary,,argue,
-Junior,Preliminary,,arrive,
-Junior,Preliminary,,attention,
-Junior,Preliminary,,autumn,
-Junior,Preliminary,,balance,
-Junior,Preliminary,,balloon,
-Junior,Preliminary,,basket,
-Junior,Preliminary,,beautiful,
-Junior,Preliminary,,because,
-Junior,Preliminary,,believe,
-Junior,Preliminary,,bicycle,
-Junior,Preliminary,,biscuit,
-Junior,Preliminary,,blanket,
-Junior,Preliminary,,borrow,
-Junior,Preliminary,,bottle,
-Junior,Preliminary,,breakfast,
-Junior,Preliminary,,bridge,
-Junior,Preliminary,,brother,
-Junior,Preliminary,,building,
-Junior,Preliminary,,business,
-Junior,Preliminary,,cabbage,
-Junior,Preliminary,,calendar,
-Junior,Preliminary,,camera,
-Junior,Preliminary,,captain,
-Junior,Preliminary,,careful,
-Junior,Preliminary,,carpenter,
-Junior,Preliminary,,castle,
-Junior,Preliminary,,ceiling,
-Junior,Preliminary,,centre,
-Junior,Preliminary,,certain,
-Junior,Preliminary,,chicken,
-Junior,Preliminary,,chocolate,
-Junior,Preliminary,,circle,
-Junior,Preliminary,,climate,
-Junior,Preliminary,,clothes,
-Junior,Preliminary,,collect,
-Junior,Preliminary,,colour,
-Junior,Preliminary,,compass,
-Junior,Preliminary,,complete,
-Junior,Preliminary,,corner,
-Junior,Preliminary,,cotton,
-Junior,Preliminary,,cousin,
-Junior,Preliminary,,curtain,
-Junior,Preliminary,,daughter,
-Junior,Preliminary,,decide,
-Junior,Preliminary,,desert,
-Junior,Preliminary,,describe,
-Junior,Preliminary,,different,
-Junior,Preliminary,,dinner,
-Junior,Preliminary,,direction,
-Junior,Preliminary,,distance,
-Junior,Preliminary,,doctor,
-Junior,Preliminary,,eager,
-Junior,Preliminary,,early,
-Junior,Preliminary,,eighteen,
-Junior,Preliminary,,electric,
-Junior,Preliminary,,elephant,
-Junior,Preliminary,,enough,
-Junior,Preliminary,,entrance,
-Junior,Preliminary,,evening,
-Junior,Preliminary,,example,
-Junior,Preliminary,,exercise,
-Junior,Preliminary,,famous,
-Junior,Preliminary,,farmer,
-Junior,Preliminary,,favourite,
-Junior,Preliminary,,February,
-Junior,Preliminary,,feather,
-Junior,Preliminary,,finger,
-Junior,Preliminary,,forest,
-Junior,Preliminary,,forward,
-Junior,Preliminary,,fountain,
-Junior,Preliminary,,friend,
-Junior,Preliminary,,garden,
-Junior,Preliminary,,gentle,
-Junior,Preliminary,,giraffe,
-Junior,Preliminary,,grammar,
-Junior,Preliminary,,grateful,
-Junior,Preliminary,,guard,
-Junior,Preliminary,,guest,
-Junior,Preliminary,,guide,
-Junior,Preliminary,,handle,
-Junior,Preliminary,,harvest,
-Junior,Preliminary,,healthy,
-Junior,Preliminary,,heavy,
-Junior,Preliminary,,height,
-Junior,Preliminary,,honest,
-Junior,Preliminary,,hospital,
-Junior,Preliminary,,hundred,
-Junior,Preliminary,,hungry,
-Junior,Preliminary,,imagine,
-Junior,Preliminary,,important,
-Junior,Preliminary,,insect,
-Junior,Preliminary,,island,
-Junior,Preliminary,,jacket,
-Junior,Preliminary,,journey,
-Junior,Preliminary,,kitchen,
-Junior,Preliminary,,kettle,
-Junior,Preliminary,,knife,
-Junior,Preliminary,,knowledge,
-Junior,Preliminary,,ladder,
-Junior,Preliminary,,language,
-Junior,Preliminary,,laughter,
-Junior,Preliminary,,library,
-Junior,Preliminary,,listen,
-Junior,Preliminary,,machine,
-Junior,Preliminary,,market,
-Junior,Preliminary,,measure,
-Junior,Preliminary,,medicine,
-Junior,Preliminary,,message,
-Junior,Preliminary,,minute,
-Junior,Preliminary,,mirror,
-Junior,Preliminary,,monkey,
-Junior,Preliminary,,mountain,
-Junior,Preliminary,,museum,
-Junior,Preliminary,,music,
-Junior,Preliminary,,natural,
-Junior,Preliminary,,needle,
-Junior,Preliminary,,neighbour,
-Junior,Preliminary,,nephew,
-Junior,Preliminary,,notice,
-Junior,Preliminary,,number,
-Junior,Preliminary,,ocean,
-Junior,Preliminary,,office,
-Junior,Preliminary,,orange,
-Junior,Preliminary,,parent,
-Junior,Preliminary,,passenger,
-Junior,Preliminary,,pencil,
-Junior,Preliminary,,people,
-Junior,Preliminary,,picture,
-Junior,Preliminary,,pillow,
-Junior,Preliminary,,planet,
-Junior,Preliminary,,pleasant,
-Junior,Preliminary,,pocket,
-Junior,Preliminary,,police,
-Junior,Preliminary,,potato,
-Junior,Preliminary,,present,
-Junior,Preliminary,,promise,
-Junior,Preliminary,,pumpkin,
-Junior,Preliminary,,question,
-Junior,Preliminary,,quiet,
-Junior,Round 1,1,bargain,
-Junior,Round 1,1,column,
-Junior,Round 1,1,foreign,
-Junior,Round 1,1,journal,
-Junior,Round 1,1,vehicle,
-Junior,Round 1,2,cushion,
-Junior,Round 1,2,disease,
-Junior,Round 1,2,fragile,
-Junior,Round 1,2,genuine,
-Junior,Round 1,2,triumph,
-Junior,Round 1,3,ancestor,
-Junior,Round 1,3,chimney,
-Junior,Round 1,3,leopard,
-Junior,Round 1,3,rhythm,
-Junior,Round 1,3,theatre,
-Junior,Round 1,4,anxious,
-Junior,Round 1,4,biology,
-Junior,Round 1,4,courage,
-Junior,Round 1,4,pigeon,
-Junior,Round 1,4,wrestle,
-Junior,Round 1,5,athlete,
-Junior,Round 1,5,bruise,
-Junior,Round 1,5,cupboard,
-Junior,Round 1,5,dolphin,
-Junior,Round 1,5,orchard,
-Junior,Round 1,6,brochure,
-Junior,Round 1,6,glacier,
-Junior,Round 1,6,mosquito,
-Junior,Round 1,6,plumber,
-Junior,Round 1,6,sculpture,
-Junior,Round 2,,above,
-Junior,Round 2,,across,
-Junior,Round 2,,afraid,
-Junior,Round 2,,again,
-Junior,Round 2,,almost,
-Junior,Round 2,,alone,
-Junior,Round 2,,always,
-Junior,Round 2,,among,
-Junior,Round 2,,angry,
-Junior,Round 2,,apple,
-Junior,Round 2,,asleep,
-Junior,Round 2,,aunt,
-Junior,Round 2,,bread,
-Junior,Round 2,,bright,
-Junior,Round 2,,broom,
-Junior,Round 2,,brush,
-Junior,Round 2,,butter,
-Junior,Round 2,,candle,
-Junior,Round 2,,carrot,
-Junior,Round 2,,chair,
-Junior,Round 2,,cheese,
-Junior,Round 2,,clean,
-Junior,Round 2,,clever,
-Junior,Round 2,,cloud,
-Junior,Round 2,,coach,
-Junior,Round 2,,coast,
-Junior,Round 2,,cough,
-Junior,Round 2,,crowd,
-Junior,Round 2,,dance,
-Junior,Round 2,,dream,
-Junior,Round 2,,dress,
-Junior,Round 2,,drink,
-Junior,Round 2,,earth,
-Junior,Round 2,,eight,
-Junior,Round 2,,empty,
-Junior,Round 2,,every,
-Junior,Round 2,,field,
-Junior,Round 2,,fight,
-Junior,Round 2,,flour,
-Junior,Round 2,,flower,
-Junior,Round 2,,fruit,
-Junior,Round 2,,ghost,
-Junior,Round 2,,glass,
-Junior,Round 2,,goat,
-Junior,Round 2,,grass,
-Junior,Round 2,,great,
-Junior,Round 2,,green,
-Junior,Round 2,,happy,
-Junior,Round 2,,heart,
-Junior,Round 2,,honey,
-Junior,Round 2,,horse,
-Junior,Round 2,,house,
-Junior,Round 2,,juice,
-Junior,Round 2,,knee,
-Junior,Round 2,,laugh,
-Junior,Round 2,,lemon,
-Junior,Round 2,,light,
-Junior,Round 2,,lunch,
-Junior,Round 2,,money,
-Junior,Round 2,,month,
-Junior,Round 3,Animals,crocodile,
-Junior,Round 3,Animals,kangaroo,
-Junior,Round 3,Animals,tortoise,
-Junior,Round 3,Food,spaghetti,
-Junior,Round 3,Food,vegetable,
-Junior,Round 3,Food,pineapple,
-Junior,Round 3,The mosque,minaret,
-Junior,Round 3,The mosque,ablution,
-Junior,Round 3,The mosque,pilgrimage,
-Junior,Round 3,School,dictionary,
-Junior,Round 3,School,laboratory,
-Junior,Round 3,School,geography,
-Junior,Round 3,The human body,skeleton,
-Junior,Round 3,The human body,muscle,
-Junior,Round 3,The human body,kidney,
-Junior,Spare,,accident,
-Junior,Spare,,address,
-Junior,Spare,,awkward,
-Junior,Spare,,beginning,
-Junior,Spare,,cemetery,
-Junior,Spare,,committee,
-Junior,Spare,,definite,
-Junior,Spare,,disappear,
-Junior,Spare,,embarrass,
-Junior,Spare,,excellent,
-Junior,Spare,,fascinate,
-Junior,Spare,,government,
-Junior,Spare,,guarantee,
-Junior,Spare,,immediately,
-Junior,Spare,,lightning,
-Junior,Spare,,marriage,
-Junior,Spare,,necessary,
-Junior,Spare,,occasion,
-Junior,Spare,,parallel,
-Junior,Spare,,separate,
-Senior,Preliminary,,abbreviation,
-Senior,Preliminary,,absence,
-Senior,Preliminary,,abundance,
-Senior,Preliminary,,accelerate,
-Senior,Preliminary,,accessible,
-Senior,Preliminary,,accommodate,
-Senior,Preliminary,,accompany,
-Senior,Preliminary,,accumulate,
-Senior,Preliminary,,achievement,
-Senior,Preliminary,,acknowledge,
-Senior,Preliminary,,acquaintance,
-Senior,Preliminary,,acquire,
-Senior,Preliminary,,adjacent,
-Senior,Preliminary,,adolescent,
-Senior,Preliminary,,advantageous,
-Senior,Preliminary,,advertisement,
-Senior,Preliminary,,aggressive,
-Senior,Preliminary,,allegiance,
-Senior,Preliminary,,amateur,
-Senior,Preliminary,,ambiguous,
-Senior,Preliminary,,analysis,
-Senior,Preliminary,,anonymous,
-Senior,Preliminary,,apparatus,
-Senior,Preliminary,,apparent,
-Senior,Preliminary,,appreciate,
-Senior,Preliminary,,appropriate,
-Senior,Preliminary,,approximate,
-Senior,Preliminary,,architecture,
-Senior,Preliminary,,argument,
-Senior,Preliminary,,arrangement,
-Senior,Preliminary,,ascend,
-Senior,Preliminary,,assassin,
-Senior,Preliminary,,assessment,
-Senior,Preliminary,,atmosphere,
-Senior,Preliminary,,attendance,
-Senior,Preliminary,,auxiliary,
-Senior,Preliminary,,bachelor,
-Senior,Preliminary,,beneficial,
-Senior,Preliminary,,benevolent,
-Senior,Preliminary,,boundary,
-Senior,Preliminary,,boulevard,
-Senior,Preliminary,,brilliant,
-Senior,Preliminary,,bulletin,
-Senior,Preliminary,,camouflage,
-Senior,Preliminary,,campaign,
-Senior,Preliminary,,candidate,
-Senior,Preliminary,,catastrophe,
-Senior,Preliminary,,category,
-Senior,Preliminary,,ceremony,
-Senior,Preliminary,,challenge,
-Senior,Preliminary,,characteristic,
-Senior,Preliminary,,chauffeur,
-Senior,Preliminary,,coincidence,
-Senior,Preliminary,,collaborate,
-Senior,Preliminary,,colleague,
-Senior,Preliminary,,colonel,
-Senior,Preliminary,,commemorate,
-Senior,Preliminary,,commission,
-Senior,Preliminary,,competent,
-Senior,Preliminary,,complexion,
-Senior,Preliminary,,comprehension,
-Senior,Preliminary,,concentrate,
-Senior,Preliminary,,condemn,
-Senior,Preliminary,,conscience,
-Senior,Preliminary,,conscientious,
-Senior,Preliminary,,conscious,
-Senior,Preliminary,,consequence,
-Senior,Preliminary,,controversy,
-Senior,Preliminary,,convenience,
-Senior,Preliminary,,correspondence,
-Senior,Preliminary,,counterfeit,
-Senior,Preliminary,,courageous,
-Senior,Preliminary,,courteous,
-Senior,Preliminary,,criticism,
-Senior,Preliminary,,curiosity,
-Senior,Preliminary,,deceive,
-Senior,Preliminary,,deficiency,
-Senior,Preliminary,,delicious,
-Senior,Preliminary,,democracy,
-Senior,Preliminary,,dependent,
-Senior,Preliminary,,descendant,
-Senior,Preliminary,,desperate,
-Senior,Preliminary,,deteriorate,
-Senior,Preliminary,,determination,
-Senior,Preliminary,,dilemma,
-Senior,Preliminary,,diligent,
-Senior,Preliminary,,disastrous,
-Senior,Preliminary,,discipline,
-Senior,Preliminary,,dissatisfied,
-Senior,Preliminary,,distinguish,
-Senior,Preliminary,,efficient,
-Senior,Preliminary,,eligible,
-Senior,Preliminary,,eliminate,
-Senior,Preliminary,,emphasise,
-Senior,Preliminary,,encyclopaedia,
-Senior,Preliminary,,endeavour,
-Senior,Preliminary,,enthusiasm,
-Senior,Preliminary,,environment,
-Senior,Preliminary,,equipment,
-Senior,Preliminary,,equivalent,
-Senior,Preliminary,,especially,
-Senior,Preliminary,,exaggerate,
-Senior,Preliminary,,exceed,
-Senior,Preliminary,,exhausted,
-Senior,Preliminary,,exhibition,
-Senior,Preliminary,,existence,
-Senior,Preliminary,,experience,
-Senior,Preliminary,,explanation,
-Senior,Preliminary,,extraordinary,
-Senior,Preliminary,,extravagant,
-Senior,Preliminary,,familiar,
-Senior,Preliminary,,fatigue,
-Senior,Preliminary,,feasible,
-Senior,Preliminary,,fluorescent,
-Senior,Preliminary,,foreigner,
-Senior,Preliminary,,forfeit,
-Senior,Preliminary,,frequently,
-Senior,Preliminary,,fulfil,
-Senior,Preliminary,,generosity,
-Senior,Preliminary,,gorgeous,
-Senior,Preliminary,,grievance,
-Senior,Preliminary,,guardian,
-Senior,Preliminary,,guidance,
-Senior,Preliminary,,harass,
-Senior,Preliminary,,hesitate,
-Senior,Preliminary,,hierarchy,
-Senior,Preliminary,,humorous,
-Senior,Preliminary,,hygiene,
-Senior,Preliminary,,hypocrite,
-Senior,Preliminary,,hypothesis,
-Senior,Preliminary,,illiterate,
-Senior,Preliminary,,imaginary,
-Senior,Preliminary,,immense,
-Senior,Preliminary,,implement,
-Senior,Preliminary,,incredible,
-Senior,Preliminary,,independence,
-Senior,Preliminary,,indispensable,
-Senior,Preliminary,,inevitable,
-Senior,Preliminary,,influential,
-Senior,Preliminary,,ingredient,
-Senior,Preliminary,,innocence,
-Senior,Preliminary,,inquisitive,
-Senior,Preliminary,,insurance,
-Senior,Preliminary,,intelligence,
-Senior,Preliminary,,interfere,
-Senior,Preliminary,,interrupt,
-Senior,Preliminary,,irrelevant,
-Senior,Preliminary,,irresistible,
-Senior,Preliminary,,itinerary,
-Senior,Preliminary,,jealousy,
-Senior,Round 1,1,recommend,
-Senior,Round 1,1,relevant,
-Senior,Round 1,1,reservoir,
-Senior,Round 1,1,restaurant,
-Senior,Round 1,1,rhetoric,
-Senior,Round 1,2,sacrifice,
-Senior,Round 1,2,schedule,
-Senior,Round 1,2,secretary,
-Senior,Round 1,2,silhouette,
-Senior,Round 1,2,souvenir,
-Senior,Round 1,3,spontaneous,
-Senior,Round 1,3,subtle,
-Senior,Round 1,3,sufficient,
-Senior,Round 1,3,superintendent,
-Senior,Round 1,3,surveillance,
-Senior,Round 1,4,susceptible,
-Senior,Round 1,4,technique,
-Senior,Round 1,4,temporary,
-Senior,Round 1,4,tournament,
-Senior,Round 1,4,tranquil,
-Senior,Round 1,5,unanimous,
-Senior,Round 1,5,unnecessary,
-Senior,Round 1,5,vengeance,
-Senior,Round 1,5,versatile,
-Senior,Round 1,5,vulnerable,
-Senior,Round 1,6,acquiesce,
-Senior,Round 1,6,connoisseur,
-Senior,Round 1,6,entrepreneur,
-Senior,Round 1,6,idiosyncrasy,
-Senior,Round 1,6,rendezvous,
-Senior,Round 2,,ability,
-Senior,Round 2,,absolute,
-Senior,Round 2,,academy,
-Senior,Round 2,,accurate,
-Senior,Round 2,,actually,
-Senior,Round 2,,admire,
-Senior,Round 2,,adopt,
-Senior,Round 2,,advance,
-Senior,Round 2,,advice,
-Senior,Round 2,,agency,
-Senior,Round 2,,agree,
-Senior,Round 2,,alcohol,
-Senior,Round 2,,allow,
-Senior,Round 2,,ancient,
-Senior,Round 2,,annual,
-Senior,Round 2,,anxiety,
-Senior,Round 2,,apology,
-Senior,Round 2,,appeal,
-Senior,Round 2,,approve,
-Senior,Round 2,,arrest,
-Senior,Round 2,,article,
-Senior,Round 2,,artist,
-Senior,Round 2,,assume,
-Senior,Round 2,,attach,
-Senior,Round 2,,average,
-Senior,Round 2,,avoid,
-Senior,Round 2,,balance,
-Senior,Round 2,,barrier,
-Senior,Round 2,,battery,
-Senior,Round 2,,benefit,
-Senior,Round 2,,borrow,
-Senior,Round 2,,breathe,
-Senior,Round 2,,budget,
-Senior,Round 2,,burden,
-Senior,Round 2,,cabinet,
-Senior,Round 2,,capable,
-Senior,Round 2,,capture,
-Senior,Round 2,,career,
-Senior,Round 2,,caution,
-Senior,Round 2,,century,
-Senior,Round 2,,chamber,
-Senior,Round 2,,channel,
-Senior,Round 2,,chapter,
-Senior,Round 2,,charity,
-Senior,Round 2,,citizen,
-Senior,Round 2,,climate,
-Senior,Round 2,,cluster,
-Senior,Round 2,,combine,
-Senior,Round 2,,comfort,
-Senior,Round 2,,command,
-Senior,Round 2,,comment,
-Senior,Round 2,,company,
-Senior,Round 2,,compare,
-Senior,Round 2,,concept,
-Senior,Round 2,,concern,
-Senior,Round 2,,conduct,
-Senior,Round 2,,confirm,
-Senior,Round 2,,connect,
-Senior,Round 2,,consider,
-Senior,Round 2,,contain,
-Senior,Round 3,Science,photosynthesis,
-Senior,Round 3,Science,chlorophyll,
-Senior,Round 3,Science,thermometer,
-Senior,Round 3,Law and government,parliament,
-Senior,Round 3,Law and government,bureaucracy,
-Senior,Round 3,Law and government,sovereignty,
-Senior,Round 3,Medicine,pneumonia,
-Senior,Round 3,Medicine,diarrhoea,
-Senior,Round 3,Medicine,anaesthetic,
-Senior,Round 3,Geography,archipelago,
-Senior,Round 3,Geography,peninsula,
-Senior,Round 3,Geography,hemisphere,
-Senior,Round 3,Faith and worship,jurisprudence,
-Senior,Round 3,Faith and worship,congregation,
-Senior,Round 3,Faith and worship,supplication,
-Senior,Spare,,aberration,
-Senior,Spare,,bourgeois,
-Senior,Spare,,chrysanthemum,
-Senior,Spare,,conscientiously,
-Senior,Spare,,dachshund,
-Senior,Spare,,ecclesiastical,
-Senior,Spare,,facsimile,
-Senior,Spare,,haemorrhage,
-Senior,Spare,,inoculate,
-Senior,Spare,,kaleidoscope,
-Senior,Spare,,labyrinth,
-Senior,Spare,,mnemonic,
-Senior,Spare,,onomatopoeia,
-Senior,Spare,,paraphernalia,
-Senior,Spare,,pharaoh,
-Senior,Spare,,quarantine,
-Senior,Spare,,rheumatism,
-Senior,Spare,,schizophrenia,
-Senior,Spare,,tyranny,
-Senior,Spare,,xylophone,
+Junior,Preliminary,,abandon,(verb) To leave permanently. Example: They had to abandon the damaged vehicle.
+Junior,Preliminary,,accurate,(adjective) Correct and exact. Example: Please provide accurate information.
+Junior,Preliminary,,Argentina,(noun) A large country in South America. Example: Buenos Aires is the capital of Argentina.
+Junior,Preliminary,,atmosphere,(noun) The air around the Earth; the mood of a place. Example: The atmosphere in the hall was exciting.
+Junior,Preliminary,,Bangladesh,(noun) A country in South Asia. Example: Dhaka is the capital of Bangladesh.
+Junior,Preliminary,,benevolent,(adjective) Kind and generous. Example: A benevolent donor funded the library.
+Junior,Preliminary,,boundary,(noun) A line that marks the edge of something. Example: The river forms the boundary of the farm.
+Junior,Preliminary,,brilliant,(adjective) Extremely clever or very bright. Example: She has a brilliant mind for mathematics.
+Junior,Preliminary,,calculate,(verb) To determine a number using mathematics. Example: Calculate the total cost carefully.
+Junior,Preliminary,,Cambodia,(noun) A country in Southeast Asia. Example: Phnom Penh is the capital of Cambodia.
+Junior,Preliminary,,capacity,(noun) The maximum amount something can hold. Example: The hall has a capacity of five hundred.
+Junior,Preliminary,,committee,(noun) A group of people chosen to do a particular job. Example: The organising committee met yesterday.
+Junior,Preliminary,,conscious,(adjective) Aware of and responding to surroundings. Example: He was fully conscious after the operation.
+Junior,Preliminary,,decisive,(adjective) Able to make decisions quickly and confidently. Example: Her decisive action saved the project.
+Junior,Preliminary,,diligent,(adjective) Showing care and effort in work. Example: She is a diligent student.
+Junior,Preliminary,,dilemma,(noun) A situation in which a difficult choice must be made. Example: She faced a moral dilemma.
+Junior,Preliminary,,document,(noun) A piece of written or printed information. Example: Please sign the document.
+Junior,Preliminary,,Egypt,(noun) A country in North Africa famous for pyramids. Example: The Nile River flows through Egypt.
+Junior,Preliminary,,efficient,(adjective) Working in a well-organised and competent way. Example: The new system is more efficient.
+Junior,Preliminary,,eloquent,(adjective) Fluent and persuasive in speech. Example: The speaker gave an eloquent address.
+Junior,Preliminary,,enthusiasm,(noun) Intense and eager enjoyment or interest. Example: The students showed great enthusiasm.
+Junior,Preliminary,,estimate,(verb / noun) To roughly calculate a value. Example: Can you estimate the cost of the project?
+Junior,Preliminary,,evidence,(noun) Facts that indicate whether something is true. Example: There is strong evidence to support the claim.
+Junior,Preliminary,,flexible,(adjective) Able to bend easily; able to adapt. Example: A flexible timetable helps students.
+Junior,Preliminary,,formidable,(adjective) Inspiring fear or respect through ability. Example: They faced a formidable opponent.
+Junior,Preliminary,,foundation,(noun) The basis on which something is built. Example: Education is the foundation of progress.
+Junior,Preliminary,,frequency,(noun) The rate at which something occurs. Example: The frequency of meetings has increased.
+Junior,Preliminary,,generosity,(noun) The quality of being kind and giving freely. Example: His generosity helped many families.
+Junior,Preliminary,,genuine,(adjective) Truly what it is said to be; sincere. Example: She showed genuine concern.
+Junior,Preliminary,,Ghana,(noun) A country in West Africa. Example: Accra is the capital of Ghana.
+Junior,Preliminary,,gratitude,(noun) The feeling of being thankful. Example: She expressed her gratitude to the organisers.
+Junior,Preliminary,,guidance,(noun) Advice aimed at resolving a problem. Example: Students need guidance when choosing a career.
+Junior,Preliminary,,hierarchy,(noun) A system in which members are ranked by status. Example: There is a clear hierarchy in the company.
+Junior,Preliminary,,hospitable,(adjective) Friendly and welcoming to guests. Example: The villagers were very hospitable.
+Junior,Preliminary,,Hungary,(noun) A country in Central Europe. Example: Budapest is the capital of Hungary.
+Junior,Preliminary,,hypothesis,(noun) A suggested explanation that can be tested. Example: The scientist proposed a new hypothesis.
+Junior,Preliminary,,illuminate,(verb) To light up or make clearer. Example: Street lights illuminate the road.
+Junior,Preliminary,,Indonesia,(noun) A country in Southeast Asia made up of islands. Example: Jakarta is the capital of Indonesia.
+Junior,Preliminary,,initiative,(noun) The ability to start things independently. Example: She showed great initiative in solving the problem.
+Junior,Preliminary,,innovative,(adjective) Introducing or using new ideas. Example: The company is known for innovative products.
+Junior,Preliminary,,integrity,(noun) The quality of being honest and having strong morals. Example: She is known for her integrity.
+Junior,Preliminary,,Jamaica,(noun) An island country in the Caribbean. Example: Kingston is the capital of Jamaica.
+Junior,Preliminary,,jubilant,(adjective) Feeling great happiness and triumph. Example: The team was jubilant after winning.
+Junior,Preliminary,,judgement,(noun) The ability to make considered decisions. Example: Use your own judgement in this situation.
+Junior,Preliminary,,judicial,(adjective) Relating to the administration of justice. Example: The judicial system must be independent.
+Junior,Preliminary,,jurisdiction,(noun) The official power to make legal decisions. Example: The case falls outside this court’s jurisdiction.
+Junior,Preliminary,,keen,(adjective) Having or showing eagerness; sharp. Example: She is keen to improve her spelling.
+Junior,Preliminary,,Kenya,(noun) A country in East Africa. Example: Nairobi is the capital of Kenya.
+Junior,Preliminary,,knowledgeable,(adjective) Having a lot of knowledge. Example: He is knowledgeable about African history.
+Junior,Preliminary,,leadership,(noun) The action of leading a group. Example: Strong leadership is needed in times of crisis.
+Junior,Preliminary,,Lebanon,(noun) A country in the Middle East. Example: Beirut is the capital of Lebanon.
+Junior,Preliminary,,legislation,(noun) Laws made by a government. Example: New legislation will protect the environment.
+Junior,Preliminary,,legitimate,(adjective) Allowed by law or accepted as valid. Example: She has a legitimate reason for being late.
+Junior,Preliminary,,logical,(adjective) Based on clear sound reasoning. Example: His argument was clear and logical.
+Junior,Preliminary,,mechanism,(noun) A system of parts working together. Example: The mechanism of the clock is complex.
+Junior,Preliminary,,meticulous,(adjective) Showing great attention to detail. Example: He is meticulous in his research.
+Junior,Preliminary,,moderate,(adjective) Average in amount; not extreme. Example: The weather will be moderate tomorrow.
+Junior,Preliminary,,Morocco,(noun) A country in North Africa. Example: Rabat is the capital of Morocco.
+Junior,Preliminary,,motivation,(noun) The reason one has for acting. Example: Praise can increase a student’s motivation.
+Junior,Preliminary,,narrative,(noun) A spoken or written account of events. Example: The novel has a complex narrative structure.
+Junior,Preliminary,,negotiate,(verb) To discuss in order to reach an agreement. Example: The two sides will negotiate a contract.
+Junior,Preliminary,,negotiation,(noun) Discussion aimed at reaching an agreement. Example: The negotiation lasted several hours.
+Junior,Preliminary,,notable,(adjective) Worthy of attention; remarkable. Example: She made a notable contribution.
+Junior,Preliminary,,Norway,(noun) A country in northern Europe. Example: Oslo is the capital of Norway.
+Junior,Preliminary,,obligation,(noun) A duty or commitment. Example: We have an obligation to help those in need.
+Junior,Preliminary,,obstacle,(noun) Something that blocks progress. Example: Lack of funding was a major obstacle.
+Junior,Preliminary,,Oman,(noun) A country on the Arabian Peninsula. Example: Muscat is the capital of Oman.
+Junior,Preliminary,,opportunity,(noun) A time that makes it possible to do something. Example: This is a great opportunity for young people.
+Junior,Preliminary,,optimistic,(adjective) Hopeful and confident about the future. Example: Despite difficulties she remained optimistic.
+Junior,Preliminary,,persistent,(adjective) Continuing firmly despite difficulty. Example: Persistent effort leads to success.
+Junior,Preliminary,,perspective,(noun) A particular way of regarding something. Example: Try to see the problem from a different perspective.
+Junior,Preliminary,,Portugal,(noun) A country in southwestern Europe. Example: Lisbon is the capital of Portugal.
+Junior,Preliminary,,practical,(adjective) Concerned with actual use rather than theory. Example: The course offers practical training.
+Junior,Preliminary,,priority,(noun) A thing regarded as more important than others. Example: Education should be a national priority.
+Junior,Preliminary,,qualification,(noun) An official record of achievement. Example: She has a university qualification in engineering.
+Junior,Preliminary,,qualified,(adjective) Having the official skills needed for a job. Example: She is a qualified medical doctor.
+Junior,Preliminary,,quantity,(noun) An amount or number of something. Example: We need a large quantity of materials.
+Junior,Preliminary,,quarantine,(noun) A period of isolation to prevent disease spread. Example: Passengers were placed in quarantine.
+Junior,Preliminary,,Qatar,(noun) A small country on the Persian Gulf. Example: Doha is the capital of Qatar.
+Junior,Preliminary,,reliable,(adjective) Able to be trusted or depended on. Example: He is a reliable member of the team.
+Junior,Preliminary,,reputation,(noun) The opinions generally held about someone. Example: The school has a good reputation.
+Junior,Preliminary,,resilient,(adjective) Able to recover quickly from difficulties. Example: Children are often remarkably resilient.
+Junior,Preliminary,,resource,"(noun) A supply of money, materials or other assets. Example: Water is a vital natural resource."
+Junior,Preliminary,,Rwanda,(noun) A landlocked country in East Africa. Example: Kigali is the capital of Rwanda.
+Junior,Preliminary,,Senegal,(noun) A country in West Africa. Example: Dakar is the capital of Senegal.
+Junior,Preliminary,,significant,(adjective) Important or large enough to be noticed. Example: There has been a significant improvement.
+Junior,Preliminary,,solution,(noun) A means of solving a problem. Example: They found a practical solution to the problem.
+Junior,Preliminary,,strategy,(noun) A plan of action designed to achieve a goal. Example: They developed a new marketing strategy.
+Junior,Preliminary,,sufficient,(adjective) Enough for a particular purpose. Example: We have sufficient time to complete the task.
+Junior,Preliminary,,Tanzania,(noun) A country in East Africa. Example: Dodoma is the capital of Tanzania.
+Junior,Preliminary,,technique,(noun) A way of carrying out a particular task. Example: She has perfected her painting technique.
+Junior,Preliminary,,tolerant,(adjective) Willing to accept different opinions. Example: A tolerant society values diversity.
+Junior,Preliminary,,tradition,(noun) A long-established custom or belief. Example: Respect for elders is an important tradition.
+Junior,Preliminary,,transparent,(adjective) Allowing light to pass through; open and honest. Example: Glass is a transparent material.
+Junior,Preliminary,,Uganda,(noun) A landlocked country in East Africa. Example: Kampala is the capital of Uganda.
+Junior,Preliminary,,ultimate,(adjective) Being the best or most extreme example. Example: Winning was the ultimate achievement.
+Junior,Preliminary,,uncertainty,(noun) The state of being uncertain. Example: There is still uncertainty about the final date.
+Junior,Preliminary,,unique,(adjective) Being the only one of its kind. Example: Each fingerprint is unique.
+Junior,Preliminary,,utility,(noun) The state of being useful; a public service. Example: The utility of the new software is clear.
+Junior,Preliminary,,validity,(noun) The quality of being logically or factually sound. Example: The validity of the results was questioned.
+Junior,Preliminary,,valuable,(adjective) Worth a great deal; extremely useful. Example: Her advice was valuable to the committee.
+Junior,Preliminary,,variation,(noun) A change or slight difference. Example: There is considerable variation in the results.
+Junior,Preliminary,,Vietnam,(noun) A country in Southeast Asia. Example: Hanoi is the capital of Vietnam.
+Junior,Preliminary,,vulnerable,(adjective) Able to be easily hurt or influenced. Example: Young children are vulnerable to disease.
+Junior,Preliminary,,widespread,(adjective) Existing over a large area or among many people. Example: There is widespread support for the policy.
+Junior,Preliminary,,willing,(adjective) Ready and prepared to do something. Example: Are you willing to help with the arrangements?
+Junior,Preliminary,,willingness,(noun) The quality of being prepared to do something. Example: Her willingness to help was appreciated.
+Junior,Preliminary,,witness,(noun) A person who sees an event take place. Example: The witness gave evidence in court.
+Junior,Preliminary,,xenophobia,(noun) A strong dislike of people from other countries. Example: Xenophobia has no place in a modern society.
+Junior,Preliminary,,yearning,(noun) A strong feeling of wanting something. Example: She felt a deep yearning for home.
+Junior,Preliminary,,youthful,(adjective) Having the qualities of youth. Example: She has a youthful appearance.
+Junior,Preliminary,,Zambia,(noun) A landlocked country in southern Africa. Example: Lusaka is the capital of Zambia.
+Junior,Preliminary,,zeal,(noun) Great energy or enthusiasm in pursuit of a cause. Example: She approached the task with great zeal.
+Junior,Preliminary,,zealous,(adjective) Showing great energy and enthusiasm. Example: He is a zealous advocate of education.
+Junior,Preliminary,,Zimbabwe,(noun) A landlocked country in southern Africa. Example: Harare is the capital of Zimbabwe.
+Junior,Round 1,1,jigsaw,(noun) A puzzle of many pieces that form a picture. Example: They completed a jigsaw in the evening.
+Junior,Round 1,1,syllogism,(noun) A form of reasoning in which a conclusion is drawn from two premises. Example: The argument was based on a false syllogism.
+Junior,Round 1,1,yesterday,(noun) The day before today. Example: Yesterday was a public holiday.
+Junior,Round 1,1,paradigm,(noun) A typical example or pattern; a model. Example: This discovery represents a new paradigm in physics.
+Junior,Round 1,1,eclipse,(noun) When the moon or a planet blocks light from the sun. Example: We watched the solar eclipse.
+Junior,Round 1,2,ambassador,(noun) An official who represents a country abroad. Example: The ambassador met the president.
+Junior,Round 1,2,javelin,(noun) A light spear thrown in a sporting event. Example: She won a medal in the javelin throw.
+Junior,Round 1,2,rhetoric,(noun) The art of effective or persuasive speaking or writing. Example: The politician was skilled in the use of rhetoric.
+Junior,Round 1,2,Afghanistan,(noun) A landlocked country in South and Central Asia. Example: Kabul is the capital of Afghanistan.
+Junior,Round 1,2,ambiguous,(adjective) Open to more than one interpretation. Example: The ending of the story is deliberately ambiguous.
+Junior,Round 1,3,heritage,(noun) The traditions and achievements of a group of people. Example: We must protect our cultural heritage.
+Junior,Round 1,3,magnet,(noun) An object that attracts iron. Example: The magnet picked up the pins.
+Junior,Round 1,3,glacier,(noun) A slow-moving mass of ice. Example: The glacier is a major tourist attraction.
+Junior,Round 1,3,electricity,(noun) A form of energy that provides power. Example: The storm caused a loss of electricity.
+Junior,Round 1,3,universe,(noun) All of space and everything in it. Example: Scientists study the universe.
+Junior,Round 1,4,catalogue,(noun) A complete list of items with descriptions. Example: Look for the book in the library catalogue.
+Junior,Round 1,4,bamboo,(noun) A tall plant with hard hollow stems. Example: They made a fence from bamboo.
+Junior,Round 1,4,whimsical,(adjective) Playfully quaint or fanciful. Example: The garden was decorated in a whimsical style.
+Junior,Round 1,4,reservoir,(noun) A large lake used to store water. Example: The city gets water from a reservoir.
+Junior,Round 1,4,metamorphosis,(noun) A complete change of form or nature. Example: The metamorphosis of a caterpillar into a butterfly is remarkable.
+Junior,Round 1,5,industry,(noun) The production of goods in factories. Example: The oil industry is important to the country.
+Junior,Round 1,5,envelope,(noun) A paper covering used to enclose a letter. Example: Write the address clearly on the envelope.
+Junior,Round 1,5,architecture,(noun) The art and science of designing buildings. Example: The city is known for its modern architecture.
+Junior,Round 1,5,physics,"(noun) The scientific study of matter, energy and motion. Example: She is preparing for the physics examination."
+Junior,Round 1,5,Azerbaijan,(noun) A country at the crossroads of Europe and Asia. Example: Baku is the capital of Azerbaijan.
+Junior,Round 1,6,Yugoslavia,(noun) A former country in southeastern Europe. Example: Yugoslavia no longer exists as a single country.
+Junior,Round 1,6,yacht,(noun) A medium-sized sailing boat used for pleasure. Example: They spent the weekend on a yacht.
+Junior,Round 1,6,Honduras,(noun) A country in Central America. Example: Tegucigalpa is the capital of Honduras.
+Junior,Round 1,6,scientist,(noun) A person who studies or works in science. Example: The scientist discovered a new plant.
+Junior,Round 1,6,medicine,(noun) The science of treating illness. Example: He is studying medicine at university.
+Junior,Round 2,,acrobat,(noun) A person who performs difficult physical acts. Example: The acrobat walked along a high rope.
+Junior,Round 2,,algorithm,(noun) A set of rules to be followed in calculations. Example: The search engine uses a complex algorithm.
+Junior,Round 2,,biology,(noun) The scientific study of living things. Example: Biology is her favourite subject.
+Junior,Round 2,,bureaucracy,(noun) A system of administration with many complicated rules. Example: Excessive bureaucracy can delay progress.
+Junior,Round 2,,butterfly,(noun) An insect with large colourful wings. Example: Butterflies are attracted to flowers.
+Junior,Round 2,,cafeteria,(noun) A restaurant where customers serve themselves. Example: Students eat in the school cafeteria.
+Junior,Round 2,,calendar,(noun) A chart showing the days and months of a year. Example: Mark the important dates on your calendar.
+Junior,Round 2,,calligraphy,(noun) The art of producing decorative handwriting. Example: She practises Arabic calligraphy.
+Junior,Round 2,,Canada,(noun) A large country in North America. Example: Toronto is a major city in Canada.
+Junior,Round 2,,chemistry,(noun) The scientific study of substances and their reactions. Example: They performed an experiment in chemistry.
+Junior,Round 2,,chrysanthemum,(noun) A plant of the daisy family with brightly coloured flower heads. Example: Chrysanthemums are popular autumn flowers.
+Junior,Round 2,,democracy,(noun) A system of government in which people elect their leaders. Example: Nigeria practises democracy.
+Junior,Round 2,,Denmark,(noun) A country in northern Europe. Example: Copenhagen is the capital of Denmark.
+Junior,Round 2,,dinosaur,(noun) A reptile that lived millions of years ago. Example: The museum has a dinosaur skeleton.
+Junior,Round 2,,economy,"(noun) The system of money, industry and trade of a country. Example: Tourism is important to the local economy."
+Junior,Round 2,,ephemeral,(adjective) Lasting for a very short time. Example: The beauty of the cherry blossoms is ephemeral.
+Junior,Round 2,,equipment,(noun) The tools or machines needed for a purpose. Example: The laboratory has modern equipment.
+Junior,Round 2,,festival,(noun) A special day or period of celebration. Example: The harvest festival is held every year.
+Junior,Round 2,,fountain,(noun) A structure from which water is forced up. Example: Children played near the fountain.
+Junior,Round 2,,furniture,"(noun) Objects such as chairs, tables and beds. Example: They bought new furniture for the house."
+Junior,Round 2,,genealogy,(noun) The study of family history and descent. Example: She researched her family’s genealogy.
+Junior,Round 2,,helicopter,(noun) An aircraft that takes off vertically. Example: The helicopter rescued the climbers.
+Junior,Round 2,,history,(noun) The study of past events. Example: History helps us understand the present.
+Junior,Round 2,,idiosyncrasy,(noun) A mode of behaviour peculiar to an individual. Example: One of his idiosyncrasies is always wearing a red tie.
+Junior,Round 2,,invention,(noun) Something designed or created for the first time. Example: The telephone was an important invention.
+Junior,Round 2,,jewellery,(noun) Objects such as rings and necklaces worn for decoration. Example: She keeps her jewellery in a locked box.
+Junior,Round 2,,journalism,(noun) The activity of writing for newspapers or news websites. Example: She wants a career in journalism.
+Junior,Round 2,,kaleidoscope,(noun) A tube that produces changing patterns of colour. Example: The festival was a kaleidoscope of cultures.
+Junior,Round 2,,keyboard,(noun) A set of keys on a computer or instrument. Example: She typed quickly on the keyboard.
+Junior,Round 2,,knowledge,(noun) Information and skills gained through learning. Example: Reading increases your knowledge.
+Junior,Round 2,,laboratory,(noun) A room used for scientific research or teaching. Example: The students worked in the laboratory.
+Junior,Round 2,,labyrinth,(noun) A complicated irregular network of passages; a maze. Example: The old city is a labyrinth of narrow streets.
+Junior,Round 2,,language,(noun) A system of communication used by a community. Example: English is an international language.
+Junior,Round 2,,lantern,(noun) A portable light. Example: They carried a lantern in the dark.
+Junior,Round 2,,literature,"(noun) Written works such as novels, poems and plays. Example: She studies African literature."
+Junior,Round 2,,microphone,(noun) A device that changes sound into electrical signals. Example: Speak clearly into the microphone.
+Junior,Round 2,,newspaper,(noun) Printed sheets containing news and articles. Example: He reads the newspaper every morning.
+Junior,Round 2,,nomenclature,(noun) A system of names used in a particular field. Example: Scientific nomenclature must be precise.
+Junior,Round 2,,nutrition,(noun) The process of taking in food for health. Example: Good nutrition is essential for children.
+Junior,Round 2,,onomatopoeia,(noun) The formation of a word from a sound associated with what is named. Example: ‘Buzz’ and ‘hiss’ are examples of onomatopoeia.
+Junior,Round 2,,operation,(noun) A medical procedure or a planned activity. Example: The operation was successful.
+Junior,Round 2,,parliament,(noun) The group of people who make the laws of a country. Example: The bill was debated in parliament.
+Junior,Round 2,,Philippines,(noun) A country in Southeast Asia made up of islands. Example: Manila is the capital of the Philippines.
+Junior,Round 2,,photograph,(noun) A picture made using a camera. Example: She showed us a photograph of her family.
+Junior,Round 2,,quintessential,(adjective) Representing the most perfect example of a quality. Example: He is the quintessential professional.
+Junior,Round 2,,religion,(noun) A system of belief in and worship of a god. Example: Respect for all religions is important.
+Junior,Round 2,,restaurant,(noun) A place where people pay to eat meals. Example: They had dinner at a popular restaurant.
+Junior,Round 2,,satellite,(noun) A machine sent into space to collect information. Example: The weather satellite sent pictures of the storm.
+Junior,Round 2,,technology,(noun) The use of scientific knowledge for practical purposes. Example: Modern technology has changed communication.
+Junior,Round 2,,temperature,(noun) A measure of how hot or cold something is. Example: The temperature dropped at night.
+Junior,Round 2,,ubiquitous,"(adjective) Present, appearing or found everywhere. Example: Mobile phones have become ubiquitous."
+Junior,Round 2,,university,(noun) An institution of higher education. Example: She hopes to study medicine at university.
+Junior,Round 2,,vegetable,(noun) A plant or part of a plant used as food. Example: Eat plenty of fruit and vegetables.
+Junior,Round 2,,vernacular,(noun) The language or dialect spoken by ordinary people. Example: He wrote in the local vernacular.
+Junior,Round 2,,waterfall,(noun) A place where a river falls from a high place. Example: Victoria Falls is a famous waterfall.
+Junior,Round 2,,wilderness,(noun) A large area of land that has never been developed. Example: They hiked through the wilderness.
+Junior,Round 2,,wildlife,(noun) Animals and plants that live in natural conditions. Example: The national park protects wildlife.
+Junior,Round 2,,xylophone,(noun) A musical instrument with wooden bars. Example: The music teacher demonstrated the xylophone.
+Junior,Round 3,Countries,Ethiopia,(noun) A country in the Horn of Africa. Example: Addis Ababa is the capital of Ethiopia.
+Junior,Round 3,Countries,Guatemala,(noun) A country in Central America. Example: Guatemala City is the capital of Guatemala.
+Junior,Round 3,Countries,Venezuela,(noun) A country on the northern coast of South America. Example: Caracas is the capital of Venezuela.
+Junior,Round 3,School subjects,astronomy,(noun) The scientific study of stars and planets. Example: He has a strong interest in astronomy.
+Junior,Round 3,School subjects,geography,(noun) The study of the earth’s surface and countries. Example: She is studying geography at school.
+Junior,Round 3,School subjects,mathematics,"(noun) The study of numbers, shapes and patterns. Example: Mathematics is a core subject."
+Junior,Round 3,Music and art,harmonica,(noun) A small musical instrument played by blowing and sucking air. Example: He played a tune on the harmonica.
+Junior,Round 3,Music and art,orchestra,(noun) A large group of musicians playing different instruments. Example: The school orchestra performed at the concert.
+Junior,Round 3,Music and art,sculpture,"(noun) A work of art made by shaping stone, wood or metal. Example: There is a famous sculpture in the city centre."
+Junior,Round 3,Science and health,oxygen,(noun) A gas essential for life present in the air. Example: Plants produce oxygen during photosynthesis.
+Junior,Round 3,Science and health,thermometer,(noun) An instrument used to measure temperature. Example: The nurse used a thermometer.
+Junior,Round 3,Science and health,vaccine,(noun) A substance put into the body to protect against disease. Example: Children receive vaccines to prevent illness.
+Junior,Round 3,Words and writing,biography,(noun) The story of a person’s life written by someone else. Example: She read a biography of Nelson Mandela.
+Junior,Round 3,Words and writing,dictionary,(noun) A book that lists words and their meanings. Example: Always check difficult words in a dictionary.
+Junior,Round 3,Words and writing,vocabulary,(noun) All the words that a person knows. Example: Reading improves your vocabulary.
+Junior,Spare,,ostrich,(noun) A very large bird that cannot fly. Example: An ostrich can run very fast.
+Junior,Spare,,pyramid,(noun) A large stone structure with triangular sides. Example: The Great Pyramid is in Egypt.
+Junior,Spare,,rainbow,(noun) A curved band of colours in the sky. Example: A rainbow appeared after the rain.
+Junior,Spare,,saddle,(noun) A seat for a rider on a horse. Example: He placed the saddle on the horse.
+Junior,Spare,,telescope,(noun) An instrument for viewing distant objects. Example: They looked at the stars through a telescope.
+Junior,Spare,,volcano,(noun) A mountain that can erupt. Example: The volcano erupted last year.
+Junior,Spare,,whale,(noun) A very large sea animal that breathes air. Example: A whale can stay underwater for a long time.
+Junior,Spare,,zebra,(noun) An African animal with black and white stripes. Example: Zebras live in herds on the African plains.
+Junior,Spare,,anchor,(noun) A heavy metal object used to keep a ship in place. Example: The ship dropped its anchor near the shore.
+Junior,Spare,,bicycle,(noun) A vehicle with two wheels that you ride by pushing pedals. Example: She rides her bicycle to school.
+Junior,Spare,,crocodile,(noun) A large reptile with a long body and powerful tail. Example: A crocodile was resting by the river.
+Junior,Spare,,diamond,(noun) A very hard clear precious stone. Example: The ring has a large diamond.
+Junior,Spare,,elevator,(noun) A machine that carries people up and down inside a building. Example: Take the elevator to the fifth floor.
+Junior,Spare,,analysis,(noun) A detailed examination of something. Example: The analysis of the data took several days.
+Junior,Spare,,Belgium,(noun) A country in Western Europe. Example: Brussels is the capital of Belgium.
+Junior,Spare,,catastrophe,(noun) A sudden event that causes great damage. Example: The earthquake was a major catastrophe.
+Junior,Spare,,diversity,(noun) The state of being diverse; variety. Example: Cultural diversity enriches a society.
+Junior,Spare,,Finland,(noun) A country in northern Europe. Example: Helsinki is the capital of Finland.
+Junior,Spare,,Kazakhstan,(noun) A vast landlocked country in Central Asia. Example: Astana is the capital of Kazakhstan.
+Junior,Spare,,Lithuania,(noun) A country in the Baltic region. Example: Vilnius is the capital of Lithuania.
+Junior,Spare,,Madagascar,(noun) An island country in the Indian Ocean. Example: Antananarivo is the capital of Madagascar.
+Junior,Spare,,Nicaragua,(noun) A country in Central America. Example: Managua is the capital of Nicaragua.
+Junior,Spare,,Pakistan,(noun) A country in South Asia. Example: Islamabad is the capital of Pakistan.
+Junior,Spare,,Romania,(noun) A country in southeastern Europe. Example: Bucharest is the capital of Romania.
+Junior,Spare,,Singapore,(noun) A city-state in Southeast Asia. Example: Singapore is a major financial centre.
+Junior,Spare,,Tajikistan,(noun) A landlocked country in Central Asia. Example: Dushanbe is the capital of Tajikistan.
+Junior,Spare,,Uzbekistan,(noun) A landlocked country in Central Asia. Example: Tashkent is the capital of Uzbekistan.
+Senior,Preliminary,,aberration,(noun) A departure from what is normal or expected. Example: The sudden drop in temperature was an aberration.
+Senior,Preliminary,,Afghanistan,(noun) A landlocked country in South and Central Asia. Example: Kabul is the capital of Afghanistan.
+Senior,Preliminary,,algorithm,(noun) A process or set of rules to be followed in calculations. Example: The search engine uses a complex algorithm.
+Senior,Preliminary,,Azerbaijan,(noun) A country at the crossroads of Europe and Asia. Example: Baku is the capital of Azerbaijan.
+Senior,Preliminary,,Bangladesh,(noun) A country in South Asia. Example: Dhaka is the capital of Bangladesh.
+Senior,Preliminary,,biodiversity,(noun) The variety of plant and animal life in a habitat. Example: The rainforest has rich biodiversity.
+Senior,Preliminary,,bureaucracy,(noun) A system of government with many complicated rules. Example: Dealing with bureaucracy can take a long time.
+Senior,Preliminary,,Cambodia,(noun) A country in Southeast Asia. Example: Phnom Penh is the capital of Cambodia.
+Senior,Preliminary,,chrysanthemum,(noun) A plant of the daisy family with brightly coloured flower heads. Example: Chrysanthemums are popular autumn flowers.
+Senior,Preliminary,,circumference,(noun) The distance around the edge of a circle. Example: Calculate the circumference of the circle.
+Senior,Preliminary,,dichotomy,(noun) A division into two contrasting groups. Example: There is a dichotomy between theory and practice.
+Senior,Preliminary,,Dominican,(adjective) Relating to the Dominican Republic. Example: Santo Domingo is the capital of the Dominican Republic.
+Senior,Preliminary,,ephemeral,(adjective) Lasting for a very short time. Example: The beauty of the cherry blossoms is ephemeral.
+Senior,Preliminary,,equilibrium,(noun) A state of balance between opposing forces. Example: The system is in equilibrium.
+Senior,Preliminary,,Ethiopia,(noun) A country in the Horn of Africa. Example: Addis Ababa is the capital of Ethiopia.
+Senior,Preliminary,,fluorescence,(noun) The emission of light by a substance that has absorbed light. Example: The fluorescence of the mineral was striking.
+Senior,Preliminary,,formidable,(adjective) Inspiring fear or respect through being powerful. Example: The team faced a formidable challenge.
+Senior,Preliminary,,genealogy,(noun) The study of family history and descent. Example: She researched her family’s genealogy.
+Senior,Preliminary,,geothermal,(adjective) Relating to heat produced within the earth. Example: Geothermal energy is a renewable resource.
+Senior,Preliminary,,Guatemala,(noun) A country in Central America. Example: Guatemala City is the capital of Guatemala.
+Senior,Preliminary,,hemisphere,(noun) One half of a sphere; one half of the earth. Example: Nigeria is in the northern hemisphere.
+Senior,Preliminary,,Honduras,(noun) A country in Central America. Example: Tegucigalpa is the capital of Honduras.
+Senior,Preliminary,,hypothesis,(noun) A proposed explanation made on the basis of limited evidence. Example: The results supported the original hypothesis.
+Senior,Preliminary,,idiosyncrasy,(noun) A mode of behaviour peculiar to an individual. Example: One of his idiosyncrasies is always wearing a red tie.
+Senior,Preliminary,,infrastructure,(noun) The basic physical systems of a country. Example: The government is investing in infrastructure.
+Senior,Preliminary,,jurisdiction,(noun) The official power to make legal decisions. Example: The matter falls outside our jurisdiction.
+Senior,Preliminary,,jurisprudence,(noun) The theory or philosophy of law. Example: She specialises in jurisprudence.
+Senior,Preliminary,,kaleidoscope,(noun) A tube containing mirrors and coloured glass that produce changing patterns. Example: The city at night was a kaleidoscope of lights.
+Senior,Preliminary,,Kazakhstan,(noun) A vast landlocked country in Central Asia. Example: Astana is the capital of Kazakhstan.
+Senior,Preliminary,,kinetic,(adjective) Relating to or resulting from motion. Example: Kinetic energy increases with speed.
+Senior,Preliminary,,labyrinth,(noun) A complicated irregular network of passages; a maze. Example: The old city is a labyrinth of narrow streets.
+Senior,Preliminary,,Lithuania,(noun) A country in the Baltic region of Europe. Example: Vilnius is the capital of Lithuania.
+Senior,Preliminary,,longitudinal,(adjective) Running lengthwise; relating to longitude. Example: A longitudinal study follows the same people over time.
+Senior,Preliminary,,Madagascar,(noun) An island country in the Indian Ocean. Example: Antananarivo is the capital of Madagascar.
+Senior,Preliminary,,metabolism,(noun) The chemical processes that occur within a living organism. Example: Exercise increases your metabolism.
+Senior,Preliminary,,metamorphosis,(noun) A complete change of form or nature. Example: The metamorphosis of a caterpillar into a butterfly is remarkable.
+Senior,Preliminary,,neuroscience,(noun) The scientific study of the nervous system. Example: Neuroscience has advanced rapidly in recent years.
+Senior,Preliminary,,Nicaragua,(noun) A country in Central America. Example: Managua is the capital of Nicaragua.
+Senior,Preliminary,,nomenclature,(noun) A system of names used in a particular field. Example: Scientific nomenclature must be precise.
+Senior,Preliminary,,onomatopoeia,(noun) The formation of a word from a sound associated with what is named. Example: ‘Buzz’ and ‘hiss’ are examples of onomatopoeia.
+Senior,Preliminary,,oscillation,(noun) Movement back and forth at a regular speed. Example: The oscillation of the pendulum was steady.
+Senior,Preliminary,,Pakistan,(noun) A country in South Asia. Example: Islamabad is the capital of Pakistan.
+Senior,Preliminary,,paradigm,(noun) A typical example or pattern of something; a model. Example: This discovery represents a new paradigm in physics.
+Senior,Preliminary,,Philippines,(noun) A country in Southeast Asia made up of islands. Example: Manila is the capital of the Philippines.
+Senior,Preliminary,,photosynthesis,(noun) The process by which green plants use sunlight to make food. Example: Photosynthesis produces oxygen as a by-product.
+Senior,Preliminary,,quantitative,(adjective) Relating to the amount or number of something. Example: The study used quantitative methods.
+Senior,Preliminary,,quintessential,(adjective) Representing the most perfect example of a quality. Example: He is the quintessential professional.
+Senior,Preliminary,,Qatar,(noun) A small country on the Persian Gulf. Example: Doha is the capital of Qatar.
+Senior,Preliminary,,resonance,(noun) The quality of a sound that is deep and full. Example: The idea struck a resonance with the audience.
+Senior,Preliminary,,rhetoric,(noun) The art of effective or persuasive speaking or writing. Example: The politician was skilled in the use of rhetoric.
+Senior,Preliminary,,Romania,(noun) A country in southeastern Europe. Example: Bucharest is the capital of Romania.
+Senior,Preliminary,,Singapore,(noun) A city-state in Southeast Asia. Example: Singapore is a major financial centre.
+Senior,Preliminary,,syllogism,(noun) A form of reasoning in which a conclusion is drawn from two given premises. Example: The argument was based on a false syllogism.
+Senior,Preliminary,,synchronise,(verb) To cause to occur at the same time. Example: Please synchronise your watches.
+Senior,Preliminary,,Tajikistan,(noun) A landlocked country in Central Asia. Example: Dushanbe is the capital of Tajikistan.
+Senior,Preliminary,,thermodynamics,(noun) The branch of physics dealing with heat and energy. Example: Thermodynamics is a core topic in physics.
+Senior,Preliminary,,ubiquitous,"(adjective) Present, appearing or found everywhere. Example: Mobile phones have become ubiquitous."
+Senior,Preliminary,,ultraviolet,(adjective) Of electromagnetic radiation with a wavelength shorter than visible light. Example: Ultraviolet light can damage the skin.
+Senior,Preliminary,,Uzbekistan,(noun) A landlocked country in Central Asia. Example: Tashkent is the capital of Uzbekistan.
+Senior,Preliminary,,velocity,(noun) The speed of something in a given direction. Example: The velocity of the car was measured.
+Senior,Preliminary,,Venezuela,(noun) A country on the northern coast of South America. Example: Caracas is the capital of Venezuela.
+Senior,Preliminary,,vernacular,(noun) The language or dialect spoken by ordinary people. Example: He wrote in the local vernacular.
+Senior,Preliminary,,wavelength,(noun) The distance between successive peaks of a wave. Example: Different colours of light have different wavelengths.
+Senior,Preliminary,,whimsical,(adjective) Playfully quaint or fanciful. Example: The garden was decorated in a whimsical style.
+Senior,Preliminary,,xenon,(noun) A chemical element; a colourless dense gas. Example: Xenon is used in certain types of lamps.
+Senior,Preliminary,,xenophobia,(noun) Dislike of or prejudice against people from other countries. Example: Education helps to combat xenophobia.
+Senior,Preliminary,,yttrium,(noun) A chemical element; a silvery metallic element. Example: Yttrium is used in some electronic devices.
+Senior,Preliminary,,Yugoslavia,(noun) A former country in southeastern Europe. Example: Yugoslavia no longer exists as a single country.
+Senior,Preliminary,,zealous,(adjective) Showing great energy and enthusiasm. Example: She is a zealous campaigner for justice.
+Senior,Preliminary,,Zimbabwe,(noun) A landlocked country in southern Africa. Example: Harare is the capital of Zimbabwe.
+Senior,Preliminary,,zirconium,(noun) A chemical element; a strong grey-white metal. Example: Zirconium is used in nuclear reactors.
+Senior,Preliminary,,archaeology,(noun) The study of human history through excavation of sites. Example: Archaeology reveals how ancient people lived.
+Senior,Preliminary,,biochemistry,(noun) The study of chemical processes within living organisms. Example: Biochemistry is essential for understanding disease.
+Senior,Preliminary,,cartography,(noun) The science or practice of drawing maps. Example: Cartography has been transformed by satellite technology.
+Senior,Preliminary,,dermatology,(noun) The branch of medicine concerned with the skin. Example: She specialises in dermatology.
+Senior,Preliminary,,epidemiology,(noun) The study of the distribution of diseases. Example: Epidemiology is crucial in controlling outbreaks.
+Senior,Preliminary,,pharmacology,(noun) The branch of medicine concerned with drugs. Example: Pharmacology studies how medicines work.
+Senior,Preliminary,,psychology,(noun) The scientific study of the human mind and behaviour. Example: Psychology helps us understand why people act as they do.
+Senior,Preliminary,,sociology,(noun) The study of the development and functioning of society. Example: Sociology examines social structures and relationships.
+Senior,Preliminary,,toxicology,(noun) The branch of science concerned with poisons. Example: Toxicology is important in forensic investigations.
+Senior,Preliminary,,zoology,(noun) The scientific study of animals. Example: She is studying zoology at university.
+Senior,Preliminary,,abbreviation,(noun) A shortened form of a word or phrase. Example: UN is the abbreviation for United Nations.
+Senior,Preliminary,,bibliography,(noun) A list of books and articles on a particular subject. Example: Include a bibliography at the end of your essay.
+Senior,Preliminary,,calligraphy,(noun) The art of producing decorative handwriting. Example: She practises Arabic calligraphy.
+Senior,Preliminary,,demography,(noun) The study of statistics relating to population. Example: Demography is used in planning public services.
+Senior,Preliminary,,etymology,(noun) The study of the origin of words. Example: The etymology of the word is Latin.
+Senior,Preliminary,,philology,(noun) The study of language in written historical sources. Example: Philology requires knowledge of ancient languages.
+Senior,Preliminary,,technology,(noun) The application of scientific knowledge for practical purposes. Example: Technology continues to transform education.
+Senior,Preliminary,,astronomy,(noun) The scientific study of celestial objects. Example: Astronomy has revealed the vastness of space.
+Senior,Preliminary,,geometry,(noun) The branch of mathematics concerned with shapes. Example: Geometry is used in architecture and engineering.
+Senior,Preliminary,,trigonometry,(noun) The branch of mathematics dealing with triangles. Example: Trigonometry is essential for surveying.
+Senior,Preliminary,,vocabulary,(noun) The body of words used in a particular language. Example: A wide vocabulary improves communication.
+Senior,Preliminary,,wilderness,(noun) An uncultivated and uninhabited region. Example: They explored the wilderness for a week.
+Senior,Preliminary,,xylophone,(noun) A musical instrument with wooden bars of different lengths. Example: The xylophone is a percussion instrument.
+Senior,Preliminary,,yesterday,(noun) The day before today. Example: Yesterday’s results were encouraging.
+Senior,Round 1,1,albeit,"(conjunction) Although; even though. Example: The project was successful, albeit slightly delayed."
+Senior,Round 1,1,arduous,(adjective) Involving or requiring a lot of effort; difficult. Example: Climbing the mountain was an arduous task.
+Senior,Round 1,1,acquiesce,(verb) To accept something reluctantly but without protest. Example: He decided to acquiesce to their demands.
+Senior,Round 1,1,coalesce,(verb) To come together to form one mass or whole. Example: The various groups began to coalesce around a common goal.
+Senior,Round 1,1,candour,(noun) The quality of being open and honest. Example: I appreciate your candour in this matter.
+Senior,Round 1,2,anachronism,(noun) Something that is out of place in terms of time. Example: A mobile phone in a historical drama is an anachronism.
+Senior,Round 1,2,conciliatory,(adjective) Intended to make peace or reconcile. Example: He made a conciliatory gesture.
+Senior,Round 1,2,corroborate,(verb) To confirm or give support to a statement or theory. Example: The witness will corroborate the evidence.
+Senior,Round 1,2,decorum,(noun) Behaviour in keeping with good taste and propriety. Example: She maintained perfect decorum throughout the ceremony.
+Senior,Round 1,2,bequeath,(verb) To leave property to a person by a will. Example: She will bequeath her books to the school.
+Senior,Round 1,3,asperity,(noun) Harshness of tone or manner. Example: There was a note of asperity in her voice.
+Senior,Round 1,3,brevity,(noun) Concise and exact use of words. Example: The speaker was praised for the brevity of her remarks.
+Senior,Round 1,3,apocryphal,"(adjective) Of doubtful authenticity, although widely circulated as true. Example: The story about the famous writer is probably apocryphal."
+Senior,Round 1,3,dogmatic,(adjective) Inclined to lay down principles as undeniably true. Example: His dogmatic approach left no room for discussion.
+Senior,Round 1,3,astute,(adjective) Having an ability to accurately assess situations. Example: She is an astute observer of human behaviour.
+Senior,Round 1,4,admonish,(verb) To warn or reprimand someone firmly. Example: The teacher had to admonish the noisy students.
+Senior,Round 1,4,bastion,(noun) A stronghold; a person or thing that upholds a principle. Example: The university is a bastion of free speech.
+Senior,Round 1,4,camaraderie,(noun) Mutual trust and friendship among people. Example: There was a strong sense of camaraderie among the team.
+Senior,Round 1,4,archaic,(adjective) Very old or old-fashioned. Example: The language of the document is somewhat archaic.
+Senior,Round 1,4,circumspect,(adjective) Wary and unwilling to take risks. Example: He was very circumspect in his reply.
+Senior,Round 1,5,efficacious,(adjective) Effective in producing a desired result. Example: The treatment proved highly efficacious.
+Senior,Round 1,5,capricious,(adjective) Given to sudden and unaccountable changes of mood. Example: The weather in the mountains can be capricious.
+Senior,Round 1,5,amenable,(adjective) Open and responsive to suggestion. Example: He is amenable to new ideas.
+Senior,Round 1,5,atrophy,(verb / noun) To waste away or diminish. Example: Muscles can atrophy if they are not used.
+Senior,Round 1,5,deride,(verb) To express contempt for; to ridicule. Example: They derided his efforts as inadequate.
+Senior,Round 1,6,antagonistic,(adjective) Showing or feeling active opposition or hostility. Example: The two groups have antagonistic views.
+Senior,Round 1,6,disparate,(adjective) Essentially different in kind. Example: The two groups held disparate views.
+Senior,Round 1,6,demagogue,(noun) A political leader who seeks support by appealing to popular desires rather than rational argument. Example: The demagogue stirred up the crowd with empty promises.
+Senior,Round 1,6,avarice,(noun) Extreme greed for wealth or material gain. Example: His avarice led him to make dishonest deals.
+Senior,Round 1,6,elucidate,(verb) To make something clear; to explain. Example: The professor will elucidate the complex theory.
+Senior,Round 2,,abscond,(verb) To leave hurriedly and secretly to avoid detection. Example: The suspect tried to abscond before the trial.
+Senior,Round 2,,acrimonious,(adjective) Angry and bitter in speech or debate. Example: The meeting ended in an acrimonious argument.
+Senior,Round 2,,adulation,(noun) Excessive admiration or praise. Example: The actor received adulation from his fans.
+Senior,Round 2,,alacrity,(noun) Brisk and cheerful readiness. Example: She accepted the invitation with alacrity.
+Senior,Round 2,,alchemy,(noun) A medieval chemical science; a seemingly magical process of transformation. Example: The transformation of the city seemed like alchemy.
+Senior,Round 2,,allegiance,"(noun) Loyalty or commitment to a person, group or cause. Example: Soldiers swear allegiance to their country."
+Senior,Round 2,,alleviate,(verb) To make suffering or a problem less severe. Example: The medicine will alleviate the pain.
+Senior,Round 2,,ambivalent,(adjective) Having mixed feelings or contradictory ideas. Example: She felt ambivalent about leaving home.
+Senior,Round 2,,ameliorate,(verb) To make something better or more tolerable. Example: New policies will ameliorate living conditions.
+Senior,Round 2,,amorphous,(adjective) Without a clearly defined shape or form. Example: The cloud formed an amorphous mass.
+Senior,Round 2,,anathema,(noun) Something or someone that is intensely disliked. Example: Dishonesty is anathema to her.
+Senior,Round 2,,anomaly,(noun) Something that deviates from what is standard or expected. Example: The scientist investigated the anomaly in the data.
+Senior,Round 2,,antipathy,(noun) A deep-seated feeling of dislike. Example: There was a clear antipathy between the two rivals.
+Senior,Round 2,,antithesis,(noun) A person or thing that is the direct opposite of something else. Example: Hope is the antithesis of despair.
+Senior,Round 2,,apparition,(noun) A ghostly figure or unexpected appearance. Example: Some claim to have seen an apparition in the old house.
+Senior,Round 2,,appease,(verb) To calm or satisfy someone by giving them what they want. Example: They tried to appease the angry crowd.
+Senior,Round 2,,appendage,(noun) A thing that is added or attached to something larger. Example: The porch is a later appendage to the original building.
+Senior,Round 2,,arbitrary,(adjective) Based on random choice rather than reason. Example: The decision seemed completely arbitrary.
+Senior,Round 2,,archetype,(noun) A very typical example of a certain person or thing. Example: He is the archetype of the successful entrepreneur.
+Senior,Round 2,,armistice,(noun) An agreement made by opposing sides to stop fighting. Example: The armistice brought an end to the fighting.
+Senior,Round 2,,articulate,(adjective) Able to express thoughts clearly. Example: She is an articulate speaker.
+Senior,Round 2,,assiduous,(adjective) Showing great care and perseverance. Example: She is an assiduous student.
+Senior,Round 2,,assuage,(verb) To make an unpleasant feeling less intense. Example: He tried to assuage her fears.
+Senior,Round 2,,asylum,(noun) Protection granted to a political refugee. Example: They sought asylum in a neighbouring country.
+Senior,Round 2,,attenuate,"(verb) To reduce the force, effect or value of something. Example: The thick walls attenuate the noise."
+Senior,Round 2,,augment,(verb) To make something greater by adding to it. Example: They hope to augment their income.
+Senior,Round 2,,auspicious,(adjective) Conducive to success; favourable. Example: The clear sky was an auspicious start.
+Senior,Round 2,,austere,(adjective) Severe or strict; without comfort or luxury. Example: The room was furnished in an austere style.
+Senior,Round 2,,authentic,(adjective) Of undisputed origin; genuine. Example: The museum displays authentic historical documents.
+Senior,Round 2,,authoritarian,(adjective) Favouring strict obedience to authority. Example: The country was ruled by an authoritarian regime.
+Senior,Round 2,,autonomy,(noun) The right or condition of self-government. Example: The region was granted greater autonomy.
+Senior,Round 2,,banal,(adjective) So lacking in originality as to be obvious and boring. Example: The speech was full of banal phrases.
+Senior,Round 2,,benign,(adjective) Gentle and kind; not harmful. Example: The doctor said the tumour was benign.
+Senior,Round 2,,besiege,(verb) To surround a place with armed forces; to overwhelm. Example: Reporters besieged the celebrity.
+Senior,Round 2,,bias,(noun) A tendency to favour one thing over another unfairly. Example: The judge must avoid any bias.
+Senior,Round 2,,bibliophile,(noun) A person who collects or has a great love of books. Example: As a bibliophile she owns thousands of volumes.
+Senior,Round 2,,boisterous,"(adjective) Noisy, energetic and cheerful. Example: The children were in a boisterous mood."
+Senior,Round 2,,bombastic,(adjective) High-sounding but with little meaning. Example: The politician’s bombastic speech impressed few people.
+Senior,Round 2,,bourgeois,(adjective) Belonging to or characteristic of the middle class. Example: The novel criticises bourgeois values.
+Senior,Round 2,,cacophony,(noun) A harsh discordant mixture of sounds. Example: The cacophony of car horns filled the street.
+Senior,Round 2,,cajole,(verb) To persuade someone by flattery or gentle urging. Example: She managed to cajole him into helping.
+Senior,Round 2,,callous,(adjective) Showing an insensitive and cruel disregard for others. Example: His callous remarks hurt many people.
+Senior,Round 2,,calumny,(noun) The making of false and defamatory statements. Example: He was the victim of vicious calumny.
+Senior,Round 2,,castigate,(verb) To reprimand someone severely. Example: The critic did not hesitate to castigate the poor performance.
+Senior,Round 2,,catharsis,(noun) The process of releasing strong emotions and thereby providing relief. Example: Writing the diary provided a form of catharsis.
+Senior,Round 2,,caustic,(adjective) Able to burn or corrode; sarcastic in a bitter way. Example: She made a caustic remark about his lateness.
+Senior,Round 2,,celestial,(adjective) Positioned in or relating to the sky or outer space. Example: The telescope revealed many celestial objects.
+Senior,Round 2,,censure,(noun / verb) Strong criticism or disapproval. Example: The committee issued a formal censure.
+Senior,Round 2,,chicanery,(noun) The use of trickery to achieve a purpose. Example: The deal was full of legal chicanery.
+Senior,Round 2,,clandestine,(adjective) Kept secret or done secretively. Example: They held a clandestine meeting.
+Senior,Round 2,,cognizant,(adjective) Having knowledge or awareness. Example: We must be cognizant of the risks involved.
+Senior,Round 2,,commensurate,(adjective) Corresponding in size or degree. Example: The salary should be commensurate with the responsibility.
+Senior,Round 2,,complacent,(adjective) Showing smug or uncritical satisfaction. Example: We must not become complacent about our success.
+Senior,Round 2,,concomitant,(adjective) Naturally accompanying or associated. Example: The concomitant rise in prices caused hardship.
+Senior,Round 2,,conflagration,(noun) An extensive fire that destroys a great deal of land or property. Example: The conflagration destroyed several buildings.
+Senior,Round 2,,conundrum,(noun) A confusing and difficult problem or question. Example: The situation presented a real conundrum.
+Senior,Round 2,,credulous,(adjective) Having or showing too great a readiness to believe things. Example: He was too credulous and was easily deceived.
+Senior,Round 2,,cursory,(adjective) Hasty and therefore not thorough. Example: He gave the document a cursory glance.
+Senior,Round 2,,debilitate,(verb) To make someone weak and infirm. Example: The illness will debilitate him for several weeks.
+Senior,Round 2,,deleterious,(adjective) Causing harm or damage. Example: The policy had a deleterious effect on the economy.
+Senior,Round 2,,despot,"(noun) A ruler who holds absolute power, typically one who exercises it in a cruel way. Example: The country suffered under a ruthless despot."
+Senior,Round 2,,diaphanous,"(adjective) Light, delicate and translucent. Example: She wore a diaphanous silk scarf."
+Senior,Round 2,,didactic,"(adjective) Intended to teach, particularly in having moral instruction. Example: The novel has a strong didactic purpose."
+Senior,Round 2,,diffident,(adjective) Modest or shy because of a lack of self-confidence. Example: He was too diffident to speak in public.
+Senior,Round 2,,dilatory,(adjective) Slow to act; intended to cause delay. Example: His dilatory tactics frustrated the committee.
+Senior,Round 2,,disseminate,(verb) To spread information widely. Example: The organisation works to disseminate knowledge.
+Senior,Round 2,,ebullient,(adjective) Cheerful and full of energy. Example: She was in an ebullient mood after the victory.
+Senior,Round 2,,eclectic,(adjective) Deriving ideas from a broad range of sources. Example: His taste in music is highly eclectic.
+Senior,Round 2,,egregious,(adjective) Outstandingly bad; shocking. Example: The error was egregious and could not be ignored.
+Senior,Round 2,,empirical,(adjective) Based on observation or experience rather than theory. Example: The study provided empirical evidence.
+Senior,Round 3,Law and government,adjudicate,(verb) To make a formal judgement on a disputed matter. Example: A panel of judges will adjudicate the final.
+Senior,Round 3,Law and government,arbitration,(noun) The use of an independent person to settle a dispute. Example: The two parties agreed to settle the matter by arbitration.
+Senior,Round 3,Law and government,aristocracy,(noun) A class of people holding high rank and privileges. Example: The aristocracy once controlled most of the land.
+Senior,Round 3,Speech and language,alliteration,(noun) The occurrence of the same letter or sound at the beginning of adjacent words. Example: ‘Peter Piper picked a peck’ is an example of alliteration.
+Senior,Round 3,Speech and language,aphorism,(noun) A short clever saying that expresses a general truth. Example: ‘Actions speak louder than words’ is a well-known aphorism.
+Senior,Round 3,Speech and language,colloquial,(adjective) Used in ordinary or familiar conversation. Example: The book is written in a colloquial style.
+Senior,Round 3,Feelings,apathy,"(noun) Lack of interest, enthusiasm or concern. Example: Voter apathy is a serious problem."
+Senior,Round 3,Feelings,apprehension,(noun) Anxiety or fear that something bad will happen. Example: She felt a sense of apprehension before the interview.
+Senior,Round 3,Feelings,aversion,(noun) A strong dislike or disinclination. Example: She has a strong aversion to public speaking.
+Senior,Round 3,Faith and belief,apocalypse,(noun) The complete final destruction of the world; a catastrophic event. Example: The film depicted a post-apocalypse world.
+Senior,Round 3,Faith and belief,ascetic,(adjective) Practising severe self-discipline. Example: The monk lived an ascetic life.
+Senior,Round 3,Faith and belief,blasphemy,(noun) Speech or action that shows disrespect for sacred things. Example: In some societies blasphemy is a serious offence.
+Senior,Round 3,Character,arrogance,(noun) An attitude of superiority and self-importance. Example: His arrogance made him unpopular.
+Senior,Round 3,Character,audacious,(adjective) Showing a willingness to take bold risks. Example: It was an audacious plan.
+Senior,Round 3,Character,belligerent,(adjective) Hostile and aggressive. Example: His belligerent attitude made negotiation difficult.
+Senior,Spare,,enervate,(verb) To cause someone to feel drained of energy. Example: The heat will enervate even the strongest workers.
+Senior,Spare,,enfranchise,(verb) To give the right to vote. Example: The law will enfranchise millions of citizens.
+Senior,Spare,,equivocal,(adjective) Open to more than one interpretation; ambiguous. Example: His response was deliberately equivocal.
+Senior,Spare,,esoteric,(adjective) Intended for or likely to be understood by only a small number of people. Example: The lecture was too esoteric for a general audience.
+Senior,Spare,,euphemism,(noun) A mild or indirect word substituted for one considered too harsh. Example: ‘Passed away’ is a euphemism for ‘died’.
+Senior,Spare,,exacerbate,(verb) To make a problem or situation worse. Example: The delay will only exacerbate the problem.
+Senior,Spare,,exculpate,(verb) To show or declare that someone is not guilty. Example: The evidence will exculpate the accused.
+Senior,Spare,,exigent,(adjective) Pressing; demanding immediate attention. Example: The situation is exigent and requires prompt action.
+Senior,Spare,,exonerate,(verb) To officially clear someone of blame or fault. Example: The inquiry will exonerate the officials.
+Senior,Spare,,expedient,(adjective) Convenient and practical although possibly improper. Example: It was politically expedient to delay the announcement.
+Senior,Spare,,extol,(verb) To praise enthusiastically. Example: The critics extol the virtues of the new play.
+Senior,Spare,,facetious,(adjective) Treating serious issues with deliberately inappropriate humour. Example: His facetious remarks were not appreciated.
+Senior,Spare,,fallacious,(adjective) Based on a mistaken belief. Example: The argument rests on a fallacious assumption.
+Senior,Spare,,fastidious,(adjective) Very attentive to accuracy and detail. Example: She is fastidious about grammar.
+Senior,Spare,,fatuous,(adjective) Silly and pointless. Example: The comment was completely fatuous.

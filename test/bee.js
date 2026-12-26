@@ -30,7 +30,7 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
     await start();
     const full = await call('GET', '/api/state', null, officer), pub = await call('GET', '/api/state');
     check('words are not part of the data sent to officers or the public', full.d.access === 'full' && !('bee' in full.d) && !('bee' in pub.d) && full.raw.indexOf('"Round 3"') < 0);
-    check('the word file has 275 words for each level and nothing short', bank.length === 550 && ['Junior', 'Senior'].every((l) => { const s = bee.summary(bank, l); return s.total === 275 && s.prelim === 150 && s.r1 === 30 && s.r2 === 60 && s.r3 === 15 && s.spare === 20 && !s.short.length; }));
+    check('the word file has the committee’s words for each level and nothing short', bank.length === 470 && [['Junior', 245, 115, 58, 27], ['Senior', 225, 95, 70, 15]].every((x) => { const s = bee.summary(bank, x[0]); return s.total === x[1] && s.prelim === x[2] && s.r1 === 30 && s.r2 === x[3] && s.r3 === 15 && s.spare === x[4] && !s.short.length; }));
     check('the console needs the access code', (await call('GET', '/api/bee/host?level=Junior')).status === 403 && (await call('POST', '/api/bee/host', { code: 'nope', action: 'reset' })).status === 403);
     check('a sheet with mistakes is reported row by row and not imported', (await call('POST', '/api/bee/bank', { code: 'testcode', action: 'import', csv: 'Level,Stage,Group,Word\nJunior,Round 1,,apple\nJunior,Preliminary,,b4d\nMiddle,Spare,,pear\n' })).d.problems.length === 3);
 
@@ -39,7 +39,7 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
     zs.forEach((z, i) => { ops.push({ c: 'participants', id: 'tp' + i, v: { no: 'C90' + i, name: 'Speller ' + (i + 1), gender: i % 2 ? 'Female' : 'Male', zone: z, cls: 'Middle Class (JSS 1 & 2)' } }); ops.push({ c: 'entries', id: 'te' + i, v: { comp: 'c13', participant: 'tp' + i, score: '' } }); });
     await call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'Test entries', ops });
     let hv = await view();
-    check('the console lists the contestants entered in the competition', hv.people.length === 7 && hv.people[0].name === 'Speller 1' && hv.people[0].zone === zs[0] && hv.stage === 'prelim' && hv.bank.total === 275);
+    check('the console lists the contestants entered in the competition', hv.people.length === 7 && hv.people[0].name === 'Speller 1' && hv.people[0].zone === zs[0] && hv.stage === 'prelim' && hv.bank.total === 245);
 
     check('a preliminary word has 15 seconds for Junior and 10 for Senior', hv.rules.preSecs === 15 && (await call('GET', '/api/bee/host?level=Senior', null, officer)).d.rules.preSecs === 10);
     /* preliminary: three numbers each. Right answers: 3, 3, 2, 2, 1, 1, 0, so the 5th and 6th are level */
@@ -136,9 +136,9 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
 
     await stop(); await start();
     hv = await view();
-    check('after a restart the result, the words and the accepted buzzers are still there', hv.stage === 'published' && hv.bank.total === 275 && hv.stations.filter((s) => s.ok).length === 2 && (await call('GET', '/api/bee/station?t=' + s1.station.t)).d.station.who.id === 'te0');
+    check('after a restart the result, the words and the accepted buzzers are still there', hv.stage === 'published' && hv.bank.total === 245 && hv.stations.filter((s) => s.ok).length === 2 && (await call('GET', '/api/bee/station?t=' + s1.station.t)).d.station.who.id === 'te0');
     hv = await host('reset');
-    check('reset clears the turns and keeps the words', hv.stage === 'prelim' && !hv.prelim.rows.length && hv.bank.total === 275);
+    check('reset clears the turns and keeps the words', hv.stage === 'prelim' && !hv.prelim.rows.length && hv.bank.total === 245);
   } catch (e) { console.error(e); process.exitCode = 1; }
   await stop(); fs.rmSync(dir, { recursive: true, force: true });
 })();
