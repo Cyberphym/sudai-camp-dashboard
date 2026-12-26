@@ -54,29 +54,37 @@
     });
   }
 
-  /* fixtures: every match, round by round, in a grid of cards; the grid gets more columns (and is scaled down) when there are many */
-  function fixtures(x, d) {
+  /* the matches of round `only` (with the third-place match beside the final), or of every round when `only` is not given */
+  function roundsOf(d, only) {
     var rounds = d.rounds.map(function (r) { return { name: r.name, list: r.matches.filter(function (m) { return !m.bye; }) }; });
     if (d.third) rounds[rounds.length - 1].list.push(d.third);
-    rounds = rounds.filter(function (r) { return r.list.length; });
-    var HEAD = 44, CH = 104, GAP = 12, avail = BOTTOM - TOP, cols = 2, H = 0;
+    return rounds.filter(function (r, i) { return r.list.length && (only === undefined || only === i); });
+  }
+  /* fixtures: the matches in a grid of cards. One round: one or two columns of large cards, no heading (the pill names the round).
+     Every round: a heading for each, and more columns (then scaled down) when there are many. */
+  function fixtures(x, d, only) {
+    var rounds = roundsOf(d, only), single = only !== undefined;
+    var HEAD = single ? 0 : 44, CH = single ? 128 : 104, GAP = single ? 16 : 12, avail = BOTTOM - TOP, cols = 2, H = 0;
     var height = function (c) { return rounds.reduce(function (n, r) { return n + HEAD + Math.ceil(r.list.length / c) * (CH + GAP); }, 0); };
-    for (cols = 2; cols < 4 && height(cols) > avail; cols++) {}
-    H = height(cols); var k = Math.min(1, avail / H), w = (CW - (cols - 1) * GAP) / cols, y = 0;
+    if (single) cols = rounds[0].list.length <= 4 ? 1 : 2; else for (cols = 2; cols < 4 && height(cols) > avail; cols++) {}
+    H = height(cols); var w = single && cols === 1 ? 640 : (CW - (cols - 1) * GAP) / cols, k = Math.min(single ? 1.5 : 1, avail / H, 1000 / (cols * w + (cols - 1) * GAP)), y = 0;
     x.save(); x.translate(540, TOP + Math.max(0, (avail - H * k) / 2)); x.scale(k, k); x.translate(-540, 0);
     rounds.forEach(function (r) {
+      if (single) return grid(r);
       x.textAlign = 'center'; x.font = '800 22px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.4)'; x.shadowBlur = 8;
       x.fillText(r.name.toUpperCase(), 540, y + 30); x.shadowColor = 'transparent';
       var tw = x.measureText(r.name.toUpperCase()).width; x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2;
       x.beginPath(); x.moveTo(X0, y + 22); x.lineTo(540 - tw / 2 - 18, y + 22); x.moveTo(540 + tw / 2 + 18, y + 22); x.lineTo(X0 + CW, y + 22); x.stroke();
-      y += HEAD;
-      for (var i = 0; i < r.list.length; i += cols) {
-        var row = r.list.slice(i, i + cols), rw = row.length * w + (row.length - 1) * GAP, a = 540 - rw / 2;
-        row.forEach(function (m, j) { card(x, m, a + j * (w + GAP), y, w, CH, 30, cols === 2 ? 23 : cols === 3 ? 21 : 19); });
-        y += CH + GAP;
-      }
+      y += HEAD; grid(r);
     });
     x.restore();
+    function grid(r) {
+      for (var i = 0; i < r.list.length; i += cols) {
+        var row = r.list.slice(i, i + cols), rw = row.length * w + (row.length - 1) * GAP, a = 540 - rw / 2;
+        row.forEach(function (m, j) { card(x, m, a + j * (w + GAP), y, w, CH, single ? 38 : 30, single ? 28 : cols === 2 ? 23 : cols === 3 ? 21 : 19); });
+        y += CH + GAP;
+      }
+    }
   }
 
   /* bracket: one column a round, each match midway between the two that feed it */
@@ -106,19 +114,21 @@
     }
   }
 
-  function image(kind, d) {
+  function image(kind, d, only) {
     if (!d || !d.rounds || !d.rounds.length) return;
     C.toast('Preparing the image…');
     Promise.all([loadBg(), fonts()]).then(function (got) {
       var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
       var x = cv.getContext('2d'); x.drawImage(got[0], 0, 0, 1080, 1350);
-      var anyPlayed = d.rounds.some(function (r) { return r.matches.some(played); });
-      header(x, d, kind === 'bracket' ? 'Knockout bracket' : anyPlayed ? 'Fixtures and results' : 'Fixtures');
-      if (kind === 'bracket') bracket(x, d); else fixtures(x, d);
-      tagline(x, d);
+      var anyPlayed = d.rounds.some(function (r) { return r.matches.some(played); }), one = only === undefined ? null : roundsOf(d, only)[0];
+      if (only !== undefined && !one) { C.toast('This round has no matches'); return; }
+      var what = kind === 'bracket' ? 'Knockout bracket' : !one ? (anyPlayed ? 'Fixtures and results' : 'Fixtures') : (one.list.length === 1 ? one.name : only === d.rounds.length - 1 ? 'Final and third place' : one.name + (one.list.every(played) ? ' results' : one.list.some(played) ? ' fixtures and results' : ' fixtures'));
+      header(x, d, what);
+      if (kind === 'bracket') bracket(x, d); else fixtures(x, d, only);
+      if (kind === 'bracket' || !one || only === d.rounds.length - 1) tagline(x, d);
       var url; try { url = cv.toDataURL('image/jpeg', 0.92); } catch (e) { C.toast('This browser could not make the image'); return; }
-      var title = kind === 'bracket' ? 'Bracket image' : 'Fixtures image';
-      var file = (d.name + (d.category ? ' ' + d.category : '') + ' ' + (kind === 'bracket' ? 'bracket' : 'fixtures')).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg';
+      var title = kind === 'bracket' ? 'Bracket image' : one ? one.name + ' image' : 'Fixtures image';
+      var file = (d.name + (d.category ? ' ' + d.category : '') + ' ' + (kind === 'bracket' ? 'bracket' : (one ? one.name + ' ' : '') + 'fixtures')).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg';
       C.modal(title, '<img class="gm-shot" src="' + url + '" alt="' + C.esc(d.name) + ' ' + (kind === 'bracket' ? 'bracket' : 'fixtures') + '"><p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" download="' + file + '" href="' + url + '">Download</a>');
     }, function () { C.toast('Could not load the image background. Check your connection.'); });
   }
