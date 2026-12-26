@@ -112,8 +112,9 @@ const answer = async (t, body) => (await call('POST', '/api/quiz/station/answer'
       const free = []; for (let n = 1; n <= L.board.n; n++) if (L.board.gone.indexOf(n) < 0) free.push(n);
       if (order.length === 1) pickOther = await call('POST', '/api/quiz/station/pick', { t: tok[fz[1]], num: free[0] });
       v = (await call('POST', '/api/quiz/station/pick', { t, num: free[0] })).d;
-      if (order.length === 1) { lateAnswer = await answer(t, { c: 0 }); const before = v.live.q.text; replaced = (await host('turn-replace')).live.q.text !== before; v = await station(t); }
-      await host('turn-open');
+      if (order.length === 1) { lateAnswer = await answer(t, { c: 0 }); const before = (await view()).live.q.text; replaced = (await host('turn-replace')).live.q.text !== before; v = await station(t);
+        check('a final question is hidden from the stations and the screen until the clock starts', v.live.phase === 'ready' && !v.live.q && !(await call('GET', '/api/quiz/screen')).d.live.q && !!(await view()).live.q && (await view()).live.total === 20000); }
+      await host('turn-open'); v = await station(t);
       right = rightOf(v.live.q.text);
       const ci = hv.final.cats.indexOf(L.cat), good = seed <= 2 || (seed === 3 && ci < 2) || (seed === 4 && ci < 1);   /* 12, 12, 6, 3 and 0 right answers */
       const a = await answer(t, { c: good ? right : (right + 1) % 4 });

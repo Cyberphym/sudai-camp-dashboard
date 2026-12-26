@@ -5,9 +5,10 @@
                 top FINALISTS zones go to the final.
    Final        each finalist zone has its own station. For every category there is a board of numbered questions;
                 zones take turns in snake order (TURNS turns per zone in each category), pick a number, and have
-                TURN_MS to answer once the quiz master starts the clock. One chance, no bonus.
+                ANSWER_MS to answer once the quiz master starts the clock; the stations and the screen get the
+                question only then. One chance, no bonus.
    Ties         sudden death only: the tied zones get the same question at the same time on their own stations
-                (SD_MS); right beats wrong, and it repeats until they are apart. Needed for the last place in the
+                (ANSWER_MS, shown when the clock starts); right beats wrong, and it repeats until they are apart. Needed for the last place in the
                 final and for the medal places.
 
    Devices: the quiz master's console (#/quiz on the dashboard, officers only), contestant stations (/live#/quiz)
@@ -23,7 +24,9 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 
 const LEVELS = ['Junior', 'Senior'], ROUNDS = ['Preliminary', 'Final', 'Spare'];
 const COMP = { Junior: 'c3', Senior: 'c4' };   /* the competitions the results go into */
-const RUN_MS = 120000, TURN_MS = 30000, SD_MS = 30000, GET_READY = 3000, GRACE = 600;
+const RUN_MS = 120000, GET_READY = 3000, GRACE = 600;
+/* time to answer a question in the final and in sudden death, once the quiz master starts the clock (Lawal, 26 Dec 2026: 20 s Junior, 15 s Senior) */
+const ANSWER_MS = { Junior: 20000, Senior: 15000 }, turnMs = (level) => ANSWER_MS[level] || 20000;
 const FINALISTS = 5, TURNS = 3, BOARD = FINALISTS * TURNS;
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const QUIZ_CODE = String(process.env.QUIZ_CODE || '').trim();
@@ -258,14 +261,16 @@ module.exports = function (getDb, save, settle) {
       return v;
     }
     if (live.kind === 'turn') {
-      const F = St(live.level).final, v = { kind: 'turn', level: live.level, zone: live.zone, cat: live.cat, t: live.t + 1, of: F.total, phase: live.phase, num: live.num, left, total: TURN_MS, paused: live.paused, board: { n: F.boards[live.cat].length, gone: goneNums(F, live.cat) } };
-      if (live.phase !== 'pick') v.q = pubQ(live.qid);
+      const F = St(live.level).final, v = { kind: 'turn', level: live.level, zone: live.zone, cat: live.cat, t: live.t + 1, of: F.total, phase: live.phase, num: live.num, left, total: turnMs(live.level), paused: live.paused, board: { n: F.boards[live.cat].length, gone: goneNums(F, live.cat) } };
+      /* the question goes to the stations and the audience screen only once the clock has started; the quiz master sees it as soon as the number is picked, to read it out */
+      if (live.phase === 'open' || live.phase === 'shown' || (host && live.phase === 'ready')) v.q = pubQ(live.qid);
       if (live.phase === 'shown') { v.c = live.c; v.right = q ? q.right : -1; v.ok = !!q && live.c === q.right; }
       else if (host && q) v.right = q.right;
       if (s) { v.mine = s.zone === live.zone; v.can = v.mine && live.phase === 'open' && !live.paused; v.canPick = v.mine && live.phase === 'pick'; }
       return v;
     }
-    const v = { kind: 'sd', level: live.level, stage: live.stage, zones: live.zones, phase: live.phase, left, total: SD_MS, paused: live.paused, q: pubQ(live.qid), answered: Object.keys(live.ans) };
+    const v = { kind: 'sd', level: live.level, stage: live.stage, zones: live.zones, phase: live.phase, left, total: turnMs(live.level), paused: live.paused, answered: Object.keys(live.ans) };
+    if (live.phase !== 'ready' || host) v.q = pubQ(live.qid);
     if (live.phase === 'shown') { v.right = q ? q.right : -1; v.results = {}; live.zones.forEach((z) => { const a = live.ans[z]; v.results[z] = { c: a ? a.c : null, ok: !!a && !!q && a.c === q.right }; }); }
     else if (host && q) v.right = q.right;
     if (s) { v.mine = live.zones.indexOf(s.zone) > -1; v.c = live.ans[s.zone] ? live.ans[s.zone].c : null; v.can = v.mine && live.phase === 'open' && !live.paused && !live.ans[s.zone]; }
@@ -299,7 +304,7 @@ module.exports = function (getDb, save, settle) {
     v.waiting = !!S.final && !S.final.done && !live;   /* the final is set up but no turn is on the stations (for example after a restart) */
     v.bank = summary(Z().bank, level); v.bankLocked = !!QUIZ_CODE;
     const c = db.competitions.find((x) => x.id === COMP[level]); v.comp = c ? { id: c.id, status: c.status } : null;
-    v.rules = { run: RUN_MS / 1000, turn: TURN_MS / 1000, finalists: FINALISTS, turns: TURNS };
+    v.rules = { run: RUN_MS / 1000, turn: turnMs(level) / 1000, finalists: FINALISTS, turns: TURNS };
     return v;
   }
 
@@ -348,7 +353,7 @@ module.exports = function (getDb, save, settle) {
         const qid = sdQuestion(level); if (!qid) return 'There are no questions left for sudden death.';
         live = { kind: 'sd', level, stage: tie.stage, zones: tie.zones, qid, phase: 'ready', ans: {}, deadline: 0, left: 0, paused: false }; lastRun = null; return null;
       }
-      case 'sd-open': if (!mine || live.kind !== 'sd' || live.phase !== 'ready') return 'There is no sudden death question waiting.'; live.phase = 'open'; live.shownAt = Date.now(); live.deadline = live.shownAt + SD_MS; return null;
+      case 'sd-open': if (!mine || live.kind !== 'sd' || live.phase !== 'ready') return 'There is no sudden death question waiting.'; live.phase = 'open'; live.shownAt = Date.now(); live.deadline = live.shownAt + turnMs(live.level); return null;
       case 'sd-replace': { if (!mine || live.kind !== 'sd') return 'No sudden death is in progress.'; S.usedSd.push(live.qid); const qid = sdQuestion(level); if (!qid) return 'There are no questions left for sudden death.'; live.qid = qid; live.phase = 'ready'; live.ans = {}; live.paused = false; return null; }
       case 'sd-next': {
         if (!mine || live.kind !== 'sd' || live.phase !== 'shown') return 'Wait for the answers first.';
@@ -366,7 +371,7 @@ module.exports = function (getDb, save, settle) {
         if (mine) live = null; S.final = null; S.sd.final = {}; return save(), null;
       }
       case 'turn-pick': { if (!mine || live.kind !== 'turn') return 'No turn is in progress.'; const err = pickNumber(body.num); if (err) return err; return save(), null; }
-      case 'turn-open': if (!mine || live.kind !== 'turn' || live.phase !== 'ready') return 'Pick a number first.'; live.phase = 'open'; live.shownAt = Date.now(); live.deadline = live.shownAt + TURN_MS; return null;
+      case 'turn-open': if (!mine || live.kind !== 'turn' || live.phase !== 'ready') return 'Pick a number first.'; live.phase = 'open'; live.shownAt = Date.now(); live.deadline = live.shownAt + turnMs(live.level); return null;
       case 'turn-replace': {
         if (!mine || live.kind !== 'turn' || live.phase === 'pick') return 'There is no question to replace.';
         const qid = replacement(level, live.cat); if (!qid) return 'There are no spare questions left.';

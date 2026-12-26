@@ -121,11 +121,11 @@
     if (L.kind === 'turn') {
       h = eyebrow(esc(L.level) + ' quiz · Final · ' + esc(L.cat) + ' · Turn ' + L.t + ' of ' + L.of) + '<h2 class="qz-h">' + esc(L.zone) + (L.phase === 'pick' ? ': pick a number' : L.num ? ' · Number ' + L.num : '') + '</h2>';
       if (L.phase === 'pick') return h + board(L, tap) + scores(v, L.zone);
-      return h + (L.phase === 'open' ? clock(L) : L.phase === 'shown' ? verdict(L) : '<p class="qz-note">The clock starts when the quiz master is ready.</p>') + '<h3 class="qz-q">' + esc(L.q.text) + '</h3>' + options(L) + scores(v, L.zone);
+      return h + (L.phase === 'open' ? clock(L) : L.phase === 'shown' ? verdict(L) : '<p class="qz-note">The question shows when the quiz master starts the clock.</p>') + (L.q ? '<h3 class="qz-q">' + esc(L.q.text) + '</h3>' + options(L) : '') + scores(v, L.zone);
     }
     h = eyebrow(esc(L.level) + ' quiz · Sudden death') + '<h2 class="qz-h">' + (L.stage === 'prelim' ? 'For a place in the final' : 'For the medal places') + '</h2>' +
       '<ul class="qz-sd">' + L.zones.map(function (z) { var r = L.results && L.results[z]; return '<li class="' + (r ? (r.ok ? 'is-ok' : 'is-no') : L.answered.indexOf(z) > -1 ? 'is-in' : '') + '">' + esc(z) + '<small>' + (r ? (r.ok ? 'Correct' : r.c == null ? 'No answer' : 'Wrong') : L.answered.indexOf(z) > -1 ? 'Answered' : L.phase === 'open' ? 'Thinking…' : '') + '</small></li>'; }).join('') + '</ul>';
-    return h + (L.phase === 'open' ? clock(L) : L.phase === 'ready' ? '<p class="qz-note">The same question for every zone. The clock starts when the quiz master is ready.</p>' : '') + '<h3 class="qz-q">' + esc(L.q.text) + '</h3>' + options(L);
+    return h + (L.phase === 'open' ? clock(L) : L.phase === 'ready' ? '<p class="qz-note">The same question for every zone. It shows when the quiz master starts the clock.</p>' : '') + (L.q ? '<h3 class="qz-q">' + esc(L.q.text) + '</h3>' + options(L) : '');
   }
 
   /* ---------------------------------------------------------------- audience screen */
