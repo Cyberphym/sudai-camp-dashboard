@@ -21,7 +21,7 @@
   function header(x, d, what) {
     x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = '800 74px ' + HF; x.shadowColor = 'rgba(8,8,51,.35)'; x.shadowBlur = 18; x.shadowOffsetY = 6;
     x.fillStyle = grad(x, 200, 270, '#ffffff', '#cfeafb'); x.fillText(fit(x, String(d.name).toUpperCase(), 960), 540, 268); x.shadowColor = 'transparent';
-    var label = what + (d.category ? '  ·  ' + d.category : '') + '  ·  ' + d.teams + (d.teams === 1 ? ' zone' : ' zones');
+    var label = what + (d.category ? '  ·  ' + d.category : '') + (d.teams ? '  ·  ' + d.teams + (d.teams === 1 ? ' zone' : ' zones') : '');
     x.font = '700 23px ' + HF; label = fit(x, label, 820); var pw = x.measureText(label).width + 56;
     x.shadowColor = 'rgba(8,8,51,.3)'; x.shadowBlur = 14; x.shadowOffsetY = 6; rrect(x, 540 - pw / 2, 306, pw, 48, 24); x.fillStyle = grad(x, 306, 354, '#fde3cc', '#f6a565'); x.fill(); x.shadowColor = 'transparent';
     x.fillStyle = NAVY; x.fillText(label, 540, 338);
@@ -158,13 +158,41 @@
     }
   }
 
-  /* kind: 'fixtures' (only = the round's number), 'results' (every match played), 'bracket',
+  /* a sport that is not a knockout: its day, then every zone taking part as a chip with its crest */
+  function schedule(x, d) {
+    var y = TOP + 4, bw = 700, n = d.zones.length;
+    x.shadowColor = 'rgba(8,8,51,.3)'; x.shadowBlur = 16; x.shadowOffsetY = 6; rrect(x, 540 - bw / 2, y, bw, 92, 14); x.fillStyle = grad(x, y, y + 92, '#2b2a7e', '#141422'); x.fill(); x.shadowColor = 'transparent';
+    x.save(); rrect(x, 540 - bw / 2, y, bw, 92, 14); x.clip(); x.fillStyle = '#e6284b'; x.fillRect(540 - bw / 2, y + 87, bw, 5); x.restore();
+    x.textAlign = 'center'; x.font = '800 42px ' + HF; x.fillStyle = '#ffffff'; x.fillText(fit(x, (d.day || 'Day to be announced').toUpperCase(), bw - 40), 540, y + 60);
+    y += 92;
+    if (d.note) { x.font = '700 24px ' + HF; x.fillStyle = '#fde3cc'; x.shadowColor = 'rgba(8,8,51,.4)'; x.shadowBlur = 8; x.fillText(fit(x, d.note, 900), 540, y + 40); x.shadowColor = 'transparent'; y += 44; }
+    y += 26; var head = n ? 'ZONES TAKING PART' : 'ZONES TO BE ANNOUNCED';
+    x.font = '800 22px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.4)'; x.shadowBlur = 8; x.fillText(head, 540, y + 30); x.shadowColor = 'transparent';
+    var tw = x.measureText(head).width; x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(X0, y + 22); x.lineTo(540 - tw / 2 - 18, y + 22); x.moveTo(540 + tw / 2 + 18, y + 22); x.lineTo(X0 + CW, y + 22); x.stroke();
+    y += 56; if (!n) return;
+    var cols = n <= 8 ? 2 : n <= 21 ? 3 : 4, GAP = 14, CH = 68, w = (CW - (cols - 1) * GAP) / cols, rows = Math.ceil(n / cols), H = rows * (CH + GAP) - GAP, avail = BOTTOM - y, k = Math.min(1, avail / H), fs = cols === 2 ? 26 : cols === 3 ? 22 : 18;
+    x.save(); x.translate(540, y + Math.max(0, (avail - H * k) / 2)); x.scale(k, k); x.translate(-540, 0);
+    for (var i = 0; i < n; i += cols) {
+      var row = d.zones.slice(i, i + cols), rw = row.length * w + (row.length - 1) * GAP, a = 540 - rw / 2, top = (i / cols) * (CH + GAP);
+      row.forEach(function (z, j) {
+        var ca = a + j * (w + GAP);
+        x.shadowColor = 'rgba(8,8,51,.25)'; x.shadowBlur = 12; x.shadowOffsetY = 5; rrect(x, ca, top, w, CH, 12); x.fillStyle = grad(x, top, top + CH, '#ffffff', '#e4f1fd'); x.fill(); x.shadowColor = 'transparent';
+        crest(x, ca + 40, top + CH / 2, 46, z);
+        x.textAlign = 'left'; x.font = '800 ' + fs + 'px ' + HF; x.fillStyle = NAVY; x.fillText(fit(x, z, w - 84), ca + 72, top + CH / 2 + fs * 0.35);
+      });
+    }
+    x.restore();
+  }
+
+  /* kind: 'schedule' (a sport that is not a knockout; d from schedData), 'fixtures' (only = the round's number), 'results' (every match played), 'bracket',
      'today' (only = a date: that day's results) or 'tomorrow' (only = a date: that day's fixtures) */
   function image(kind, d, only) {
-    if (!d || !d.rounds || !d.rounds.length) return;
+    if (!d || (kind !== 'schedule' && (!d.rounds || !d.rounds.length))) return;
     var day = kind === 'today' || kind === 'tomorrow', rounds, what, name, by = 'all';
-    var anyPlayed = d.rounds.some(function (r) { return r.matches.some(played); }) || (d.third && played(d.third));
-    if (kind === 'bracket') { what = 'Knockout bracket'; name = 'bracket'; }
+    var anyPlayed = (d.rounds || []).some(function (r) { return r.matches.some(played); }) || (d.third && played(d.third));
+    if (kind === 'schedule') { what = 'Schedule'; name = 'schedule'; }
+    else if (kind === 'bracket') { what = 'Knockout bracket'; name = 'bracket'; }
     else if (day) {
       rounds = dayOf(d, only, kind === 'today'); by = 'day';
       if (!rounds.length) { C.toast(kind === 'today' ? 'No match on the timetable for today has a result yet' : 'No match is on the timetable for tomorrow'); return; }
@@ -184,7 +212,7 @@
       var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
       var x = cv.getContext('2d'); x.drawImage(got[0], 0, 0, 1080, 1350);
       header(x, d, what);
-      if (kind === 'bracket') bracket(x, d); else fixtures(x, rounds, by, d.unit);
+      if (kind === 'schedule') schedule(x, d); else if (kind === 'bracket') bracket(x, d); else fixtures(x, rounds, by, d.unit);
       if (kind === 'bracket' || kind === 'results' || (kind === 'fixtures' && (only === undefined || only === d.rounds.length - 1))) tagline(x, d);
       var url; try { url = cv.toDataURL('image/jpeg', 0.92); } catch (e) { C.toast('This browser could not make the image'); return; }
       var title = name.charAt(0).toUpperCase() + name.slice(1) + ' image';
