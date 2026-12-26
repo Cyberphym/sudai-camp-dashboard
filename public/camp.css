@@ -719,6 +719,19 @@ body.is-quiz .qz-stage--station .qz-opts { flex: 1; } body.is-quiz .qz-stage--st
 .bee-word small { font: 700 12px/1.3 var(--head); letter-spacing: .06em; text-transform: uppercase; color: var(--grey-700); }
 .bee-word b { font: 800 clamp(30px, 5vw, 56px)/1.1 var(--head); color: var(--navy-800); letter-spacing: .02em; overflow-wrap: anywhere; }
 .bee-word p { color: var(--grey-700); }
+.bee-facts { display: flex; flex-direction: column; gap: 0; margin: 6px 0 0; }
+.bee-facts > div { display: grid; grid-template-columns: 150px 1fr auto; gap: 6px 14px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--grey-200, #e3e3ea); }
+.bee-facts > div.is-on { background: #fff4e5; }
+.bee-facts dt { font: 700 12px/1.3 var(--head); letter-spacing: .05em; text-transform: uppercase; color: var(--grey-700); }
+.bee-facts dd { margin: 0; color: var(--navy-800); font-size: 17px; }
+.bee-facts .btn { white-space: nowrap; }
+.bee-word p.bee-factnote { font-size: 13px; }
+@media (max-width: 640px) { .bee-facts > div { grid-template-columns: 1fr; } .bee-facts .btn { justify-self: start; } }
+/* a word's details on the audience screen */
+.bee-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(8px, 1.2vw, 18px); width: 100%; max-width: 1400px; margin: clamp(10px, 1.6vw, 24px) auto 0; }
+.bee-info > div { padding: clamp(10px, 1.4vw, 22px) clamp(12px, 1.6vw, 26px); border-radius: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); text-align: left; }
+.bee-info dt { font: 700 clamp(11px, 1.1vw, 16px)/1.3 var(--head); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.bee-info dd { margin: 4px 0 0; font: 700 clamp(17px, 2.2vw, 34px)/1.25 var(--head); overflow-wrap: anywhere; }
 .bee-judge { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
 .bee-judge button { min-height: 64px; border-radius: 6px; color: var(--white); font: 800 20px/1.2 var(--head); cursor: pointer; } .bee-yes { background: #1f9d55; } .bee-no { background: var(--red); }
 .bee-msg { font: 700 clamp(18px, 2.4vw, 30px)/1.3 var(--head); text-align: center; } .bee-msg.is-me { padding: 10px; border-radius: 6px; background: #1f9d55; }

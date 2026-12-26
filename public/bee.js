@@ -98,8 +98,16 @@
   }
   var duel = function (L) { return '<ul class="qz-scores bee-duel">' + L.scores.map(function (s) { return '<li class="' + (L.attempt && L.attempt.id === s.who.id ? 'is-turn' : '') + '"><small>' + esc(s.who.name) + (s.who.zone ? ' · ' + esc(s.who.zone) : '') + '</small><b>' + s.score + '</b></li>'; }).join('') + '</ul>'; };
 
+  /* a word's details on the audience screen: only the ones the word master has chosen to show, at the contestant's request */
+  var INFO = [['pos', 'Part of speech'], ['origin', 'Origin'], ['note', 'Meaning'], ['use', 'Use in a sentence']];
+  function infoBox(i) {
+    var h = '';
+    INFO.forEach(function (f) { if (i[f[0]]) h += '<div><dt>' + f[1] + '</dt><dd>' + esc(i[f[0]]) + '</dd></div>'; });
+    return h ? '<dl class="bee-info">' + h + '</dl>' : '';
+  }
   /* what the audience sees; the console shows the same above its controls (tap = the word master can pick the number or envelope) */
-  function stage(v, tap) {
+  function stage(v, tap) { return stageMain(v, tap) + (v.live && v.live.info && !v.live.info.shown ? infoBox(v.live.info) : ''); }
+  function stageMain(v, tap) {
     var L = v.live, head = eyebrow(esc(v.level) + ' spelling bee · ' + STAGE[v.stage]), h;
     if (!L) {
       if (v.last) return head + '<div class="qz-big">' + (v.last.who ? '<p>' + person(v.last.who) + '</p>' : '') + (v.last.big === '' ? '' : '<b>' + v.last.big + '</b>') + '<small>' + esc(v.last.small) + '</small>' + lastWord(v.last.word) + '</div>';
@@ -239,7 +247,14 @@
   /* the word, for the word master only, with the two marking buttons when a spelling is being judged */
   function wordCard(L, a, title, wrong) {
     if (!L.word) return '';
-    return '<div class="bee-word"><small>' + title + '</small><b>' + esc(L.word.text) + '</b>' + (L.word.note ? '<p>' + esc(L.word.note) + '</p>' : '') +
+    var w = L.word, on = L.info && L.info.shown ? L.info.shown : [], rows = '';
+    if (w.say) rows += '<div><dt>Pronunciation</dt><dd>' + esc(w.say) + '</dd></div>';
+    INFO.forEach(function (f) {
+      if (!w[f[0]]) return;
+      var is = on.indexOf(f[0]) > -1;
+      rows += '<div' + (is ? ' class="is-on"' : '') + '><dt>' + f[1] + '</dt><dd>' + esc(w[f[0]]) + '</dd>' + (L.info ? '<button class="btn ' + (is ? 'btn--primary' : 'btn--quiet') + '" data-a="info" data-f="' + f[0] + '">' + (is ? 'On the screen: hide' : 'Show on the screen') + '</button>' : '') + '</div>';
+    });
+    return '<div class="bee-word"><small>' + title + '</small><b>' + esc(w.text) + '</b>' + (rows ? '<dl class="bee-facts">' + rows + '</dl><p class="bee-factnote">The audience sees a detail only after you select Show on the screen, when the contestant asks for it. The word itself is blanked out of the meaning and the sentence.</p>' : '') +
       (a ? '<div class="bee-judge"><button class="bee-yes" data-a="' + a + '" data-ok="1">Correct</button><button class="bee-no" data-a="' + a + '" data-ok="0">' + (wrong || 'Wrong') + '</button></div>' : '') + '</div>';
   }
   var pickOne = function (list, label) { if (list.length && !list.some(function (p) { return p.id === st.who; })) st.who = ''; return '<span class="qz-pick">' + C.sel('bee-who', list.map(function (p) { return [p.id, plain(p)]; }), st.who, label) + '</span>'; };
@@ -344,6 +359,7 @@
     $$('[data-a]', el).forEach(function (b) { b.addEventListener('click', function () {
       var a = b.dataset.a, extra = {};
       if (b.dataset.ok) extra.ok = b.dataset.ok === '1';
+      if (b.dataset.f) extra.f = b.dataset.f;
       if (b.dataset.c) extra.c = b.dataset.c;
       if (/-call$/.test(a)) { if (!st.who) { toast('Choose who is coming forward'); return; } extra.c = st.who; }
       var go = function () { host(a, extra).then(function (r) { if (/-call$/.test(a) && r && !r.error) st.who = ''; }); };

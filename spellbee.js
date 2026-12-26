@@ -60,13 +60,14 @@ function parseCsv(text) {
   return rows;
 }
 const stageOf = (s) => { const k = keyOf(s).replace(/^prelim$/, 'preliminary').replace(/^(final )?round (one|1)$/, 'round 1').replace(/^(final )?round (two|2)$/, 'round 2').replace(/^(final )?round (three|3)$/, 'round 3').replace(/^quick ?fire$/, 'round 2').replace(/^spares$/, 'spare'); return title(k, STAGES); };
-/* reads the sheet: one row per word with the columns Level, Stage, Group, Word and (optional) Meaning.
+/* reads the sheet: one row per word with the columns Level, Stage, Group, Word and (optional) Pronunciation, Part of speech, Origin, Meaning, Example.
    Group is the envelope for Round 1 and the theme for Round 3; it is left empty for the other stages. */
 function readSheet(text) {
   const rows = parseCsv(text), problems = [], words = [];
   if (rows.length < 2) return { words, problems: ['The sheet has no words. Keep the heading row and put one word on each row.'] };
   const head = rows[0].map((h) => keyOf(h)), col = (names) => { for (const n of names) { const i = head.indexOf(n); if (i > -1) return i; } return -1; };
-  const at = { level: col(['level', 'category']), stage: col(['stage', 'round']), group: col(['group', 'envelope or theme', 'envelope', 'theme']), word: col(['word']), note: col(['meaning', 'note', 'definition', 'sentence']) };
+  const at = { level: col(['level', 'category']), stage: col(['stage', 'round']), group: col(['group', 'envelope or theme', 'envelope', 'theme']), word: col(['word']), note: col(['meaning', 'note', 'definition']),
+    say: col(['pronunciation', 'pron']), pos: col(['part of speech', 'pos']), origin: col(['origin', 'language of origin', 'etymology']), use: col(['example', 'use', 'sentence', 'example sentence']) };
   if (at.level < 0 || at.stage < 0 || at.word < 0) return { words, problems: ['The heading row must have these columns: Level, Stage, Group, Word. A Meaning column is optional.'] };
   const seen = new Set();
   rows.slice(1).forEach((r, i) => {
@@ -82,7 +83,7 @@ function readSheet(text) {
     const k = level + '|' + keyOf(word);
     if (seen.has(k)) return bad('“' + word + '” is in the ' + level + ' list twice.');
     seen.add(k);
-    words.push({ id: level[0] + crypto.createHash('sha1').update(k).digest('hex').slice(0, 9), level, stage, group: stage === 'Round 1' || stage === 'Round 3' ? group : '', word, note: get('note') });
+    words.push({ id: level[0] + crypto.createHash('sha1').update(k).digest('hex').slice(0, 9), level, stage, group: stage === 'Round 1' || stage === 'Round 3' ? group : '', word, note: get('note'), say: clean(get('say'), 60), pos: clean(get('pos'), 40), origin: get('origin'), use: get('use') });
   });
   return { words, problems };
 }
@@ -104,7 +105,7 @@ function summary(bank, level) {
   return { level, total: ws.length, prelim: count('Preliminary'), r1: count('Round 1'), r2: count('Round 2'), r3: count('Round 3'), spare: count('Spare'), envelopes: envs, themes, short };
 }
 const csvCell = (s) => /[",\n]/.test(s) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s);
-const toCsv = (bank) => [['Level', 'Stage', 'Group', 'Word', 'Meaning']].concat(bank.map((w) => [w.level, w.stage, w.group, w.word, w.note || ''])).map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
+const toCsv = (bank) => [['Level', 'Stage', 'Group', 'Word', 'Pronunciation', 'Part of speech', 'Origin', 'Meaning', 'Example']].concat(bank.map((w) => [w.level, w.stage, w.group, w.word, w.say || '', w.pos || '', w.origin || '', w.note || '', w.use || ''])).map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
 
 const freshLevel = () => ({ board: null, gone: [], pre: {}, sd: { prelim: {}, r1: {}, r2: {} }, used: [], final: null, published: false });
 /* fills in db.bee (called when data is loaded or restored); true when it added the starting words */
@@ -149,7 +150,29 @@ module.exports = function (getDb, save, settle) {
   let mapOf = null, map = null;
   const Ws = () => { const b = Z().bank; if (mapOf !== b) { mapOf = b; map = new Map(b.map((w) => [w.id, w])); } return map; };
   const word = (id) => Ws().get(id);
-  const shown = (id) => { const w = word(id); return w ? { text: w.word, note: w.note || '' } : { text: '(this word is no longer in the list: replace it)', note: '' }; };
+  const shown = (id) => { const w = word(id); return w ? { text: w.word, note: w.note || '', say: w.say || '', pos: w.pos || '', origin: w.origin || '', use: w.use || '' } : { text: '(this word is no longer in the list: replace it)', note: '' }; };
+  /* a word's details (part of speech, origin, meaning, use) go to the audience screen only when the contestant asks
+     and the word master selects the button; `info` holds what is showing for the word in front of the word master */
+  const INFO = ['pos', 'origin', 'note', 'use'];
+  const info = { id: '', show: [] };
+  function nowId() {
+    const L = live; if (!L) return '';
+    const F = St(L.level).final;
+    if (L.kind === 'pre') return L.num && L.id ? L.id : '';
+    if (L.kind === 'sd') return L.id || '';
+    if (L.kind === 'r1') return L.env ? F.envs[L.env][L.res.length] || '' : '';
+    if (L.kind === 'r2') return (L.phase === 'over' ? L.pending : L.phase === 'open' ? L.queue[L.words.length] : '') || '';
+    return L.phase === 'shown' ? '' : (F.r3.words[F.r3.i] || {}).id || '';
+  }
+  const infoNow = () => { const id = nowId(); if (id !== info.id) { info.id = id; info.show = []; } return id; };
+  /* the word itself is blanked out of a meaning or sentence before it goes on the screen */
+  const blank = (text, w) => { const stem = w.length >= 6 ? w.slice(0, -1) : w; return String(text).replace(new RegExp('\\b' + stem.replace(/[^A-Za-z]/g, '.') + "[A-Za-z’']*", 'gi'), '_____'); };
+  const infoView = (host) => {
+    const id = infoNow(), w = id && word(id); if (!w) return null;
+    if (host) return { shown: info.show.slice() };
+    const out = {}; info.show.forEach((f) => { if (w[f]) out[f] = f === 'pos' ? w[f] : blank(w[f], w.word); });
+    return Object.keys(out).length ? out : null;
+  };
   const keepStations = () => { Z().stations = Array.from(stations.entries()).filter((e) => e[1].ok).map((e) => ({ t: e[0], id: e[1].id, code: e[1].code, who: e[1].who })); };
   const stationOf = (who) => Array.from(stations.values()).filter((s) => s.ok && s.who === who);
 
@@ -276,6 +299,7 @@ module.exports = function (getDb, save, settle) {
       if (L.phase === 'shown') v.spelt = L.spelt || '';
       if (s) { v.mine = F.r3ids.indexOf(s.who) > -1; v.me = s.who; }
     }
+    if (!s) { const iv = infoView(host); if (iv) v.info = iv; }
     return v;
   }
   const row = (level, r) => Object.assign({ pos: r.pos, score: r.score }, who(level, r.id));
@@ -536,6 +560,13 @@ module.exports = function (getDb, save, settle) {
       const a = String(body.action || '');
       /* the typist's letters for the word being spelt; letters for an earlier word are dropped */
       if (a === 'letters') { cur(); if (live && live.level === level && spell.key && Number(body.wk) === spell.seq) spell.text = String(body.text || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 45); return send(res, 200, { ok: true, wk: spell.seq }), true; }
+      /* show or hide one of the word's details on the audience screen */
+      if (a === 'info') {
+        const f = String(body.f || ''), id = infoNow(), w = id && live && live.level === level && word(id);
+        if (!w || INFO.indexOf(f) < 0 || !w[f]) return send(res, 400, Object.assign(hostView(level), { error: 'There is nothing to show for this word.' })), true;
+        const i = info.show.indexOf(f); if (i > -1) info.show.splice(i, 1); else info.show.push(f);
+        return send(res, 200, hostView(level)), true;
+      }
       const err = act(level, a, body);
       if (err) return send(res, 400, Object.assign(hostView(level), { error: err })), true;
       if (['publish', 'reset', 'final-setup', 'round-close', 'r2-save', 'r3-next'].indexOf(a) > -1) await settle(save());

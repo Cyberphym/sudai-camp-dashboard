@@ -51,7 +51,18 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
         hv = await host('pre-pick', { num });
         const text = hv.live.word.text, sc = await screen();
         if (!bank.some((x) => x.word === text && x.stage === 'Preliminary') || sc.raw.indexOf('"' + text + '"') > -1 || sc.d.live.num !== num) hidden = false;
-        if (w === 1 && i === 0) { const before = hv.live; hv = await host('pre-clock'); check('the word’s clock starts when the word master starts it', !before.ticking && before.left === 15000 && hv.live.ticking && hv.live.left <= 15000 && hv.live.left > 14000 && (await screen()).d.live.ticking); }
+        if (w === 0 && i === 0) {
+          const wd = hv.live.word, low = text.toLowerCase();
+          check('the word master sees the word’s origin, part of speech, meaning and use', !!(wd.origin && wd.pos && wd.note && wd.use && wd.say) && hv.live.info.shown.length === 0 && !sc.d.live.info);
+          hv = await host('info', { f: 'origin' }); let s2 = await screen();
+          check('a detail reaches the audience screen only after the word master shows it', hv.live.info.shown.join() === 'origin' && s2.d.live.info.origin === wd.origin && !s2.d.live.info.note && !s2.d.live.info.use && !s2.d.live.word);
+          hv = await host('info', { f: 'use' }); hv = await host('info', { f: 'note' }); s2 = await screen();
+          check('the word is blanked out of the meaning and the sentence on the screen', !!s2.d.live.info.use && s2.raw.toLowerCase().indexOf(low) < 0 && s2.d.live.info.use.indexOf('_____') > -1);
+          hv = await host('info', { f: 'origin' }); s2 = await screen();
+          check('a detail can be hidden again, and an unknown one is refused', !s2.d.live.info.origin && !!s2.d.live.info.use && /nothing to show/.test((await host('info', { f: 'text' })).error || ''));
+        }
+        if (w === 1 && i === 0) { check('a new word starts with nothing on the screen', hv.live.info.shown.length === 0 && !sc.d.live.info);
+          const before = hv.live; hv = await host('pre-clock'); check('the word’s clock starts when the word master starts it', !before.ticking && before.left === 15000 && hv.live.ticking && hv.live.left <= 15000 && hv.live.left > 14000 && (await screen()).d.live.ticking); }
         if (w === 2 && i === 0) {
           const wk = (await screen()).d.live.wk;
           await host('letters', { text: 'adv-en t', wk }); await host('letters', { text: 'ZZZ', wk: wk - 1 });
