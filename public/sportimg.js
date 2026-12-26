@@ -65,7 +65,7 @@
     x.textAlign = 'center'; x.font = '800 ' + Math.round(s * 0.36) + 'px ' + HF; x.fillStyle = '#ffffff'; x.fillText(name ? initials(name) : '?', cx, cy + s * 0.08);
     x.restore();
   }
-  /* one match, football style: a dark strip (round, day, time), a crest and name on each side, the score or VS in the middle */
+  /* one match, football style: a dark strip (round or day; no times, Lawal 26 Dec 2026), a crest and name on each side, the score or VS in the middle */
   function match(x, m, a, b, w, h, strip, unit) {
     var SH = 34, done = played(m), top = b + SH, s = 64, cy = top + 14 + s / 2, nf = w >= 600 ? 26 : w >= 440 ? 21 : 17, ny = cy + s / 2 + nf + 8, mx = a + w / 2;
     x.shadowColor = 'rgba(8,8,51,.28)'; x.shadowBlur = 16; x.shadowOffsetY = 6; rrect(x, a, b, w, h, 14); x.fillStyle = grad(x, b, b + h, '#ffffff', '#e4f1fd'); x.fill(); x.shadowColor = 'transparent';
@@ -87,7 +87,6 @@
       var r = s * 0.4; x.beginPath(); x.arc(mx, cy, r, 0, Math.PI * 2); x.fillStyle = '#e6284b'; x.fill();
       x.font = '800 ' + Math.round(r * 0.8) + 'px ' + HF; x.fillStyle = '#ffffff'; x.fillText('VS', mx, cy + r * 0.29);
       x.strokeStyle = 'rgba(43,42,126,.18)'; x.lineWidth = 2; x.beginPath(); x.moveTo(mx - r - 10, cy); x.lineTo(mx - w * 0.1, cy); x.moveTo(mx + r + 10, cy); x.lineTo(mx + w * 0.1, cy); x.stroke();
-      if (m.time) { x.font = '800 ' + (w >= 440 ? 18 : 14) + 'px ' + HF; x.fillStyle = NAVY; x.fillText(m.time.toUpperCase(), mx, ny - 2); }
     }
   }
 
@@ -112,7 +111,7 @@
     var height = function (c) { return rounds.reduce(function (n, r) { return n + HEAD + Math.ceil(r.list.length / c) * (CH + GAP); }, 0); };
     if (single) cols = rounds[0].list.length <= 4 ? 1 : 2; else for (cols = 2; cols < 3 && height(cols) > avail; cols++) {}
     H = height(cols); var w = single && cols === 1 ? 660 : (CW - (cols - 1) * GAP) / cols, k = Math.min(single ? 1.4 : 1, avail / H, 1000 / (cols * w + (cols - 1) * GAP)), y = 0;
-    var strip = function (m) { var t = played(m) ? m.time : '', p = by === 'day' ? [m.label || String(m.round || '').replace(/finals$/, 'final'), t] : [m.label, m.day, t]; if (!m.time && !played(m)) p.push('Time to be announced'); p = p.filter(Boolean); return p.join('  ·  '); };
+    var strip = function (m) { var p = by === 'day' ? [m.label || String(m.round || '').replace(/finals$/, 'final')] : [m.label, m.day || (played(m) ? '' : 'Day to be announced')]; return p.filter(Boolean).join('  ·  '); };
     x.save(); x.translate(540, TOP + Math.max(0, (avail - H * k) / 2)); x.scale(k, k); x.translate(-540, 0);
     rounds.forEach(function (r) {
       if (single) return grid(r);
