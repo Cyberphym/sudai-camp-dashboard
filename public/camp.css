@@ -271,6 +271,15 @@ a.tab, button.tab { display: inline-flex; align-items: center; }
 .match.is-done { border-left-color: var(--navy-700); }
 .match.is-edit { cursor: pointer; transition: border-color var(--t), box-shadow var(--t); }
 .match.is-edit:hover, .match.is-edit:focus-visible { border-color: var(--red); box-shadow: 0 6px 16px rgba(20, 20, 34, .1); outline: 0; }
+.edit > div > .card + .card { margin-top: 20px; }
+.heats { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; padding: 20px; }
+.heats__note { font: 600 13px/1.4 var(--head); color: var(--grey-600); margin-right: auto; }
+.heat { border: 1px solid var(--grey-400); border-radius: 4px; background: var(--white); overflow: hidden; }
+.heat__title { font: 700 12px/1 var(--head); letter-spacing: .06em; text-transform: uppercase; color: var(--white); background: var(--navy-900); padding: 10px 12px; border-bottom: 3px solid var(--red); }
+.heat__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-top: 1px solid var(--grey-200); }
+.heat__row:first-of-type { border-top: 0; } .heat__row.is-win { background: var(--green-soft); }
+.heat__row span { min-width: 0; } .heat__row b { display: block; font: 700 14px/1.3 var(--head); } .heat__row small { display: block; font: 400 12px/1.3 var(--body); color: var(--grey-600); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.heat__won { font: 700 12px/1 var(--head); font-style: normal; color: var(--green); white-space: nowrap; } .heat__none { padding: 12px; color: var(--grey-600); }
 .match__when { padding: 6px 12px 0; font: 600 11px/1.4 var(--head); color: var(--grey-600); }
 .match__label + .match__when { padding-top: 0; }
 .ko-dl { border-bottom-color: var(--grey-200); padding: 10px 20px; } .ko-dl span { font: 600 13px/1.4 var(--head); color: var(--grey-600); flex-basis: 100%; }

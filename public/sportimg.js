@@ -158,6 +158,30 @@
     }
   }
 
+  /* the heats of a race: a card a heat (dark strip with its name, then its zones; the winner gets a gold edge and "Winner") */
+  function heats(x, list, y) {
+    var cols = list.length <= 2 ? list.length : list.length <= 6 ? 2 : 3, GAP = 16, SH = 40, RH = 48, most = list.reduce(function (m, h) { return Math.max(m, h.zones.length); }, 1);
+    var w = cols === 1 ? 560 : (CW - (cols - 1) * GAP) / cols, CH = SH + most * RH + 12, rows = Math.ceil(list.length / cols), H = rows * (CH + GAP) - GAP, avail = BOTTOM - y, k = Math.min(1.15, avail / H), fs = cols === 3 ? 20 : 24;
+    x.save(); x.translate(540, y + Math.max(0, (avail - H * k) / 2)); x.scale(k, k); x.translate(-540, 0);
+    for (var i = 0; i < list.length; i += cols) {
+      var row = list.slice(i, i + cols), rw = row.length * w + (row.length - 1) * GAP, a = 540 - rw / 2, top = (i / cols) * (CH + GAP);
+      row.forEach(function (h, j) {
+        var ca = a + j * (w + GAP);
+        x.shadowColor = 'rgba(8,8,51,.28)'; x.shadowBlur = 16; x.shadowOffsetY = 6; rrect(x, ca, top, w, CH, 14); x.fillStyle = grad(x, top, top + CH, '#ffffff', '#e4f1fd'); x.fill(); x.shadowColor = 'transparent';
+        x.save(); rrect(x, ca, top, w, CH, 14); x.clip(); x.fillStyle = grad(x, top, top + SH, '#2b2a7e', '#1b1a5c'); x.fillRect(ca, top, w, SH); x.fillStyle = '#e6284b'; x.fillRect(ca, top + SH - 3, w, 3); x.restore();
+        x.textAlign = 'center'; x.font = '800 18px ' + HF; x.fillStyle = '#ffffff'; x.fillText(h.name.toUpperCase(), ca + w / 2, top + 26);
+        h.zones.forEach(function (z, q) {
+          var cy = top + SH + 6 + q * RH + RH / 2, won = h.win === z, tag = 0;
+          if (q) { x.strokeStyle = 'rgba(43,42,126,.12)'; x.lineWidth = 1; x.beginPath(); x.moveTo(ca + 16, cy - RH / 2); x.lineTo(ca + w - 16, cy - RH / 2); x.stroke(); }
+          crest(x, ca + 36, cy, 36, z, h.win && !won, won);
+          if (won) { x.textAlign = 'right'; x.font = '800 14px ' + HF; x.fillStyle = '#c2410c'; x.fillText('WINNER', ca + w - 18, cy + 5); tag = x.measureText('WINNER').width + 14; }
+          x.textAlign = 'left'; x.font = (h.win && !won ? '600 ' : '800 ') + fs + 'px ' + HF; x.fillStyle = h.win && !won ? '#6b7896' : NAVY; x.fillText(fit(x, z, w - 84 - tag), ca + 64, cy + fs * 0.35);
+        });
+      });
+    }
+    x.restore();
+  }
+
   /* a sport that is not a knockout: its day, then every zone taking part as a chip with its crest */
   function schedule(x, d) {
     var y = TOP + 4, bw = 700, n = d.zones.length;
@@ -166,11 +190,11 @@
     x.textAlign = 'center'; x.font = '800 42px ' + HF; x.fillStyle = '#ffffff'; x.fillText(fit(x, (d.day || 'Day to be announced').toUpperCase(), bw - 40), 540, y + 60);
     y += 92;
     if (d.note) { x.font = '700 24px ' + HF; x.fillStyle = '#fde3cc'; x.shadowColor = 'rgba(8,8,51,.4)'; x.shadowBlur = 8; x.fillText(fit(x, d.note, 900), 540, y + 40); x.shadowColor = 'transparent'; y += 44; }
-    y += 26; var head = n ? 'ZONES TAKING PART' : 'ZONES TO BE ANNOUNCED';
+    y += 26; var head = d.heats ? 'HEATS  ·  THE WINNER OF EACH HEAT GOES TO THE FINAL' : n ? 'ZONES TAKING PART' : 'ZONES TO BE ANNOUNCED';
     x.font = '800 22px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.4)'; x.shadowBlur = 8; x.fillText(head, 540, y + 30); x.shadowColor = 'transparent';
     var tw = x.measureText(head).width; x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2;
     x.beginPath(); x.moveTo(X0, y + 22); x.lineTo(540 - tw / 2 - 18, y + 22); x.moveTo(540 + tw / 2 + 18, y + 22); x.lineTo(X0 + CW, y + 22); x.stroke();
-    y += 56; if (!n) return;
+    y += 56; if (d.heats) return heats(x, d.heats, y); if (!n) return;
     var cols = n <= 8 ? 2 : n <= 21 ? 3 : 4, GAP = 14, CH = 68, w = (CW - (cols - 1) * GAP) / cols, rows = Math.ceil(n / cols), H = rows * (CH + GAP) - GAP, avail = BOTTOM - y, k = Math.min(1, avail / H), fs = cols === 2 ? 26 : cols === 3 ? 22 : 18;
     x.save(); x.translate(540, y + Math.max(0, (avail - H * k) / 2)); x.scale(k, k); x.translate(-540, 0);
     for (var i = 0; i < n; i += cols) {
