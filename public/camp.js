@@ -561,13 +561,14 @@
     return s || null;
   }
   function shortDay(iso) { var d = new Date(iso + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
-  function matchWhen(c, ref) { var s = matchSlot(c, ref); return s ? shortDay(s.date) + ', ' + t12(s.start) : ''; }
+  /* the day only: match times are not shown on the bracket or its images (Lawal, 26 Dec 2026); the timetable has them */
+  function matchWhen(c, ref) { var s = matchSlot(c, ref); return s ? shortDay(s.date) : ''; }
   /* today (0) or tomorrow (1) on this device, as 2026-12-26 */
   function isoDay(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   /* the bracket as plain data for the downloadable images (sportimg.js) */
   function koData(c) {
     var b = c.bracket, one = function (m, ref, label) { var s = m.bye ? null : matchSlot(c, ref);
-      return { a: m.a, b: m.b, sa: m.sa, sb: m.sb, pa: m.pa, pb: m.pb, bye: !!m.bye, win: mWinner(m), when: s ? shortDay(s.date) + ', ' + t12(s.start) : '', date: s ? s.date : '', day: s ? shortDay(s.date) : '', time: s ? t12(s.start) : '', at: s ? s.date + s.start : '', label: label || '' }; };
+      return { a: m.a, b: m.b, sa: m.sa, sb: m.sb, pa: m.pa, pb: m.pb, bye: !!m.bye, win: mWinner(m), when: s ? shortDay(s.date) : '', date: s ? s.date : '', day: s ? shortDay(s.date) : '', time: s ? t12(s.start) : '', at: s ? s.date + s.start : '', label: label || '' }; };
     var fin = b.rounds[b.rounds.length - 1][0];
     return { id: c.id, name: c.name, category: c.category || '', unit: unitOf(c) === 'goals' ? '' : unitOf(c), status: c.status, teams: teamsOf(c).length, champion: mWinner(fin) || '',
       rounds: b.rounds.map(function (round, ri) { return { name: roundName(round.length), matches: round.map(function (m, mi) { return one(m, ri + '-' + mi); }) }; }),
