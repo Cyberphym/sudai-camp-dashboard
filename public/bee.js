@@ -77,7 +77,9 @@
   var person = function (p) { return p ? esc(p.name) + (p.zone ? ' <small class="bee-zone">' + esc(p.zone) + '</small>' : '') : ''; };
   var plain = function (p) { return p ? p.name + (p.zone ? ' (' + p.zone + ')' : '') : ''; };
   var marks = function (list, of) { var h = '', i; for (i = 0; i < of; i++) h += '<span class="bee-mark ' + (i < list.length ? (list[i] ? 'is-ok' : 'is-no') : '') + '">' + (i < list.length ? (list[i] ? '✓' : '✗') : i + 1) + '</span>'; return '<div class="bee-marks">' + h + '</div>'; };
-  var lastWord = function (w) { return w ? '<p class="qz-verdict ' + (w.ok ? 'is-ok' : 'is-no') + '">' + esc(w.text) + ' · ' + (w.ok ? 'correct' : 'wrong') + (!w.ok && w.spelt ? ' · spelt ' + esc(w.spelt) : '') + '</p>' : ''; };
+  /* the word before this one and its mark; left off the audience screen while a detail of the next word is showing, so nobody reads the detail as belonging to it */
+  var quiet = false;
+  var lastWord = function (w) { return w && !quiet ? '<p class="qz-verdict ' + (w.ok ? 'is-ok' : 'is-no') + '">' + esc(w.text) + ' · ' + (w.ok ? 'correct' : 'wrong') + (!w.ok && w.spelt ? ' · spelt ' + esc(w.spelt) : '') + '</p>' : ''; };
   /* the letters the typist has for the word being spelt */
   var tiles = function (t) { return t ? '<div class="bee-letters">' + t.split('').map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : ''; };
   var STAGE = { prelim: 'Preliminary round', r1: 'Final · Round 1', r2: 'Final · Round 2 · Quick fire', r3: 'Final · Round 3 · Buzzers', done: 'Final result', published: 'Final result' };
@@ -106,7 +108,7 @@
     return h ? '<dl class="bee-info">' + h + '</dl>' : '';
   }
   /* what the audience sees; the console shows the same above its controls (tap = the word master can pick the number or envelope) */
-  function stage(v, tap) { return stageMain(v, tap) + (v.live && v.live.info && !v.live.info.shown ? infoBox(v.live.info) : ''); }
+  function stage(v, tap) { var box = v.live && v.live.info && !v.live.info.shown; quiet = !!box; var h = stageMain(v, tap); quiet = false; return h + (box ? infoBox(v.live.info) : ''); }
   function stageMain(v, tap) {
     var L = v.live, head = eyebrow(esc(v.level) + ' spelling bee · ' + STAGE[v.stage]), h;
     if (!L) {
