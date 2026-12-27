@@ -95,12 +95,15 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
       for (let w = 0; w < 5; w++) hv = await host('r1-mark', { ok: w < r1[i] });
     }
     check('round 1 scores an envelope of five words', hv.r1.rows.map((r) => r.score).join('') === '54321' && !hv.live);
+    
     hv = await host('round-close');
     check('closing round 1 sends three on and two out', hv.stage === 'r2' && hv.r2.todo.length === 3 && hv.r1.out.join() === 'te3,' + through);
 
     /* quick fire */
-    const r2 = [3, 2, 1];
-    for (let i = 0; i < 3; i++) {
+    check('a round cannot be closed before enough have had a turn', /At least two/.test((await host('round-close')).error || ''));
+    /* only two of the three take the quick fire: the round can still be closed, and the third goes out */
+    const r2 = [3, 2];
+    for (let i = 0; i < 2; i++) {
       hv = await host('r2-call', { c: order[i] });
       if (i === 0) check('quick-fire words cannot be marked before the clock starts', /clock/.test((await host('r2-mark', { ok: true })).error || ''));
       hv = await host('r2-start');
@@ -110,7 +113,7 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
       hv = await host('r2-save');
     }
     hv = await host('round-close');
-    check('closing round 2 leaves two for the buzzers', hv.stage === 'r3' && hv.finalists.map((p) => p.id).join() === 'te0,te1' && hv.r2.out.join() === 'te2' && hv.r3.of === 10);
+    check('closing round 2 early leaves two for the buzzers and sends out the one without a turn', hv.stage === 'r3' && hv.finalists.map((p) => p.id).join() === 'te0,te1' && hv.r2.out.join() === 'te2' && hv.r3.of === 10);
 
     /* buzzers */
     const s1 = (await call('POST', '/api/bee/station/hello', {})).d, s2 = (await call('POST', '/api/bee/station/hello', {})).d;

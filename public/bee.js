@@ -285,15 +285,20 @@
     } else {
       var tie = v.tie ? '<p class="qz-warn"><b>' + v.tie.who.map(function (p) { return esc(p.name); }).join(', ') + '</b> are level on the last place in ' + (v.tie.stage === 'prelim' ? 'the final' : v.tie.stage === 'r1' ? 'round 2' : 'round 3') + '. A tie-break decides it: one spare word each, until they are apart.</p>' : '';
       var sd = btn('sd-start', 'Start the tie-break', { primary: 1 });
+      /* closing round 1 or 2: allowed before everyone has had a turn, once enough have for the next round */
+      var closeBtn = function (r, n, need, goes) {
+        var left = r.todo.map(function (p) { return p.name; });
+        return btn('round-close', 'Close round ' + n, { primary: !left.length, off: r.rows.length < need, confirm: 'Close round ' + n + '? ' + goes + (left.length ? ' ' + (left.length > 1 ? left.slice(0, -1).join(', ') + ' and ' : '') + left[left.length - 1] + (left.length === 1 ? ' has' : ' have') + ' not had a turn and will go out.' : '') });
+      };
       if (v.stage === 'prelim') {
         var todo = v.people.filter(function (p) { return p.words < v.rules.pre; });
         h = pickOne(todo, 'Choose the contestant…') + btn('pre-call', 'Call this contestant', { primary: !v.tie, off: !todo.length }) +
           (v.tie ? sd : btn('final-setup', 'Set up the final', { off: v.prelim.rows.length < 2, confirm: 'Close the preliminary round and set up the final for the top ' + v.prelim.places + '? No more preliminary turns can be taken after this.' }));
         note = v.people.length ? v.prelim.rows.length + ' of ' + v.people.length + ' contestants have spelt their ' + v.rules.pre + ' words.' : 'No contestants yet. Add each zone’s representative to the ' + esc(lv) + ' Spelling Bee under Competitions, or accept them from Zone submissions.';
       } else if (v.stage === 'r1') {
-        h = v.r1.todo.length ? pickOne(v.r1.todo, 'Choose the finalist…') + btn('r1-call', 'Call this finalist', { primary: 1 }) : v.tie ? sd : btn('round-close', 'Close round 1', { primary: 1, confirm: 'Close round 1? The best ' + v.rules.keep + ' go to the quick-fire round.' });
+        h = (v.r1.todo.length ? pickOne(v.r1.todo, 'Choose the finalist…') + btn('r1-call', 'Call this finalist', { primary: !v.tie }) : '') + (v.tie ? sd : closeBtn(v.r1, 1, Math.min(v.rules.keep, v.r1.rows.length + v.r1.todo.length), 'The best ' + v.rules.keep + ' go to the quick-fire round.'));
         if (!v.r1.rows.length) h += btn('final-undo', 'Undo the final set-up', { confirm: 'Go back to the preliminary round? Nothing has been spelt in the final yet.' });
-      } else if (v.stage === 'r2') h = v.r2.todo.length ? pickOne(v.r2.todo, 'Choose the contestant…') + btn('r2-call', 'Call this contestant', { primary: 1 }) : v.tie ? sd : btn('round-close', 'Close round 2', { primary: 1, confirm: 'Close round 2? The best two go to the buzzers.' });
+      } else if (v.stage === 'r2') h = (v.r2.todo.length ? pickOne(v.r2.todo, 'Choose the contestant…') + btn('r2-call', 'Call this contestant', { primary: !v.tie }) : '') + (v.tie ? sd : closeBtn(v.r2, 2, Math.min(2, v.r2.rows.length + v.r2.todo.length), 'The best two go to the buzzers.'));
       else if (v.stage === 'r3') { h = btn('r3-go', v.r3.n ? 'Continue round 3' : 'Start round 3', { primary: 1 }); note = 'Give each of the two finalists a buzzer first, under Buzzers.'; }
       else if (v.stage === 'done') h = btn('publish', 'Publish the result', { primary: 1, confirm: 'Put the ' + lv + ' Spelling Bee result into the medal table? The competition is marked as completed.' });
       else note = 'The result is in the medal table. <a href="#/competition/' + (v.comp ? v.comp.id : '') + '"><u>See the competition</u></a>';

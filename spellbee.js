@@ -219,30 +219,31 @@ module.exports = function (getDb, save, settle) {
     S.sd.r1 = {}; S.sd.r2 = {};
     return null;
   }
-  /* closes round 1 or round 2: those below the line go out, the rest go on */
+  /* closes round 1 or round 2: those below the line go out, the rest go on. A round can be closed before everyone
+     has had a turn, once enough have for the places in the next round; those without a turn go out, listed last */
   function closeRound(level) {
     const S = St(level), F = S.final;
     if (!F || (F.stage !== 'r1' && F.stage !== 'r2')) return 'There is no round to close.';
     if (F.stage === 'r1') {
       const rows = r1Rank(S), keep = Math.min(R1_KEEP, F.ids.length);
-      if (rows.length < F.ids.length) return 'Every finalist must spell an envelope first.';
+      if (rows.length < keep) return 'At least ' + keep + ' finalists must spell an envelope first.';
       if (cut(rows, keep)) return 'Contestants are level on the last place in round 2. Run the tie-break first.';
-      F.r2ids = rows.slice(0, keep).map((r) => r.id); F.r1out = rows.slice(keep).map((r) => r.id);
+      F.r2ids = rows.slice(0, keep).map((r) => r.id); F.r1out = rows.slice(keep).map((r) => r.id).concat(F.ids.filter((c) => !F.r1.res[c]));
       F.r2.per = Math.floor(F.r2.pool.length / F.r2ids.length); F.stage = 'r2';
       return null;
     }
     const rows = r2Rank(S);
-    if (rows.length < F.r2ids.length) return 'Every contestant must take the quick-fire round first.';
+    if (rows.length < Math.min(2, F.r2ids.length)) return 'At least two contestants must take the quick-fire round first.';
     if (cut(rows, 2)) return 'Contestants are level on the last place in round 3. Run the tie-break first.';
-    F.r3ids = rows.slice(0, 2).map((r) => r.id); F.r2out = rows.slice(2).map((r) => r.id); F.stage = 'r3';
+    F.r3ids = rows.slice(0, 2).map((r) => r.id); F.r2out = rows.slice(2).map((r) => r.id).concat(F.r2ids.filter((c) => !F.r2.res[c])); F.stage = 'r3';
     return null;
   }
   /* who is level where a place in the next round depends on it, and at which stage */
   function tieOf(level) {
     const S = St(level), F = S.final; let ids = null, stage = '';
     if (!F) { ids = cut(prelimRank(S), FINALISTS); stage = 'prelim'; }
-    else if (F.stage === 'r1') { const rows = r1Rank(S); if (rows.length === F.ids.length) ids = cut(rows, Math.min(R1_KEEP, F.ids.length)); stage = 'r1'; }
-    else if (F.stage === 'r2') { const rows = r2Rank(S); if (rows.length === F.r2ids.length) ids = cut(rows, 2); stage = 'r2'; }
+    else if (F.stage === 'r1') { ids = cut(r1Rank(S), Math.min(R1_KEEP, F.ids.length)); stage = 'r1'; }
+    else if (F.stage === 'r2') { ids = cut(r2Rank(S), 2); stage = 'r2'; }
     return ids ? { stage, ids } : null;
   }
   const other = (F, c) => F.r3ids.filter((x) => x !== c)[0];
