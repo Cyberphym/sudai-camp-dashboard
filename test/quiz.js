@@ -97,9 +97,11 @@ const answer = async (t, body) => (await call('POST', '/api/quiz/station/answer'
     hv = await host('sd-open'); hv = await host('sd-answer', { zone: zs[4], c: hv.live.right });
     check('the quiz master enters the answer of a zone without a station', hv.live.phase === 'open' && hv.live.byHand.join() === zs[5] && /already/.test((await host('sd-answer', { zone: zs[4], c: 1 })).error || ''));
     hv = await host('sd-answer', { zone: zs[5], c: hv.live.right });
-    check('…and the answer shows once every tied zone has one', hv.live.phase === 'shown' && hv.live.results[zs[4]].ok && hv.live.results[zs[5]].ok);
-    hv = await host('sd-next');
-    check('both right leaves them level, so sudden death goes on', hv.tie && hv.tie.zones.length === 2);
+    check('…and the answer shows once every tied zone has one, the faster right answer first', hv.live.phase === 'shown' && hv.live.results[zs[4]].ok && hv.live.results[zs[5]].ok && hv.live.results[zs[4]].place === 1 && hv.live.results[zs[5]].place === 2);
+    hv = await host('sd-replace'); hv = await host('sd-open');
+    const wrong = (hv.live.right + 1) % 4;
+    await host('sd-answer', { zone: zs[4], c: wrong }); hv = await host('sd-answer', { zone: zs[5], c: wrong }); hv = await host('sd-next');
+    check('both wrong leaves them level, so sudden death goes on', hv.tie && hv.tie.zones.length === 2);
     const tok = {}; const give = async (zone, i) => { await host('station-zone', { id: idOf(st[i].code), zone }); tok[zone] = st[i].t; };
     await give(zs[4], 4); await give(zs[5], 5);
     hv = await host('sd-start'); await host('sd-open');
@@ -137,9 +139,9 @@ const answer = async (t, body) => (await call('POST', '/api/quiz/station/answer'
     check('a tie for gold blocks publishing until sudden death', hv.tie && hv.tie.stage === 'final' && hv.tie.zones.length === 2 && /sudden death/.test((await host('publish')).error || ''));
     await host('sd-start'); await host('sd-open');
     v = await station(tok[fz[1]]); right = rightOf(v.live.q.text);
-    await answer(tok[fz[1]], { c: right }); await answer(tok[fz[0]], { c: (right + 2) % 4 });
+    await answer(tok[fz[1]], { c: right }); await new Promise((r) => setTimeout(r, 30)); await answer(tok[fz[0]], { c: right });
     hv = await host('sd-next');
-    check('sudden death decides gold', !hv.tie && hv.final.rows[0].zone === fz[1] && hv.final.rows[1].zone === fz[0]);
+    check('both right: the faster answer takes gold', !hv.tie && hv.final.rows[0].zone === fz[1] && hv.final.rows[1].zone === fz[0]);
     hv = await host('publish');
     const after = (await call('GET', '/api/state')).d, ent = after.entries.filter((e) => e.comp === 'c3'), of = (z) => ent.find((e) => e.zone === z);
     check('publishing puts the scores and tie-break places into the Junior quiz competition', hv.published && ent.length === 5 && of(fz[1]).score === 12 && of(fz[1]).tb === 1 && of(fz[0]).tb === 2 && after.competitions.find((c) => c.id === 'c3').status === 'Completed');

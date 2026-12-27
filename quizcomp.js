@@ -117,7 +117,15 @@ function ensure(d) {
 
 /* ---------------------------------------------------------------- rankings */
 const cmpSd = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (b[i] || 0) - (a[i] || 0); if (d) return d; } return 0; };
-const rkey = (r) => r.score + '|' + r.sd.join('');
+const rkey = (r) => r.score + '|' + r.sd.join(',');
+/* one sudden death question: the right answers in order of speed. The fastest right answer gets the most
+   (as many as there are tied zones), the next one less, a wrong or missing answer nothing; two right answers
+   in the very same millisecond get the same. Only zones that all got it wrong stay level and need another question */
+function sdMarks(zones, ans, right) {
+  const ok = zones.filter((z) => ans[z] && ans[z].c === right), times = ok.map((z) => ans[z].ms).filter((t, i, a) => a.indexOf(t) === i).sort((a, b) => a - b), out = {};
+  zones.forEach((z) => { out[z] = ok.indexOf(z) < 0 ? 0 : zones.length - times.indexOf(ans[z].ms); });
+  return out;
+}
 const place = (rows) => { rows.forEach((r, i) => { r.pos = i && rkey(rows[i - 1]) === rkey(r) ? rows[i - 1].pos : i + 1; }); return rows; };
 /* preliminary table: most right answers first, then sudden death. Zones still level are listed with fewer wrong
    answers first, then the earlier run; that order only matters among zones already through (who picks first) */
@@ -272,7 +280,7 @@ module.exports = function (getDb, save, settle) {
     const v = { kind: 'sd', level: live.level, stage: live.stage, zones: live.zones, phase: live.phase, left, total: turnMs(live.level), paused: live.paused, answered: Object.keys(live.ans) };
     if (live.phase !== 'ready' || host) v.q = pubQ(live.qid);
     if (host) v.byHand = live.zones.filter((z) => !live.ans[z] && !stationOf(z).length);   /* the quiz master enters these zones' answers */
-    if (live.phase === 'shown') { v.right = q ? q.right : -1; v.results = {}; live.zones.forEach((z) => { const a = live.ans[z]; v.results[z] = { c: a ? a.c : null, ok: !!a && !!q && a.c === q.right }; }); }
+    if (live.phase === 'shown') { v.right = q ? q.right : -1; v.results = {}; const m = sdMarks(live.zones, live.ans, q ? q.right : -1); live.zones.forEach((z) => { const a = live.ans[z]; v.results[z] = { c: a ? a.c : null, ok: !!a && !!q && a.c === q.right, ms: a ? a.ms : null, place: m[z] ? live.zones.length - m[z] + 1 : 0 }; }); }
     else if (host && q) v.right = q.right;
     if (s) { v.mine = live.zones.indexOf(s.zone) > -1; v.c = live.ans[s.zone] ? live.ans[s.zone].c : null; v.can = v.mine && live.phase === 'open' && !live.paused && !live.ans[s.zone]; }
     return v;
@@ -357,7 +365,8 @@ module.exports = function (getDb, save, settle) {
       case 'sd-next': {
         if (!mine || live.kind !== 'sd' || live.phase !== 'shown') return 'Wait for the answers first.';
         const q = question(live.qid);
-        live.zones.forEach((z) => { const list = S.sd[live.stage][z] || (S.sd[live.stage][z] = []); list.push(live.ans[z] && q && live.ans[z].c === q.right ? 1 : 0); });
+        const marks = sdMarks(live.zones, live.ans, q ? q.right : -1);
+        live.zones.forEach((z) => { const list = S.sd[live.stage][z] || (S.sd[live.stage][z] = []); list.push(marks[z]); });
         S.usedSd.push(live.qid); live = null; return save(), null;
       }
       /* a tied zone without a station answers aloud or on paper and the quiz master enters it here,
