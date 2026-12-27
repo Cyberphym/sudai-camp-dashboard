@@ -31,10 +31,10 @@ const answer = async (t, body) => (await call('POST', '/api/quiz/station/answer'
     await start();
     const full = (await call('GET', '/api/state', null, officer)), pub = await call('GET', '/api/state');
     check('questions are not part of the data sent to officers or the public', full.d.access === 'full' && !('quiz' in full.d) && !('quiz' in pub.d) && full.raw.indexOf(bank[0].q) < 0);
-    check('the question file has the committee’s questions for each level and nothing missing', bank.length === 496 && [['Junior', 249, 150, 39], ['Senior', 247, 143, 44]].every((x) => { const s = require(path.join(root, 'quizcomp.js')).summary(bank, x[0]); return s.total === x[1] && s.prelim === x[2] && s.final === 60 && s.spare === x[3] && !s.short.length && s.cats.filter((c) => c.final).every((c) => c.final === 15); }));
+    check('the question file has the committee’s questions for each level and nothing missing', bank.length === 939 && [['Junior', 470, 371, 39], ['Senior', 469, 365, 44]].every((x) => { const s = require(path.join(root, 'quizcomp.js')).summary(bank, x[0]); return s.total === x[1] && s.prelim === x[2] && s.final === 60 && s.spare === x[3] && !s.short.length && s.cats.filter((c) => c.final).every((c) => c.final === 15); }));
     check('the console needs the access code', (await call('GET', '/api/quiz/host?level=Junior')).status === 403 && (await call('POST', '/api/quiz/host', { code: 'nope', action: 'reset' })).status === 403);
     let hv = await view();
-    check('the console starts with the bank loaded and nothing played', hv.bank.total === 249 && hv.stage === 'prelim' && hv.zones.length === 49 && !hv.live);
+    check('the console starts with the bank loaded and nothing played', hv.bank.total === 470 && hv.stage === 'prelim' && hv.zones.length === 49 && !hv.live);
     const zs = hv.zones.slice(0, 6).map((z) => z.name);
     check('a run cannot start without an accepted station', /station/.test((await host('run-start', { zone: zs[0] })).error || ''));
 
@@ -87,7 +87,7 @@ const answer = async (t, body) => (await call('POST', '/api/quiz/station/answer'
     hv = await view();
     check('runs and accepted stations survive a restart', hv.prelim.rows.length === 6 && hv.stations.filter((s) => s.ok).length === 6 && (await station(shared)).station.ok);
     const saved = JSON.parse(fs.readFileSync(DATA, 'utf8'));
-    check('the bank and the runs are in the saved data', saved.quiz.bank.length === 496 && Object.keys(saved.quiz.state.Junior.runs).length === 6);
+    check('the bank and the runs are in the saved data', saved.quiz.bank.length === 939 && Object.keys(saved.quiz.state.Junior.runs).length === 6);
 
     /* sudden death for the last place in the final */
     /* without stations for the tied zones the quiz master enters their answers */
@@ -159,12 +159,12 @@ const answer = async (t, body) => (await call('POST', '/api/quiz/station/answer'
     const sheet = head + Array.from({ length: 8 }, (_, i) => 'Senior\tPreliminary\tSeerah\tCommittee question ' + i + '?\tOne\tTwo\tThree\tFour\tB').join('\n').replace(/\t/g, ',');
     const done = await B({ action: 'import', csv: sheet });
     const sv = (await call('GET', '/api/quiz/host?level=Senior', null, officer)).d;
-    check('importing replaces only the levels in the sheet', done.d.imported && sv.bank.total === 8 && (await view()).bank.total === 249);
+    check('importing replaces only the levels in the sheet', done.d.imported && sv.bank.total === 8 && (await view()).bank.total === 470);
     check('rows pasted from a spreadsheet (tabs) are read too', (await B({ action: 'preview', csv: head.replace(/,/g, '\t') + 'Junior\tFinal\tHadith\tPasted, with a comma?\tOne\tTwo\tThree\tFour\td\n' })).d.count === 1);
     const exp = await B({ action: 'export' });
-    check('the questions download as a sheet that reads back the same', require(path.join(root, 'quizcomp.js')).readSheet(exp.d.csv).questions.length === 257);
+    check('the questions download as a sheet that reads back the same', require(path.join(root, 'quizcomp.js')).readSheet(exp.d.csv).questions.length === 478);
     hv = await host('reset');
-    check('resetting clears the runs and the final but keeps the questions', hv.stage === 'prelim' && !hv.prelim.rows.length && !hv.final && hv.bank.total === 249);
+    check('resetting clears the runs and the final but keeps the questions', hv.stage === 'prelim' && !hv.prelim.rows.length && !hv.final && hv.bank.total === 470);
 
     /* with a committee code set, the questions need it */
     await stop(); await start({ QUIZ_CODE: 'committee1' });

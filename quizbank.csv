@@ -149,6 +149,227 @@ JP147,Junior,Preliminary,Tawheed,What does Tawakkul mean?,Laziness,Relying on Al
 JP148,Junior,Preliminary,Tawheed,Which of these is an act of shirk?,Swearing by Allah,Calling on the dead for help as if they can answer,Making dua to Allah,Praying at night,B
 JP149,Junior,Preliminary,Tawheed,A person ties an amulet around his arm believing it protects him by itself. What is this?,Sunnah,Mubah,Shirk,Wajib,C
 JP150,Junior,Preliminary,Tawheed,A person pretends to be a Muslim outwardly while hiding disbelief in his heart. What is this called?,Nifaq,Taqwa,Zuhd,Ihsan,A
+JX1,Junior,Preliminary,Qur'an,How many Surahs are in the Qur'an?,120,99,110,114,D
+JX2,Junior,Preliminary,Qur'an,Into how many Juz (parts) is the Qur'an divided?,30,60,40,20,A
+JX3,Junior,Preliminary,Qur'an,Which is the longest Surah in the Qur'an?,Al-Baqarah,Al-Fatihah,Ya-Sin,An-Nisa,A
+JX4,Junior,Preliminary,Qur'an,Which is the shortest Surah in the Qur'an?,Al-Asr,An-Nas,Al-Kawthar,Al-Ikhlas,C
+JX5,Junior,Preliminary,Qur'an,Which Surah comes first in the Qur'an?,Al-Alaq,Al-Ikhlas,Al-Baqarah,Al-Fatihah,D
+JX6,Junior,Preliminary,Qur'an,Which Surah comes last in the Qur'an?,Al-Ikhlas,Al-Falaq,An-Nas,Al-Masad,C
+JX7,Junior,Preliminary,Qur'an,In which month did the revelation of the Qur'an begin?,Shawwal,Rajab,Ramadan,Muharram,C
+JX8,Junior,Preliminary,Qur'an,In which language was the Qur'an revealed?,Arabic,Syriac,Hebrew,Persian,A
+JX9,Junior,Preliminary,Qur'an,Over about how many years was the Qur'an revealed?,10 years,23 years,40 years,63 years,B
+JX10,Junior,Preliminary,Qur'an,How many verses does Surah Al-Fatihah have?,Ten,Five,Seven,Six,C
+JX11,Junior,Preliminary,Qur'an,How many verses does Surah Al-Ikhlas have?,Six,Four,Three,Five,B
+JX12,Junior,Preliminary,Qur'an,"What does the name ""Al-Fatihah"" mean?",The People,The Cow,The Opening,The Dawn,C
+JX13,Junior,Preliminary,Qur'an,"Which Surah's name means ""The Cow""?",Al-Baqarah,Al-An'am,Al-Fil,An-Naml,A
+JX14,Junior,Preliminary,Qur'an,Which Surah tells of the army that came with an elephant to destroy the Ka'bah?,Al-Qadr,Al-Masad,Quraysh,Al-Fil,D
+JX15,Junior,Preliminary,Qur'an,What were the birds that Allah sent against the army of the elephant called?,Salwa,Buraq,Hudhud,Ababil,D
+JX16,Junior,Preliminary,Qur'an,Who led the army of the elephant against the Ka'bah?,Abraha,Fir'awn,Abu Jahl,Namrud,A
+JX17,Junior,Preliminary,Qur'an,Which Surah is named after the tribe of the Prophet (SAW)?,Quraysh,Al-Fil,Al-Ma'un,An-Nasr,A
+JX18,Junior,Preliminary,Qur'an,Which Surah mentions Abu Lahab and his wife?,Al-Humazah,Al-Fil,Al-Kafirun,Al-Masad,D
+JX19,Junior,Preliminary,Qur'an,"What does the name ""An-Nas"" mean?",The Night,The Help,Mankind,The Daybreak,C
+JX20,Junior,Preliminary,Qur'an,"What does the name ""Al-Falaq"" mean?",The Sun,The Daybreak,Mankind,The Fig,B
+JX21,Junior,Preliminary,Qur'an,"Which Surah begins with ""Qul ya ayyuhal-kafirun""?",Al-Ikhlas,An-Nasr,Al-Kafirun,Al-Kawthar,C
+JX22,Junior,Preliminary,Qur'an,"Which Surah begins with ""Idha ja'a nasrullahi wal-fath""?",An-Nasr,Al-Fath,Al-Asr,Al-Qadr,A
+JX23,Junior,Preliminary,Qur'an,Which Surah is about the Night of Decree?,Al-Qadr,Al-Layl,Ad-Duha,Al-Fajr,A
+JX24,Junior,Preliminary,Qur'an,Which Surah is named after the fig?,At-Tin,Az-Zaytun,Al-Asr,Al-Balad,A
+JX25,Junior,Preliminary,Qur'an,"Which Surah's name means ""The Sun""?",An-Najm,Ash-Shams,Al-Qamar,Al-Layl,B
+JX26,Junior,Preliminary,Qur'an,"Which Surah's name means ""The Night""?",Ash-Shams,Al-Layl,Ad-Duha,Al-Fajr,B
+JX27,Junior,Preliminary,Qur'an,Which Surah tells the story of Prophet Yusuf (AS) from beginning to end?,Hud,Ibrahim,Yunus,Yusuf,D
+JX28,Junior,Preliminary,Qur'an,Which Surah are Muslims encouraged to recite on Fridays?,Ya-Sin,Al-Kahf,Al-Mulk,Ar-Rahman,B
+JX29,Junior,Preliminary,Qur'an,What is a verse of the Qur'an called in Arabic?,Ayah,Surah,Hizb,Juz,A
+JX30,Junior,Preliminary,Qur'an,What is a chapter of the Qur'an called in Arabic?,Surah,Ayah,Kitab,Hadith,A
+JX31,Junior,Preliminary,Qur'an,What is a person who has memorised the whole Qur'an called?,Imam,Hafiz,Khatib,Mufti,B
+JX32,Junior,Preliminary,Qur'an,What do we say to seek protection from Shaytan before reciting the Qur'an?,A'udhu billahi minash-shaytanir-rajim,Astaghfirullah,Subhanallahi wa bihamdihi,La hawla wa la quwwata illa billah,A
+JX33,Junior,Preliminary,Qur'an,"What does ""Bismillahir-Rahmanir-Rahim"" mean?",There is no power except with Allah,Allah is the Greatest,"All praise is for Allah, Lord of the worlds","In the name of Allah, the Most Gracious, the Most Merciful",D
+JX34,Junior,Preliminary,Qur'an,"What does ""Alhamdulillahi Rabbil-alamin"" mean?",Master of the Day of Judgement,"In the name of Allah, the Most Merciful","All praise is for Allah, Lord of the worlds",Guide us to the straight path,C
+JX35,Junior,Preliminary,Qur'an,"In which Surah do we say ""Iyyaka na'budu wa iyyaka nasta'in""?",Al-Baqarah,Al-Ikhlas,Al-Fatihah,An-Nas,C
+JX36,Junior,Preliminary,Qur'an,"In Surah Al-Fatihah, what do we ask Allah to guide us to?",A long life,The straight path,Great wealth,Victory in battle,B
+JX37,Junior,Preliminary,Qur'an,What is the 30th Juz of the Qur'an commonly called?,Juz Amma,Juz Ya-Sin,Juz Alif Lam Mim,Juz Tabarak,A
+JX38,Junior,Preliminary,Qur'an,With which Surah does Juz Amma begin?,An-Nas,An-Naba,Al-A'la,Al-Mulk,B
+JX39,Junior,Preliminary,Qur'an,Which bird carried the letter of Prophet Sulayman (AS) to the Queen of Sheba?,The dove,The crow,The eagle,The hoopoe (hudhud),D
+JX40,Junior,Preliminary,Qur'an,Which prophet's staff turned into a snake by Allah's permission?,Isa (AS),Nuh (AS),Dawud (AS),Musa (AS),D
+JX41,Junior,Preliminary,Qur'an,Which prophet was thrown into a fire that Allah made cool and safe for him?,Lut (AS),Yusuf (AS),Ibrahim (AS),Musa (AS),C
+JX42,Junior,Preliminary,Qur'an,Which prophet built the Ark by Allah's command?,Nuh (AS),Hud (AS),Idris (AS),Salih (AS),A
+JX43,Junior,Preliminary,Qur'an,Which prophet was thrown into a well by his brothers?,Ya'qub (AS),Ishaq (AS),Yusuf (AS),Yunus (AS),C
+JX44,Junior,Preliminary,Qur'an,Who was the mother of Prophet Isa (AS)?,Asiyah,Maryam,Hajar,Sarah,B
+JX45,Junior,Preliminary,Qur'an,Which prophet spoke to the people while still a baby in the cradle?,Musa (AS),Isa (AS),Isma'il (AS),Yahya (AS),B
+JX46,Junior,Preliminary,Qur'an,Which tyrant drowned in the sea while chasing Prophet Musa (AS)?,Jalut,Qarun,Fir'awn,Namrud,C
+JX47,Junior,Preliminary,Qur'an,Which brother of Prophet Musa (AS) was also a prophet and helped him?,Dawud (AS),Shu'ayb (AS),Harun (AS),Yusha (AS),C
+JX48,Junior,Preliminary,Qur'an,Which Surah is named after a wise man who gave good advice to his son?,Nuh,Luqman,Yusuf,Hud,B
+JX49,Junior,Preliminary,Qur'an,Which Surah warns those who push away the orphan and do not encourage feeding the poor?,Al-Fil,Al-Ma'un,Al-Qadr,Al-Kawthar,B
+JX50,Junior,Preliminary,Qur'an,What does Surah At-Takathur warn people against?,Travelling by sea,Eating too little,Sleeping in the afternoon,Competing to pile up worldly things,D
+JX51,Junior,Preliminary,Qur'an,What does Surah Al-Humazah warn against?,Travelling alone,Giving too much charity,Fasting without need,Backbiting and mocking other people,D
+JX52,Junior,Preliminary,Qur'an,Which Surah describes the earth shaking on the Last Day and telling its news?,Al-Ma'un,Al-Fil,Quraysh,Az-Zalzalah,D
+JX53,Junior,Preliminary,Qur'an,"What does the name ""Al-Qari'ah"" refer to?",The striking calamity of the Last Day,The night of the first revelation,The well of Zamzam,The opening of Makkah,A
+JX54,Junior,Preliminary,Qur'an,Which Surah is named after Friday?,As-Sajdah,Al-Jumu'ah,Al-Hajj,Al-Fajr,B
+JX55,Junior,Preliminary,Qur'an,"Which Surah's name means ""The Believers""?",Al-Munafiqun,Al-Mu'minun,Al-Kafirun,Al-Anbiya,B
+JX56,Junior,Preliminary,Qur'an,"In which Surah is the verse ""Which of the favours of your Lord will you deny?"" repeated many times?",Ya-Sin,Ar-Rahman,Al-Mulk,Al-Waqi'ah,B
+JX57,Junior,Preliminary,Qur'an,Which Surah is named after the pen?,Al-Qalam,Al-Alaq,Al-Kitab,At-Tur,A
+JX58,Junior,Preliminary,Qur'an,Which Surah carries the name of the last Prophet (SAW)?,Ya-Sin,Muhammad,Ta-Ha,Al-Ahzab,B
+JX59,Junior,Preliminary,Qur'an,"Which Surah's name means ""The Prophets""?",Ash-Shu'ara,Al-Mursalat,Al-Mu'minun,Al-Anbiya,D
+JX60,Junior,Preliminary,Qur'an,What did Allah teach Adam (AS) that the angels did not know?,How to build a house,The number of the stars,The language of birds,The names of all things,D
+JX61,Junior,Preliminary,Qur'an,Which son of Adam (AS) killed his brother?,Habil,Kan'an,Shith,Qabil,D
+JX62,Junior,Preliminary,Qur'an,What should we do when the Qur'an is being recited?,Carry on talking quietly,Listen carefully and keep quiet,Stand up until it ends,Leave the room,B
+JX63,Junior,Preliminary,Seerah,In which city was Prophet Muhammad (SAW) born?,Madinah,Makkah,Ta'if,Jerusalem,B
+JX64,Junior,Preliminary,Seerah,What is the year in which the Prophet (SAW) was born called?,The Year of Victory,The Year of the Elephant,The Year of Hijrah,The Year of Sorrow,B
+JX65,Junior,Preliminary,Seerah,What was the name of the Prophet's father?,Hamzah,Abdul Muttalib,Abdullah,Abu Talib,C
+JX66,Junior,Preliminary,Seerah,What was the name of the Prophet's mother?,Aminah,Khadijah,Halimah,Fatimah,A
+JX67,Junior,Preliminary,Seerah,Which grandfather took care of the Prophet (SAW) after his mother died?,Abu Lahab,Abu Talib,Abdul Muttalib,Abbas,C
+JX68,Junior,Preliminary,Seerah,Which uncle raised the Prophet (SAW) after his grandfather died?,Abbas,Abu Lahab,Abu Talib,Hamzah,C
+JX69,Junior,Preliminary,Seerah,Who nursed the Prophet (SAW) in the desert when he was a baby?,Halimah as-Sa'diyyah,Umm Ayman,Asma bint Abi Bakr,Aminah bint Wahb,A
+JX70,Junior,Preliminary,Seerah,To which tribe did the Prophet (SAW) belong?,Quraysh,Khazraj,Aws,Thaqif,A
+JX71,Junior,Preliminary,Seerah,To which clan of Quraysh did the Prophet (SAW) belong?,Banu Makhzum,Banu Umayyah,Banu Hashim,Banu Zuhrah,C
+JX72,Junior,Preliminary,Seerah,Who was the first wife of the Prophet (SAW)?,Hafsah bint Umar,Khadijah bint Khuwaylid,Aishah bint Abi Bakr,Sawdah bint Zam'ah,B
+JX73,Junior,Preliminary,Seerah,How old was the Prophet (SAW) when he married Khadijah (RA)?,20,40,25,30,C
+JX74,Junior,Preliminary,Seerah,How old was the Prophet (SAW) when he received the first revelation?,50,35,40,25,C
+JX75,Junior,Preliminary,Seerah,In which Islamic month was the Prophet (SAW) born?,Rabi' al-Awwal,Ramadan,Muharram,Dhul-Hijjah,A
+JX76,Junior,Preliminary,Seerah,Who was the first adult man to accept Islam?,Umar ibn al-Khattab,Abu Bakr as-Siddiq,Uthman ibn Affan,Hamzah ibn Abdul Muttalib,B
+JX77,Junior,Preliminary,Seerah,Who was the first child to accept Islam?,Anas ibn Malik,Abdullah ibn Umar,Zayd ibn Thabit,Ali ibn Abi Talib,D
+JX78,Junior,Preliminary,Seerah,Who was the first muadhdhin (caller to prayer) in Islam?,Abu Hurayrah,Bilal ibn Rabah,Ammar ibn Yasir,Salman al-Farisi,B
+JX79,Junior,Preliminary,Seerah,What did Bilal (RA) keep saying when he was tortured for his faith?,Alhamdulillah,Allahu Akbar,Subhanallah,"Ahad, Ahad (One, One)",D
+JX80,Junior,Preliminary,Seerah,To which land did some of the early Muslims first migrate for safety?,Abyssinia,Persia,Egypt,Yemen,A
+JX81,Junior,Preliminary,Seerah,Which king of Abyssinia protected the Muslims who migrated there?,Heraclius,An-Najashi,Al-Muqawqis,Kisra,B
+JX82,Junior,Preliminary,Seerah,What is the year in which Khadijah (RA) and Abu Talib died called?,The Year of Delegations,The Year of Victory,The Year of the Elephant,The Year of Sorrow,D
+JX83,Junior,Preliminary,Seerah,In which town was the Prophet (SAW) stoned when he went to call its people to Islam?,Khaybar,Tabuk,Ta'if,Badr,C
+JX84,Junior,Preliminary,Seerah,What was the animal that carried the Prophet (SAW) on the Night Journey called?,Duldul,Ababil,Qaswa,Buraq,D
+JX85,Junior,Preliminary,Seerah,Which act of worship was made compulsory during the Mi'raj?,Hajj,Fasting in Ramadan,Zakat,The five daily prayers,D
+JX86,Junior,Preliminary,Seerah,What was Madinah called before the Prophet (SAW) migrated there?,Bakkah,Yathrib,Sham,Taybah,B
+JX87,Junior,Preliminary,Seerah,What are the Muslims of Madinah who helped the Prophet (SAW) called?,The Tabi'un,The Ansar,The Muhajirun,The Quraysh,B
+JX88,Junior,Preliminary,Seerah,What are the Muslims who migrated from Makkah to Madinah called?,The Tabi'un,The Muhajirun,The Ansar,The Hawariyyun,B
+JX89,Junior,Preliminary,Seerah,What was the name of the Prophet's camel during the Hijrah?,Ya'fur,Duldul,Buraq,Al-Qaswa,D
+JX90,Junior,Preliminary,Seerah,In whose house did the Prophet (SAW) stay when he first arrived in Madinah?,Sa'd ibn Mu'adh,Abu Bakr as-Siddiq,Abu Ayyub al-Ansari,Usayd ibn Hudayr,C
+JX91,Junior,Preliminary,Seerah,The Islamic calendar begins from which event?,The birth of the Prophet (SAW),The first revelation,The conquest of Makkah,The Hijrah to Madinah,D
+JX92,Junior,Preliminary,Seerah,About how many Muslims fought at the Battle of Badr?,"1,000","10,000",313,"3,000",C
+JX93,Junior,Preliminary,Seerah,In which year after the Hijrah did the Battle of Badr take place?,2 AH,8 AH,1 AH,5 AH,A
+JX94,Junior,Preliminary,Seerah,In which month did the Battle of Badr take place?,Muharram,Rajab,Shawwal,Ramadan,D
+JX95,Junior,Preliminary,Seerah,Which uncle of the Prophet (SAW) was martyred at the Battle of Uhud?,Hamzah,Abu Lahab,Abu Talib,Abbas,A
+JX96,Junior,Preliminary,Seerah,Which companion suggested digging a trench to defend Madinah?,Khalid ibn al-Walid,Salman al-Farisi,Sa'd ibn Abi Waqqas,Abu Dharr al-Ghifari,B
+JX97,Junior,Preliminary,Seerah,Which battle is also called the Battle of the Confederates (Al-Ahzab)?,The Battle of the Trench,The Battle of Badr,The Battle of Hunayn,The Battle of Uhud,A
+JX98,Junior,Preliminary,Seerah,In which year after the Hijrah was Makkah conquered?,8 AH,6 AH,2 AH,10 AH,A
+JX99,Junior,Preliminary,Seerah,What did the Prophet (SAW) do to the idols around the Ka'bah when Makkah was conquered?,He moved them to Ta'if,He sold them,He left them alone,He destroyed them,D
+JX100,Junior,Preliminary,Seerah,Where did the Prophet (SAW) deliver his Farewell Sermon?,Badr,Madinah,Mina,Arafah,D
+JX101,Junior,Preliminary,Seerah,How old was the Prophet (SAW) when he died?,53,63,70,60,B
+JX102,Junior,Preliminary,Seerah,In which city was the Prophet (SAW) buried?,Madinah,Ta'if,Makkah,Jerusalem,A
+JX103,Junior,Preliminary,Seerah,In whose room was the Prophet (SAW) buried?,Umm Salamah (RA),Fatimah (RA),Hafsah (RA),Aishah (RA),D
+JX104,Junior,Preliminary,Seerah,Who became the leader of the Muslims immediately after the Prophet (SAW) died?,Uthman ibn Affan,Abu Bakr as-Siddiq,Umar ibn al-Khattab,Ali ibn Abi Talib,B
+JX105,Junior,Preliminary,Seerah,What was the title of Abu Bakr (RA)?,Al-Faruq,Dhun-Nurayn,Sayfullah,As-Siddiq (the Truthful),D
+JX106,Junior,Preliminary,Seerah,"Which companion was given the title ""Sword of Allah""?",Hamzah ibn Abdul Muttalib,Sa'd ibn Abi Waqqas,Zubayr ibn al-Awwam,Khalid ibn al-Walid,D
+JX107,Junior,Preliminary,Seerah,Which daughter of the Prophet (SAW) married Ali ibn Abi Talib (RA)?,Fatimah,Zaynab,Umm Kulthum,Ruqayyah,A
+JX108,Junior,Preliminary,Seerah,Who were the two grandsons of the Prophet (SAW) through Fatimah (RA)?,Zayd and Usamah,Ja'far and Aqil,Qasim and Abdullah,Hasan and Husayn,D
+JX109,Junior,Preliminary,Seerah,How many daughters did the Prophet (SAW) have?,Four,Five,Two,Three,A
+JX110,Junior,Preliminary,Seerah,Which son of the Prophet (SAW) was born in Madinah and died as a baby?,Abdullah,Qasim,Ibrahim,Tayyib,C
+JX111,Junior,Preliminary,Seerah,Which direction did the Muslims first face in prayer before the Ka'bah?,Abyssinia,Mount Uhud,Bayt al-Maqdis in Jerusalem,Madinah,C
+JX112,Junior,Preliminary,Seerah,"When the Quraysh rebuilt the Ka'bah and argued over the Black Stone, who put it in its place?",Abu Sufyan,Abu Talib,Abdul Muttalib,Muhammad (SAW),D
+JX113,Junior,Preliminary,Seerah,Which learned relative of Khadijah (RA) said that Muhammad (SAW) was the awaited prophet?,Abu Talib,An-Najashi,Waraqah ibn Nawfal,Bahira,C
+JX114,Junior,Preliminary,Seerah,Which uncle of the Prophet (SAW) was a fierce enemy of Islam and is named in the Qur'an?,Abbas,Abu Talib,Hamzah,Abu Lahab,D
+JX115,Junior,Preliminary,Seerah,"In which battle was Abu Jahl, a great enemy of Islam, killed?",Badr,Khandaq,Uhud,Hunayn,A
+JX116,Junior,Preliminary,Seerah,What work did the Prophet (SAW) do as a boy in Makkah?,He made swords,He wrote letters,He looked after sheep,He built houses,C
+JX117,Junior,Preliminary,Seerah,To which land did the Prophet (SAW) travel for trade before prophethood?,Abyssinia,Sham (Syria),Egypt,Persia,B
+JX118,Junior,Preliminary,Seerah,Where did people from Yathrib pledge to support the Prophet (SAW) before the Hijrah?,Aqabah,Quba,Hudaybiyyah,Arafah,A
+JX119,Junior,Preliminary,Seerah,Who slept in the Prophet's bed on the night of the Hijrah?,Abu Bakr as-Siddiq,Bilal ibn Rabah,Zayd ibn Harithah,Ali ibn Abi Talib,D
+JX120,Junior,Preliminary,Seerah,Who carried food to the Prophet (SAW) and Abu Bakr (RA) while they hid in the cave?,Fatimah bint Muhammad,Asma bint Abi Bakr,Umm Ayman,Aishah bint Abi Bakr,B
+JX121,Junior,Preliminary,Seerah,For about how long did the Quraysh boycott the Muslims and Banu Hashim in the valley?,Ten years,Three years,One year,Three months,B
+JX122,Junior,Preliminary,Seerah,From whom was the land for the Prophet's Mosque in Madinah bought?,Two orphan boys,A rich merchant,The tribe of Quraysh,A king,A
+JX123,Junior,Preliminary,Seerah,In which year after the Hijrah was the Treaty of Hudaybiyyah made?,6 AH,10 AH,8 AH,2 AH,A
+JX124,Junior,Preliminary,Seerah,How many times did the Prophet (SAW) perform Hajj?,Every year,Twice,Once,Three times,C
+JX125,Junior,Preliminary,Morals and manners,What should a Muslim say before eating?,Bismillah,Astaghfirullah,Alhamdulillah,Subhanallah,A
+JX126,Junior,Preliminary,Morals and manners,What should a Muslim say after eating?,Alhamdulillah,Bismillah,Allahu Akbar,In sha Allah,A
+JX127,Junior,Preliminary,Morals and manners,What do we say when we see something that we admire?,Inna lillah,A'udhu billah,Masha Allah,Astaghfirullah,C
+JX128,Junior,Preliminary,Morals and manners,What do we say when we plan to do something in the future?,Alhamdulillah,In sha Allah,Subhanallah,Masha Allah,B
+JX129,Junior,Preliminary,Morals and manners,"What is the reply to ""Assalamu alaikum""?",Wa alaikumus-salam,Yarhamukallah,Barakallahu fik,Jazakallahu khayran,A
+JX130,Junior,Preliminary,Morals and manners,What do we say to thank someone who has done us a favour?,Yarhamukallah,Astaghfirullah,In sha Allah,Jazakallahu khayran,D
+JX131,Junior,Preliminary,Morals and manners,What do we say when we hear that someone has died?,Bismillahir-Rahmanir-Rahim,Subhanallahi wa bihamdihi,Masha Allah,Inna lillahi wa inna ilayhi raji'un,D
+JX132,Junior,Preliminary,Morals and manners,The Prophet (SAW) advised that an angry person who is standing should do what?,Run away,Go to sleep at once,Sit down,Shout loudly,C
+JX133,Junior,Preliminary,Morals and manners,With which foot should a Muslim enter the mosque?,The left foot,Both feet together,Either foot,The right foot,D
+JX134,Junior,Preliminary,Morals and manners,With which foot should a Muslim leave the mosque?,The right foot,The left foot,Both feet together,Either foot,B
+JX135,Junior,Preliminary,Morals and manners,What should you do before entering another person's house?,Look through the window,Ask permission and give salam,Walk straight in,Call out the owner's nickname,B
+JX136,Junior,Preliminary,Morals and manners,How many times should you ask permission to enter before going away?,Once,Five times,Ten times,Three times,D
+JX137,Junior,Preliminary,Morals and manners,Which hand should a Muslim use to give and take things?,The right hand,Either hand,The left hand,Both hands,A
+JX138,Junior,Preliminary,Morals and manners,What is truthfulness called in Arabic?,Kadhib,Hasad,Sidq,Kibr,C
+JX139,Junior,Preliminary,Morals and manners,What is patience called in Arabic?,Sabr,Sidq,Zulm,Shukr,A
+JX140,Junior,Preliminary,Morals and manners,What is gratitude called in Arabic?,Kibr,Shukr,Sabr,Bukhl,B
+JX141,Junior,Preliminary,Morals and manners,What is good character called in Arabic?,Israf,Namimah,Akhlaq hasanah,Tajassus,C
+JX142,Junior,Preliminary,Morals and manners,What is humility called in Arabic?,Tawadu',Hasad,Kibr,Bukhl,A
+JX143,Junior,Preliminary,Morals and manners,What is arrogance called in Arabic?,Shukr,Kibr,Karam,Tawadu',B
+JX144,Junior,Preliminary,Morals and manners,What is envy called in Arabic?,Adl,Hasad,Sabr,Karam,B
+JX145,Junior,Preliminary,Morals and manners,"According to a well-known teaching, envy eats up good deeds just as what?",Wind moves sand,Rain washes dust,Fire eats up wood,Water puts out fire,C
+JX146,Junior,Preliminary,Morals and manners,Which small word does the Qur'an forbid us to say to our parents?,"""Ameen""","""Na'am""","""Salam""","""Uff""",D
+JX147,Junior,Preliminary,Morals and manners,What should a Muslim do when another Muslim is sick?,Laugh at him,Visit him and pray for him,Keep away until he is well,Tell everyone about his illness,B
+JX148,Junior,Preliminary,Morals and manners,The Prophet (SAW) said that smiling at your brother is what?,Only for children,An act of charity,A sign of weakness,A waste of time,B
+JX149,Junior,Preliminary,Morals and manners,The Prophet (SAW) said: whoever believes in Allah and the Last Day should say what is good or do what?,Walk away angrily,Argue until he wins,Keep silent,Speak louder,C
+JX150,Junior,Preliminary,Morals and manners,The Prophet (SAW) said: whoever believes in Allah and the Last Day should honour whom?,His enemy,His horse,His guest,His servant only,C
+JX151,Junior,Preliminary,Morals and manners,"According to a hadith, cleanliness is what part of faith?",Half,A tenth,A quarter,All,A
+JX152,Junior,Preliminary,Morals and manners,The Prophet (SAW) said the best of you are those who learn the Qur'an and do what?,Decorate it,Hide it,Sell it,Teach it,D
+JX153,Junior,Preliminary,Morals and manners,"According to a hadith, seeking knowledge is what for every Muslim?",A hobby,Only for men,An obligation,Only for the rich,C
+JX154,Junior,Preliminary,Morals and manners,The Prophet (SAW) said a Muslim is the one from whose tongue and hand other people are what?,Safe,Afraid,Far away,Rich,A
+JX155,Junior,Preliminary,Morals and manners,A man asked the Prophet (SAW) for advice. Which short advice did he repeat several times?,Do not sleep,Do not trade,Do not get angry,Do not travel,C
+JX156,Junior,Preliminary,Morals and manners,None of you truly believes until he loves for his brother what he loves for whom?,His ruler,His teacher,His enemy,Himself,D
+JX157,Junior,Preliminary,Morals and manners,What is spying on other people called in Arabic?,Tawadu',Tajassus,Taqwa,Tawbah,B
+JX158,Junior,Preliminary,Morals and manners,Which Surah forbids mocking people and calling them by bad nicknames?,Al-Hujurat,Al-Kawthar,Al-Fil,Al-Fatihah,A
+JX159,Junior,Preliminary,Morals and manners,To what does the Qur'an compare backbiting?,Eating the flesh of your dead brother,Sleeping through prayer,Drinking dirty water,Walking in the dark,A
+JX160,Junior,Preliminary,Morals and manners,What should we do when we hear the adhan?,Cover our ears,Repeat the words after the muadhdhin,Talk louder than it,Carry on playing,B
+JX161,Junior,Preliminary,Morals and manners,What should a Muslim do when he enters his own home?,Shout for food,Greet his family with salam,Knock three times and wait,Enter without a word,B
+JX162,Junior,Preliminary,Morals and manners,"What is wasting food, water and money called in Arabic?",Israf,Infaq,Ihsan,Iman,A
+JX163,Junior,Preliminary,Morals and manners,"According to the Qur'an, wasteful people are the brothers of whom?",The angels,The prophets,The devils,The poor,C
+JX164,Junior,Preliminary,Morals and manners,"In a hadith, a woman was punished because she did what to a cat?",Gave it too much milk,Locked it up without food until it died,Let it sleep in her house,Carried it to the market,B
+JX165,Junior,Preliminary,Morals and manners,"In a hadith, a man was forgiven because he gave water to which thirsty animal?",A dog,A horse,A camel,A bird,A
+JX166,Junior,Preliminary,Morals and manners,The Prophet (SAW) said: he is not one of us who does not respect our elders and show mercy to whom?,Our animals,Our guests,Our rulers,Our young ones,D
+JX167,Junior,Preliminary,Morals and manners,The Prophet (SAW) said: whoever does not thank people has not thanked whom?,His teacher,Allah,His parents,His neighbour,B
+JX168,Junior,Preliminary,Morals and manners,What should a Muslim do when he yawns?,Say Allahu Akbar,Make a loud sound,Cover his mouth,Stretch his arms wide,C
+JX169,Junior,Preliminary,Morals and manners,In how many breaths is it Sunnah to drink water?,Seven,Three,Five,One,B
+JX170,Junior,Preliminary,Morals and manners,What is the better way to drink water according to the Sunnah?,Sitting down,While walking,Standing up,Lying down,A
+JX171,Junior,Preliminary,Morals and manners,What is oppression or injustice called in Arabic?,Sabr,Zulm,Adl,Karam,B
+JX172,Junior,Preliminary,Morals and manners,What is justice called in Arabic?,Adl,Zulm,Israf,Hasad,A
+JX173,Junior,Preliminary,Morals and manners,What is generosity called in Arabic?,Kadhib,Bukhl,Karam,Kibr,C
+JX174,Junior,Preliminary,Morals and manners,What is miserliness called in Arabic?,Bukhl,Shukr,Sidq,Karam,A
+JX175,Junior,Preliminary,Morals and manners,What is carrying tales between people to cause trouble called?,Shura,Naseehah,Namimah,Sadaqah,C
+JX176,Junior,Preliminary,Morals and manners,What is turning back to Allah in repentance called?,Takabbur,Tabdhir,Tawbah,Tajassus,C
+JX177,Junior,Preliminary,Morals and manners,What is being mindful of Allah and avoiding what He forbids called?,Tarawih,Tayammum,Taqwa,Tawaf,C
+JX178,Junior,Preliminary,Morals and manners,What is keeping good relations with your relatives called?,Silat ar-rahim,Salat al-janazah,Sadaqah jariyah,Sujud as-sahw,A
+JX179,Junior,Preliminary,Morals and manners,"""My Lord, have mercy on them as they raised me when I was small"" is a dua for whom?",Our teachers,Our neighbours,Our parents,Our leaders,C
+JX180,Junior,Preliminary,Morals and manners,"When a man asked who deserves his good company after his mother, whom did the Prophet (SAW) name?",His friend,His father,His brother,His uncle,B
+JX181,Junior,Preliminary,Morals and manners,"According to the Sunnah, a person who is riding should greet whom first?",Only his relatives,The person who is walking,Nobody,Only the ruler,B
+JX182,Junior,Preliminary,Morals and manners,The Prophet (SAW) said the best of you is the one who is best to whom?,His family,His ruler,His animals,His customers,A
+JX183,Junior,Preliminary,Morals and manners,The Prophet (SAW) said: give gifts to one another and you will do what?,Become poor,Envy one another,Love one another,Forget one another,C
+JX184,Junior,Preliminary,Morals and manners,"When three people are together, what should two of them not do?",Greet each other,Eat from one plate,Pray side by side,Whisper to each other and leave out the third,D
+JX185,Junior,Preliminary,Morals and manners,For how many days at most may a Muslim refuse to speak to his brother?,Thirty days,One day,Three days,Seven days,C
+JX186,Junior,Preliminary,Morals and manners,What does a Muslim say when leaving the toilet?,Labbayk,Ghufranak,Ameen,Bismillah,B
+JX187,Junior,Preliminary,Fiqh,How many compulsory prayers does a Muslim pray every day?,Seven,Three,Five,Four,C
+JX188,Junior,Preliminary,Fiqh,How many rak'ahs is the Fajr prayer?,One,Four,Two,Three,C
+JX189,Junior,Preliminary,Fiqh,How many rak'ahs is the Maghrib prayer?,Five,Three,Two,Four,B
+JX190,Junior,Preliminary,Fiqh,How many rak'ahs is the Isha prayer?,Five,Four,Three,Two,B
+JX191,Junior,Preliminary,Fiqh,What is the call to prayer called?,Adhan,Khutbah,Talbiyah,Tasbih,A
+JX192,Junior,Preliminary,Fiqh,What is the direction Muslims face in prayer called?,Qiblah,Miqat,Mihrab,Minbar,A
+JX193,Junior,Preliminary,Fiqh,What is the meal with which a fasting person breaks the fast called?,Iftar,Walimah,Suhur,Aqiqah,A
+JX194,Junior,Preliminary,Fiqh,What is the special night prayer in Ramadan called?,Janazah,Tarawih,Duha,Istisqa,B
+JX195,Junior,Preliminary,Fiqh,From when until when does a Muslim fast each day in Ramadan?,From sunrise until midday,From midday until night,From dawn until sunset,From sunset until dawn,C
+JX196,Junior,Preliminary,Fiqh,The Jumu'ah prayer takes the place of which prayer on Friday?,Dhuhr,Asr,Fajr,Maghrib,A
+JX197,Junior,Preliminary,Fiqh,What are the two plain white cloths worn by a man on Hajj called?,Jilbab,Kafan,Ihram,Imamah,C
+JX198,Junior,Preliminary,Hadith,What is a hadith?,"A report of what the Prophet (SAW) said, did or approved",A verse of the Qur'an,A poem of the Arabs,A story about the kings of old,A
+JX199,Junior,Preliminary,Hadith,Who compiled the book Sahih Muslim?,Imam Malik ibn Anas,Imam Abu Dawud,Imam Muslim ibn al-Hajjaj,Imam at-Tirmidhi,C
+JX200,Junior,Preliminary,Hadith,The Prophet (SAW) said the best of people are those who are most what?,Famous among people,Feared by other people,Beneficial to other people,Wealthy among people,C
+JX201,Junior,Preliminary,Hadith,What reward is there for a person who guides someone to a good deed?,No reward at all,A reward like that of the one who does it,Half of the reward,Only praise from people,B
+JX202,Junior,Preliminary,Hadith,The Prophet (SAW) said Allah does not look at your bodies and wealth. What does He look at?,Your hearts and your deeds,Your names and tribes,Your houses and farms,Your clothes and shoes,A
+JX203,Junior,Preliminary,Hadith,"In the hadith ""The upper hand is better than the lower hand"", what is the upper hand?",The hand that fights,The hand that gives,The hand that takes,The hand that writes,B
+JX204,Junior,Preliminary,Hadith,The Prophet (SAW) said: make things easy for people and do not make them what?,Cheap,Quiet,Quick,Difficult,D
+JX205,Junior,Preliminary,Hadith,"Whoever follows a path to seek knowledge, Allah makes easy for him a path to where?",Paradise,Makkah,Leadership,Wealth,A
+JX206,Junior,Preliminary,Hadith,"According to a hadith, every good deed is counted as what?",Fasting,Jihad,Hajj,Charity,D
+JX207,Junior,Preliminary,Hadith,Which deeds did the Prophet (SAW) say are most loved by Allah?,Those seen by many people,Those that cost the most money,Those done only once in a lifetime,"Those done regularly, even if they are small",D
+JX208,Junior,Preliminary,Hadith,"In the hadith ""Take advantage of five before five"", what comes before old age?",Your sleep,Your youth,Your journey,Your wealth,B
+JX209,Junior,Preliminary,Tawheed,What is the opposite of Tawheed?,Shirk,Zuhd,Fiqh,Sabr,A
+JX210,Junior,Preliminary,Tawheed,"What is the meaning of the name ""Ar-Rahman""?",The Most Gracious,The Most Wise,The Most High,The Most Strong,A
+JX211,Junior,Preliminary,Tawheed,"What is the meaning of the name ""As-Sami'""?",The All-Hearing,The All-Seeing,The All-Powerful,The All-Knowing,A
+JX212,Junior,Preliminary,Tawheed,"What is the meaning of the name ""Al-Alim""?",The Most Great,The Most Kind,The All-Knowing,The All-Hearing,C
+JX213,Junior,Preliminary,Tawheed,"What is the meaning of the name ""Al-Malik""?",The Provider,The Forgiver,The King,The Creator,C
+JX214,Junior,Preliminary,Tawheed,"What is the meaning of the name ""As-Salam""?",The Judge,The Most Strong,The Giver of Life,The Source of Peace,D
+JX215,Junior,Preliminary,Tawheed,"What is the meaning of the name ""Al-Wadud""?",The All-Seeing,The Avenger,The Most Loving,The Most Great,C
+JX216,Junior,Preliminary,Tawheed,Which angel is in charge of rain and provision?,Ridwan,Israfil,Mika'il,Malik,C
+JX217,Junior,Preliminary,Tawheed,Which angel takes the souls of people at death?,Raqib,Ridwan,Malak al-Mawt (the Angel of Death),Jibril,C
+JX218,Junior,Preliminary,Tawheed,Which two angels question a person in the grave?,Jibril and Mika'il,Munkar and Nakir,Harut and Marut,Raqib and Atid,B
+JX219,Junior,Preliminary,Tawheed,What is the bridge over Hell that people will cross on the Day of Judgement called?,As-Sirat,Al-Mizan,Al-Hawd,Al-Barzakh,A
+JX220,Junior,Preliminary,Tawheed,Which angel is the keeper of Paradise?,Israfil,Munkar,Malik,Ridwan,D
+JX221,Junior,Preliminary,Tawheed,What is Paradise called in Arabic?,Jahannam,Jannah,Barzakh,Dunya,B
 JF1,Junior,Final,Tawheed,What is the difference between Tawheed ar-Rububiyyah and Tawheed al-Uluhiyyah?,"Tawheed ar-Rububiyyah means believing Allah alone is the Creator and Controller, while Tawheed al-Uluhiyyah means worshipping Allah alone.","Tawheed ar-Rububiyyah means following the Prophet, while Tawheed al-Uluhiyyah means giving charity.",Both refer to fasting and prayer.,Both refer to belief in angels.,A
 JF2,Junior,Final,Tawheed,Why is Tawheed considered the foundation of Islam?,It focuses only on fasting.,It teaches only Islamic history.,It teaches Muslims how to trade.,It establishes the worship of Allah alone and is the central message of all prophets.,D
 JF3,Junior,Final,Tawheed,What is the difference between major Shirk and minor Shirk?,Both are forms of voluntary charity.,Minor Shirk is more serious than major Shirk.,"Major Shirk is recommended, while minor Shirk is obligatory.","Major Shirk contradicts Tawheed and takes a person outside Islam, while minor Shirk includes acts such as showing off in worship.",D
@@ -391,6 +612,228 @@ SP140,Senior,Preliminary,Tawheed,"Which two names follow ""Allah, there is no go
 SP141,Senior,Preliminary,Tawheed,Which of these is NOT part of Tawheed ar-Rububiyyah?,Allah is the Creator,Allah is the Sustainer,Allah alone controls the universe,Allah alone deserves to be prayed to,D
 SP142,Senior,Preliminary,Tawheed,Which of these is a name of the Day of Judgement in the Qur'an?,Yawm al-Jumu'ah,Yawm ad-Din,Yawm Arafah,Yawm al-Fitr,B
 SP143,Senior,Preliminary,Tawheed,Which of these is NOT a book named in the Qur'an?,Tawrah,Zabur,Injil,The Vedas,D
+SX1,Senior,Preliminary,Qur'an,About how many Surahs of the Qur'an are classed as Makki?,86,28,57,100,A
+SX2,Senior,Preliminary,Qur'an,"How many verses does Surah Al-Baqarah, the longest Surah, contain?",176,286,300,200,B
+SX3,Senior,Preliminary,Qur'an,Which Surah contains two verses of prostration?,Maryam,An-Najm,Al-Kahf,Al-Hajj,D
+SX4,Senior,Preliminary,Qur'an,Which Surah is also known as Surah Bani Isra'il?,Ta-Ha,Al-A'raf,Yunus,Al-Isra,D
+SX5,Senior,Preliminary,Qur'an,Which is widely held to be the last complete Surah to be revealed?,Al-Ikhlas,An-Nasr,Al-Alaq,Al-Kawthar,B
+SX6,Senior,Preliminary,Qur'an,"In which Surah is the verse ""Today I have perfected your religion for you""?",Al-An'am,Al-Ma'idah,Aal Imran,Al-Baqarah,B
+SX7,Senior,Preliminary,Qur'an,Which Surah was revealed mainly about the Battle of Badr?,Muhammad,Al-Hashr,Al-Ahzab,Al-Anfal,D
+SX8,Senior,Preliminary,Qur'an,Which Surah deals at length with the Battle of Uhud?,At-Tawbah,Al-Fath,Aal Imran,Al-Anfal,C
+SX9,Senior,Preliminary,Qur'an,Which Surah describes the Battle of the Trench?,Al-Ahzab,As-Saff,Al-Hashr,Al-Anfal,A
+SX10,Senior,Preliminary,Qur'an,Which Surah was revealed about the expulsion of Banu Nadir from Madinah?,Al-Hadid,Al-Hashr,At-Tahrim,Al-Mumtahanah,B
+SX11,Senior,Preliminary,Qur'an,Which Surah deals with the Tabuk expedition and exposes the hypocrites?,At-Tawbah,Al-Munafiqun,Al-Fath,Al-Anfal,A
+SX12,Senior,Preliminary,Qur'an,"Which Surah opens by calling the Treaty of Hudaybiyyah ""a clear victory""?",Al-Anfal,Al-Fath,An-Nasr,Al-Hujurat,B
+SX13,Senior,Preliminary,Qur'an,"What does ""As-Sab' al-Mathani"" (the seven oft-repeated verses) refer to?",Surah Al-Fatihah,The last seven Surahs,The seven heavens,The seven long Surahs,A
+SX14,Senior,Preliminary,Qur'an,"What are the separate letters at the start of some Surahs, such as ""Alif Lam Mim"", called?",Al-Huruf al-Qamariyyah,Al-Ayat al-Muhkamat,Al-Huruf al-Muqatta'at,Al-Qira'at as-Sab',C
+SX15,Senior,Preliminary,Qur'an,"Which Surah begins ""Alif Lam Mim. Dhalikal-kitabu la rayba fih""?",As-Sajdah,Luqman,Al-Baqarah,Aal Imran,C
+SX16,Senior,Preliminary,Qur'an,"What is the meaning of ""Kun fa yakun""?","""Read"", and he read","""Be"", and it is","""Speak"", and it is heard","""Go"", and they went",B
+SX17,Senior,Preliminary,Qur'an,Who is the only woman mentioned by her name in the Qur'an?,Asiyah,Hawwa,Khadijah,Maryam,D
+SX18,Senior,Preliminary,Qur'an,Who is the only Companion mentioned by his name in the Qur'an?,Bilal,Abu Bakr,Zayd,Ali,C
+SX19,Senior,Preliminary,Qur'an,"In which Surah is the Prophet (SAW) referred to by the name ""Ahmad""?",Muhammad,Al-Ahzab,Al-Fath,As-Saff,D
+SX20,Senior,Preliminary,Qur'an,"How many times does the name ""Muhammad"" appear in the Qur'an?",Four,Twenty-five,One,Seven,A
+SX21,Senior,Preliminary,Qur'an,"Which Surah's name means ""The Spider""?",An-Nahl,An-Naml,Al-Ankabut,Al-Fil,C
+SX22,Senior,Preliminary,Qur'an,"Which Surah's name means ""The Cattle""?",Al-An'am,Al-Adiyat,Al-Baqarah,Al-Fil,A
+SX23,Senior,Preliminary,Qur'an,"Which Surah's name means ""The Heights""?",Al-A'la,At-Tur,Al-A'raf,Al-Ma'arij,C
+SX24,Senior,Preliminary,Qur'an,"Which Surah's name means ""The Thunder""?",Az-Zalzalah,Ar-Ra'd,Adh-Dhariyat,Al-Buruj,B
+SX25,Senior,Preliminary,Qur'an,"Which Surah's name means ""The Poets""?",Ash-Shu'ara,Luqman,Al-Qalam,Al-Qasas,A
+SX26,Senior,Preliminary,Qur'an,"Which Surah's name means ""The Smoke""?",Al-Mursalat,Al-Ghashiyah,Al-Waqi'ah,Ad-Dukhan,D
+SX27,Senior,Preliminary,Qur'an,"Which Surah's name means ""The Star""?",At-Tariq,An-Najm,Ash-Shams,Al-Buruj,B
+SX28,Senior,Preliminary,Qur'an,Which Surah foretold that a defeated empire would be victorious again within a few years?,Ar-Rum,Saba,Al-Fil,Al-Fath,A
+SX29,Senior,Preliminary,Qur'an,"Which story does Allah call ""the best of stories"" (ahsan al-qasas)?",The story of the People of the Cave,The story of Nuh (AS),The story of Musa (AS),The story of Yusuf (AS),D
+SX30,Senior,Preliminary,Qur'an,How were the people of Prophet Lut (AS) destroyed?,They were drowned in a flood,A violent wind blew for seven nights,The earth swallowed their wealth only,Their towns were overturned and stones rained on them,D
+SX31,Senior,Preliminary,Qur'an,Against whom did Dhul-Qarnayn build a barrier?,The Companions of the Elephant,The people of 'Ad,The army of Fir'awn,Ya'juj and Ma'juj,D
+SX32,Senior,Preliminary,Qur'an,By what name is the servant of Allah whom Musa (AS) accompanied in Surah Al-Kahf commonly known?,Uzayr,Dhul-Kifl,Luqman,Al-Khidr,D
+SX33,Senior,Preliminary,Qur'an,For how many years does the Qur'an say the People of the Cave remained in their cave?,100,309,40,"1,000",B
+SX34,Senior,Preliminary,Qur'an,What was the mother of Musa (AS) inspired to do with her baby?,Send him to Madyan with a caravan,Place him in a chest and put it in the river,Leave him at the gate of the palace,Hide him in a cave in the mountains,B
+SX35,Senior,Preliminary,Qur'an,"Qarun, whom the earth swallowed with his wealth, was from the people of which prophet?",Salih (AS),Nuh (AS),Isa (AS),Musa (AS),D
+SX36,Senior,Preliminary,Qur'an,"In the Qur'an, Haman is mentioned as a chief minister of whom?",Jalut,Namrud,Abraha,Fir'awn,D
+SX37,Senior,Preliminary,Qur'an,What name does the Qur'an give for the father of Ibrahim (AS)?,Imran,Tarih,Lamak,Azar,D
+SX38,Senior,Preliminary,Qur'an,Which prophet was the son of Zakariyya (AS)?,Al-Yasa' (AS),Isa (AS),Ilyas (AS),Yahya (AS),D
+SX39,Senior,Preliminary,Qur'an,"About which prophet does the Qur'an say ""We raised him to a high station""?",Idris (AS),Isma'il (AS),Dhul-Kifl (AS),Harun (AS),A
+SX40,Senior,Preliminary,Qur'an,Who was the guardian of Maryam in the sanctuary?,Zakariyya (AS),Yahya (AS),Harun (AS),Imran,A
+SX41,Senior,Preliminary,Qur'an,What is the title of the famous tafsir written by Ibn Kathir?,Al-Kashshaf,Tafsir al-Qur'an al-Azim,Ma'alim at-Tanzil,Jami' al-Bayan,B
+SX42,Senior,Preliminary,Qur'an,"Which Companion is known as ""Tarjuman al-Qur'an"" (the interpreter of the Qur'an)?",Abu Musa al-Ash'ari,Abdullah ibn Abbas,Abdullah ibn Mas'ud,Ubayy ibn Ka'b,B
+SX43,Senior,Preliminary,Qur'an,"Who wrote the early tafsir ""Jami' al-Bayan""?",Al-Qurtubi,Ibn Kathir,At-Tabari,As-Suyuti,C
+SX44,Senior,Preliminary,Qur'an,"In tajweed, what does ""idgham"" mean?",Stretching a vowel sound,Stopping at the end of a verse,Merging one letter into the next,Bouncing a letter,C
+SX45,Senior,Preliminary,Qur'an,"In tajweed, what does ""ikhfa"" mean?","Pronouncing a letter in a hidden way, between clear and merged",Reading every letter clearly,Dropping a letter completely,Doubling a letter,A
+SX46,Senior,Preliminary,Qur'an,Which letters are the letters of qalqalah?,"Ya, ra, mim, lam, waw and nun","Qaf, ta, ba, jim and dal","Hamzah, ha, 'ayn, ha, ghayn and kha","Alif, waw and ya",B
+SX47,Senior,Preliminary,Qur'an,"In tajweed, what does ""madd"" mean?",Merging two letters,Stopping the breath,Lengthening the sound of a letter,Making a nasal sound,C
+SX48,Senior,Preliminary,Qur'an,Into how many hizb is the Qur'an divided?,7,30,114,60,D
+SX49,Senior,Preliminary,Qur'an,What is the Arabic term for divine revelation?,Kashf,Wahy,Ru'ya,Ilham,B
+SX50,Senior,Preliminary,Qur'an,For about how many years was the Qur'an revealed in Makkah before the Hijrah?,13,5,10,23,A
+SX51,Senior,Preliminary,Qur'an,"What does ""I'jaz al-Qur'an"" refer to?",The rules of stopping in recitation,The order in which the Surahs were revealed,The division of the Qur'an into parts,"The inimitable, miraculous nature of the Qur'an",D
+SX52,Senior,Preliminary,Qur'an,Which Surah opens with an oath by the fig and the olive?,Al-Asr,Al-Balad,Ad-Duha,At-Tin,D
+SX53,Senior,Preliminary,Qur'an,Which Surah was revealed about the blind Companion Abdullah ibn Umm Maktum?,Al-Layl,Abasa,Ad-Duha,Al-A'ma,B
+SX54,Senior,Preliminary,Qur'an,Surah Al-Kawthar was revealed in answer to enemies who said what about the Prophet (SAW)?,"That he was cut off, with no son to continue his name",That he wanted to be king,That he had been taught by a foreigner,That he was a poet,A
+SX55,Senior,Preliminary,Qur'an,In which Surah are most of the fixed shares of inheritance set out?,Al-Ma'idah,Al-Baqarah,At-Talaq,An-Nisa,D
+SX56,Senior,Preliminary,Qur'an,What was the first advice of Luqman to his son?,Establish the prayer,Lower your voice,Do not associate anything with Allah,Be dutiful to your parents,C
+SX57,Senior,Preliminary,Qur'an,What is the pause in revelation after the first verses called?,Asbab an-nuzul,Naskh,Fatrat al-wahy,Laylat al-Qadr,C
+SX58,Senior,Preliminary,Seerah,In about which year of the Common Era was the Prophet (SAW) born?,570 CE,632 CE,622 CE,610 CE,A
+SX59,Senior,Preliminary,Seerah,How old was the Prophet (SAW) when his mother died?,Twelve,Two,Six,Eight,C
+SX60,Senior,Preliminary,Seerah,How old was the Prophet (SAW) when his grandfather Abdul Muttalib died?,Twenty,Twelve,Eight,Six,C
+SX61,Senior,Preliminary,Seerah,Which alliance to defend the oppressed did the Prophet (SAW) witness as a young man in Makkah?,Sahifat al-Madinah,Hilf al-Ahzab,Bay'at ar-Ridwan,Hilf al-Fudul,D
+SX62,Senior,Preliminary,Seerah,Which monk is reported to have recognised signs of prophethood in the young Muhammad (SAW) on a journey to Sham?,Bahira,Waraqah,Salman,Addas,A
+SX63,Senior,Preliminary,Seerah,Who was the servant of Khadijah (RA) who travelled with the Prophet (SAW) on her trade caravan?,Barakah,Zayd ibn Harithah,Abu Rafi',Maysarah,D
+SX64,Senior,Preliminary,Seerah,How old was the Prophet (SAW) when the Quraysh rebuilt the Ka'bah?,40,45,25,35,D
+SX65,Senior,Preliminary,Seerah,Who is regarded as the first martyr in Islam?,Khabbab ibn al-Aratt,Sumayyah bint Khayyat,Mus'ab ibn Umayr,Hamzah ibn Abdul Muttalib,B
+SX66,Senior,Preliminary,Seerah,In whose house did the Prophet (SAW) secretly teach the early Muslims in Makkah?,Abu Bakr as-Siddiq,Uthman ibn Affan,Al-Arqam ibn Abi al-Arqam,Abu Talib,C
+SX67,Senior,Preliminary,Seerah,For about how many years was the call to Islam made in secret?,One,Three,Ten,Five,B
+SX68,Senior,Preliminary,Seerah,On which hill did the Prophet (SAW) stand to call the Quraysh openly to Islam?,Arafah,As-Safa,Uhud,Thawr,B
+SX69,Senior,Preliminary,Seerah,Who spoke for the Muslims before the Najashi in Abyssinia?,Zubayr ibn al-Awwam,Ja'far ibn Abi Talib,Abdur-Rahman ibn Awf,Uthman ibn Affan,B
+SX70,Senior,Preliminary,Seerah,What is reported to have happened to the document of the boycott hung in the Ka'bah?,Rain washed it away,It was stolen at night,"Termites ate it, except the name of Allah",Abu Talib burnt it,C
+SX71,Senior,Preliminary,Seerah,"At Ta'if, which Christian servant brought grapes to the Prophet (SAW) and honoured him?",Addas,Suhayb,Maysarah,Bahira,A
+SX72,Senior,Preliminary,Seerah,How many men from Yathrib took the first pledge of Aqabah?,Six,Forty,Twelve,Seventy-three,C
+SX73,Senior,Preliminary,Seerah,Where did the leaders of Quraysh meet to plot the killing of the Prophet (SAW)?,Suq Ukaz,Dar al-Arqam,Shi'b Abi Talib,Dar an-Nadwah,D
+SX74,Senior,Preliminary,Seerah,Who was the guide hired for the journey of the Hijrah?,Amir ibn Fuhayrah,Abdullah ibn Urayqit,Suraqah ibn Malik,Abdullah ibn Abi Bakr,B
+SX75,Senior,Preliminary,Seerah,Which horseman chased the Prophet (SAW) during the Hijrah until his horse sank in the sand?,Ikrimah ibn Abi Jahl,Suraqah ibn Malik,Safwan ibn Umayyah,Khalid ibn al-Walid,B
+SX76,Senior,Preliminary,Seerah,For how many nights did the Prophet (SAW) and Abu Bakr (RA) stay in the cave of Thawr?,Ten,Seven,Three,One,C
+SX77,Senior,Preliminary,Seerah,What is the bond of brotherhood that the Prophet (SAW) made between the Muhajirun and the Ansar called?,Al-Mu'akhah,Al-Hilf,Ash-Shura,Al-Bay'ah,A
+SX78,Senior,Preliminary,Seerah,Which Companion saw the words of the adhan in a dream?,Abdullah ibn Umm Maktum,Abdullah ibn Zayd,Bilal ibn Rabah,Abu Mahdhurah,B
+SX79,Senior,Preliminary,Seerah,In which year after the Hijrah was fasting in Ramadan made compulsory?,1 AH,5 AH,2 AH,8 AH,C
+SX80,Senior,Preliminary,Seerah,After about how many months in Madinah was the qiblah changed to the Ka'bah?,2 to 3 months,5 years,16 to 17 months,6 months,C
+SX81,Senior,Preliminary,Seerah,About how many fighters did the Quraysh bring to Badr?,"3,000","1,000","10,000",313,B
+SX82,Senior,Preliminary,Seerah,In which year after the Hijrah did the Battle of Uhud take place?,7 AH,2 AH,3 AH,5 AH,C
+SX83,Senior,Preliminary,Seerah,Who was the leader of the archers on the hill at Uhud?,Sa'd ibn Abi Waqqas,Abu Dujanah,Talhah ibn Ubaydullah,Abdullah ibn Jubayr,D
+SX84,Senior,Preliminary,Seerah,How many archers were posted on the hill at Uhud?,One hundred,Ten,Fifty,Three hundred,C
+SX85,Senior,Preliminary,Seerah,Who led the Quraysh cavalry round the hill at Uhud?,Khalid ibn al-Walid,Abu Sufyan ibn Harb,Amr ibn al-As,Ikrimah ibn Abi Jahl,A
+SX86,Senior,Preliminary,Seerah,In which year after the Hijrah did the Battle of the Trench take place?,3 AH,9 AH,5 AH,7 AH,C
+SX87,Senior,Preliminary,Seerah,Which tribe in Madinah broke its treaty with the Muslims during the Battle of the Trench?,Banu Qaynuqa,Banu Mustaliq,Banu Qurayzah,Banu Nadir,C
+SX88,Senior,Preliminary,Seerah,What is the pledge made under the tree at Hudaybiyyah called?,Bay'at an-Nisa,Bay'at al-Aqabah,Bay'at ar-Ridwan,Bay'at as-Saqifah,C
+SX89,Senior,Preliminary,Seerah,Who negotiated the Treaty of Hudaybiyyah on behalf of Quraysh?,Urwah ibn Mas'ud,Suhayl ibn Amr,Budayl ibn Warqa,Abu Sufyan ibn Harb,B
+SX90,Senior,Preliminary,Seerah,In which year after the Hijrah was Khaybar conquered?,9 AH,11 AH,4 AH,7 AH,D
+SX91,Senior,Preliminary,Seerah,To whom did the Prophet (SAW) give the banner at Khaybar?,Umar ibn al-Khattab,Ali ibn Abi Talib,Zubayr ibn al-Awwam,Abu Ubaydah ibn al-Jarrah,B
+SX92,Senior,Preliminary,Seerah,Who was the first of the three commanders appointed for the Battle of Mu'tah?,Zayd ibn Harithah,Usamah ibn Zayd,Abdullah ibn Rawahah,Ja'far ibn Abi Talib,A
+SX93,Senior,Preliminary,Seerah,"Which Companion carried the Prophet's letter to Heraclius, the Byzantine emperor?",Dihyah al-Kalbi,Amr ibn Umayyah,Hatib ibn Abi Balta'ah,Abdullah ibn Hudhafah,A
+SX94,Senior,Preliminary,Seerah,Which ruler of Egypt replied politely to the Prophet's letter and sent gifts?,An-Najashi,Kisra,Heraclius,Al-Muqawqis,D
+SX95,Senior,Preliminary,Seerah,Which ruler tore up the letter of the Prophet (SAW)?,Heraclius of Byzantium,The Najashi of Abyssinia,Al-Muqawqis of Egypt,Kisra of Persia,D
+SX96,Senior,Preliminary,Seerah,In which year after the Hijrah did the expedition to Tabuk take place?,9 AH,8 AH,11 AH,6 AH,A
+SX97,Senior,Preliminary,Seerah,What was the army of Tabuk called because of the heat and shortage of supplies?,Jaysh Usamah (the army of Usamah),Jaysh al-Ahzab (the army of the allies),Jaysh al-Fath (the army of victory),Jaysh al-Usrah (the army of hardship),D
+SX98,Senior,Preliminary,Seerah,Which Companion gave the most wealth to equip the army of Tabuk?,Abu Bakr as-Siddiq,Uthman ibn Affan,Talhah ibn Ubaydullah,Abdur-Rahman ibn Awf,B
+SX99,Senior,Preliminary,Seerah,By what name is the ninth year after the Hijrah known?,The Year of Sorrow,The Year of Delegations,The Year of the Elephant,The Year of Ashes,B
+SX100,Senior,Preliminary,Seerah,"Who led the Muslims on Hajj in 9 AH, the year before the Farewell Pilgrimage?",Umar ibn al-Khattab,Ali ibn Abi Talib,Attab ibn Asid,Abu Bakr as-Siddiq,D
+SX101,Senior,Preliminary,Seerah,Whom did the Prophet (SAW) appoint to lead the last army he prepared before his death?,Amr ibn al-As,Khalid ibn al-Walid,Usamah ibn Zayd,Zayd ibn Harithah,C
+SX102,Senior,Preliminary,Seerah,In which year after the Hijrah did the Prophet (SAW) die?,11 AH,13 AH,10 AH,12 AH,A
+SX103,Senior,Preliminary,Seerah,For about how long was Abu Bakr (RA) caliph?,About two years,About twelve years,About six months,About ten years,A
+SX104,Senior,Preliminary,Seerah,What are the wars fought under Abu Bakr (RA) against those who left Islam or refused zakat called?,The Riddah wars,The Futuhat,The Fijar wars,The wars of Siffin,A
+SX105,Senior,Preliminary,Seerah,Which false prophet was killed at the Battle of Yamamah?,Al-Aswad al-Ansi,Sajah,Musaylimah,Tulayhah al-Asadi,C
+SX106,Senior,Preliminary,Seerah,Which battle under Umar (RA) opened the way to the conquest of Persia?,Yarmuk,Ajnadayn,Mu'tah,Al-Qadisiyyah,D
+SX107,Senior,Preliminary,Seerah,Who commanded the Muslim army at Al-Qadisiyyah?,Sa'd ibn Abi Waqqas,Khalid ibn al-Walid,Amr ibn al-As,Abu Ubaydah ibn al-Jarrah,A
+SX108,Senior,Preliminary,Seerah,Which battle decided the struggle for Sham against the Byzantines?,Yarmuk,Hunayn,Nahawand,Al-Qadisiyyah,A
+SX109,Senior,Preliminary,Seerah,Which caliph travelled to Jerusalem to receive the city when it surrendered?,Mu'awiyah ibn Abi Sufyan,Uthman ibn Affan,Umar ibn al-Khattab,Abu Bakr as-Siddiq,C
+SX110,Senior,Preliminary,Seerah,Who assassinated Umar ibn al-Khattab (RA)?,Wahshi,Ibn Muljam,Abu Lu'lu'ah,Ibn Saba,C
+SX111,Senior,Preliminary,Seerah,Which Companion led the conquest of Egypt?,Khalid ibn al-Walid,Sa'd ibn Abi Waqqas,Amr ibn al-As,Uqbah ibn Nafi',C
+SX112,Senior,Preliminary,Seerah,For about how long was Uthman (RA) caliph?,About twelve years,About two years,About five years,About twenty years,A
+SX113,Senior,Preliminary,Seerah,To which city did Ali (RA) move the capital of the caliphate?,Fustat,Kufah,Damascus,Basrah,B
+SX114,Senior,Preliminary,Seerah,At which battle did the armies of Ali (RA) and Mu'awiyah (RA) meet?,Siffin,Hunayn,Yarmuk,Nahrawan,A
+SX115,Senior,Preliminary,Seerah,"Which Mother of the Believers was known as ""Umm al-Masakin"" (mother of the poor)?",Sawdah bint Zam'ah,Maymunah bint al-Harith,Juwayriyah bint al-Harith,Zaynab bint Khuzaymah,D
+SX116,Senior,Preliminary,Seerah,What was engraved on the seal ring of the Prophet (SAW)?,Bismillah,La ilaha illallah,Muhammad Rasul Allah,Allahu Akbar,C
+SX117,Senior,Preliminary,Seerah,Who killed Hamzah (RA) at Uhud?,Wahshi ibn Harb,Ubayy ibn Khalaf,Ibn Qami'ah,Abu Sufyan ibn Harb,A
+SX118,Senior,Preliminary,Seerah,Which Companion was known as the poet of the Prophet (SAW)?,Ka'b ibn Malik,Hassan ibn Thabit,Labid ibn Rabi'ah,Abdullah ibn Rawahah,B
+SX119,Senior,Preliminary,Seerah,"Which Companion, martyred at Uhud, is known as ""Ghasil al-Mala'ikah"" (the one washed by the angels)?",Mus'ab ibn Umayr,Hanzalah ibn Abi Amir,Abdullah ibn Jahsh,Anas ibn an-Nadr,B
+SX120,Senior,Preliminary,Morals and manners,"What does ""zuhd"" mean?",Not being attached to the luxuries of this world,Staying awake all night,Speaking very little,Refusing to work for a living,A
+SX121,Senior,Preliminary,Morals and manners,"What does ""wara'"" mean?",Fasting every day,Giving all one's wealth away,Carefully avoiding what is doubtful,Living alone,C
+SX122,Senior,Preliminary,Morals and manners,"What does ""hilm"" mean?",Forbearance and self-control when provoked,Courage in battle,Deep knowledge of law,Skill in speaking,A
+SX123,Senior,Preliminary,Morals and manners,"What does ""iffah"" mean?",Strength of memory,Speed in doing good,Chastity and restraint from what is unlawful,Generosity to guests,C
+SX124,Senior,Preliminary,Morals and manners,"What does ""qana'ah"" mean?",Contentment with what Allah has given,Saving wealth for the future,Asking people for help,Competing for rank,A
+SX125,Senior,Preliminary,Morals and manners,"What does ""ithar"" mean?",Preferring others over oneself,Returning a greeting,Keeping a secret,Taking one's full right,A
+SX126,Senior,Preliminary,Morals and manners,"What does ""'ujb"" mean?",Being shy of people,Being pleased with and admiring oneself,Being slow to anger,Being quick to forgive,B
+SX127,Senior,Preliminary,Morals and manners,"What is ""ghibtah"", which is permitted, as against hasad?",Wishing that another person lose his blessing,Praising someone to his face,Hiding one's own blessings,Wishing for a blessing like another's without wishing that he lose it,D
+SX128,Senior,Preliminary,Morals and manners,"What does ""su' az-zann"" mean?",Thinking ill of others without proof,Asking too many questions,Keeping a promise,Thinking well of others,A
+SX129,Senior,Preliminary,Morals and manners,"What does ""husn az-zann"" mean?",Dressing well for prayer,Speaking well in public,Thinking well of others,Trading honestly,C
+SX130,Senior,Preliminary,Morals and manners,"What does ""birr al-walidayn"" mean?",Honouring one's teachers,Being dutiful and kind to one's parents,Keeping one's oaths,Giving charity to orphans,B
+SX131,Senior,Preliminary,Morals and manners,"According to a hadith, what is the end of the one who cuts off the ties of kinship?",His wealth is doubled,His prayer is shortened,He is excused if he is poor,He will not enter Paradise,D
+SX132,Senior,Preliminary,Morals and manners,In which of these cases did the Prophet (SAW) say a person is not counted a liar?,When he praises himself,When he reconciles between people and says good things,When he gives evidence in court,When he sells goods in the market,B
+SX133,Senior,Preliminary,Morals and manners,"The Prophet (SAW) said ""Whoever cheats is not one of us"" when he found what in the market?",Wet grain hidden under dry grain,Short weights on a scale,Meat sold without slaughter,Wine sold in secret,A
+SX134,Senior,Preliminary,Morals and manners,"What does ""israf"" mean?",Hiding wealth from the poor,Delaying the payment of a debt,Giving less than what is due,Extravagance and going beyond the limit in spending,D
+SX135,Senior,Preliminary,Morals and manners,Scholars mention three kinds of patience. Which of these is NOT one of them?,Patience with what Allah decrees,Patience in taking revenge,Patience in obeying Allah,Patience in keeping away from sin,B
+SX136,Senior,Preliminary,Morals and manners,Which of these is a condition of sincere repentance?,Paying a fine to the mosque,Telling everyone about the sin,Waiting one year before asking forgiveness,Regretting the sin and resolving not to return to it,D
+SX137,Senior,Preliminary,Morals and manners,What extra condition applies to repentance when the sin wronged another person?,Restoring that person's right or seeking his pardon,Leaving the town,Giving up all one's wealth,Fasting for sixty days,A
+SX138,Senior,Preliminary,Morals and manners,"What does ""muhasabah"" mean?",Counting other people's faults,Debating with scholars,Sharing wealth among heirs,Calling oneself to account for one's deeds,D
+SX139,Senior,Preliminary,Morals and manners,"What does ""muraqabah"" mean?",Being constantly aware that Allah is watching,Observing other people's worship,Guarding the borders,Watching the new moon,A
+SX140,Senior,Preliminary,Morals and manners,"What does ""khushu'"" in prayer mean?",Raising the voice in recitation,Humble attentiveness of the heart and stillness of the body,Closing the eyes throughout,Praying very quickly,B
+SX141,Senior,Preliminary,Morals and manners,"What does ""sum'ah"" mean?",Obeying the ruler,Listening carefully to the Qur'an,Having a good reputation,Doing a good deed so that people will hear of it,D
+SX142,Senior,Preliminary,Morals and manners,"In the hadith of the four traits of the hypocrite, what does he do when he quarrels?",He forgives quickly,He asks for a judge,He behaves wickedly and abusively,He keeps silent,C
+SX143,Senior,Preliminary,Morals and manners,"What does ""al-amr bil-ma'ruf wan-nahy anil-munkar"" mean?",Giving charity openly and secretly,Seeking knowledge and teaching it,Enjoining what is right and forbidding what is wrong,Fighting and making peace,C
+SX144,Senior,Preliminary,Morals and manners,"According to a hadith, what does Allah do for one who conceals the faults of a Muslim?",He excuses him from zakat,He lengthens his life,He conceals his faults in this world and the Hereafter,He doubles his wealth,C
+SX145,Senior,Preliminary,Morals and manners,What is promised to one who relieves a believer of a hardship of this world?,He will be made a leader,Allah will relieve him of a hardship of the Day of Resurrection,He will never fall ill,His debts will be cancelled,B
+SX146,Senior,Preliminary,Morals and manners,"Which of these is among the ""rights of the road"" taught by the Prophet (SAW)?",Selling goods to passers-by,Lowering the gaze and returning the greeting,Sitting in the middle of the road,Calling out to every traveller,B
+SX147,Senior,Preliminary,Morals and manners,"In the hadith in Sahih Muslim, how many rights does a Muslim have over another Muslim?",Six,Ten,Three,Twelve,A
+SX148,Senior,Preliminary,Morals and manners,"For how long is hospitality to a guest a right, according to the hadith?",Seven days,One day,One month,Three days,D
+SX149,Senior,Preliminary,Morals and manners,Jibril (AS) kept advising the Prophet (SAW) about the neighbour until he thought what?,That zakat was due to the neighbour,That the neighbour would be made an heir,That the neighbour must be obeyed,That the neighbour must share one's house,B
+SX150,Senior,Preliminary,Morals and manners,The Prophet (SAW) swore that a person does not truly believe if his neighbour is not safe from what?,His questions,His harm,His gifts,His visits,B
+SX151,Senior,Preliminary,Morals and manners,"In Luqman's advice to his son, which is called the harshest of voices?",The barking of a dog,The roar of a lion,The braying of a donkey,The crowing of a cock,C
+SX152,Senior,Preliminary,Morals and manners,"""Do not walk upon the earth..."" How does this verse of the Qur'an continue?","""...barefoot""","""...at night""","""...arrogantly""","""...alone""",C
+SX153,Senior,Preliminary,Morals and manners,"""Indeed, Allah commands you to render trusts to..."" whom?",Those to whom they are due,The strongest among you,The rulers only,Your relatives first,A
+SX154,Senior,Preliminary,Morals and manners,"Surah Al-Ma'idah opens with the command ""O you who believe, fulfil..."" what?",Your fasts,Your wishes,Your journeys,Your contracts,D
+SX155,Senior,Preliminary,Morals and manners,"""Help one another in righteousness and piety, and do not help one another in..."" what?",Study and debate,Trade and travel,Sin and aggression,Farming and building,C
+SX156,Senior,Preliminary,Morals and manners,"According to Surah Al-Hujurat, who is the most honoured of people in the sight of Allah?",The one with the noblest family,The wealthiest of them,The oldest of them,The most God-conscious of them,D
+SX157,Senior,Preliminary,Morals and manners,With what does the Qur'an tell the believer to repel an evil deed?,With that which is better,With a complaint to the ruler,With an equal evil,With silence only,A
+SX158,Senior,Preliminary,Morals and manners,The Qur'an commands justice even if it is against whom?,The rulers only,"Yourselves, your parents and your relatives",Strangers only,Your enemies only,B
+SX159,Senior,Preliminary,Morals and manners,How did Aishah (RA) describe the character of the Prophet (SAW)?,"""His character was that of a soldier""","""His character was the Qur'an""","""His character was like a king's""","""His character was silence""",B
+SX160,Senior,Preliminary,Morals and manners,"In which Surah does Allah say to the Prophet (SAW), ""Indeed, you are upon a great moral character""?",Al-Qalam,Al-Ahzab,Al-Hujurat,Ad-Duha,A
+SX161,Senior,Preliminary,Morals and manners,"The Prophet (SAW) said, ""I was only sent to perfect..."" what?",Noble character,The art of war,The laws of trade,The Arabic language,A
+SX162,Senior,Preliminary,Morals and manners,"According to a hadith, what is the heaviest thing on the believer's scale on the Day of Resurrection?",Good character,Many children,Long journeys,Much wealth given away,A
+SX163,Senior,Preliminary,Morals and manners,Who did the Prophet (SAW) say will sit closest to him on the Day of Resurrection?,Those with the best character,Those from his own tribe,Those who travelled the most,Those with the longest lives,A
+SX164,Senior,Preliminary,Morals and manners,"The Prophet (SAW) said, ""Allah is gentle and loves..."" what?",Speed in all matters,Gentleness in all matters,Strictness in all matters,Silence in all matters,B
+SX165,Senior,Preliminary,Morals and manners,"The Prophet (SAW) said, ""Leave what makes you doubt for..."" what?",What is cheapest,What your friends do,What does not make you doubt,What people praise,C
+SX166,Senior,Preliminary,Morals and manners,"The Prophet (SAW) said, ""Beware of suspicion, for suspicion is..."" what?",The most false of speech,The beginning of wisdom,A protection from harm,A sign of intelligence,A
+SX167,Senior,Preliminary,Morals and manners,"Complete the hadith: ""A believer is not stung from the same hole...""","""...in his own house""","""...at night""","""...by a friend""","""...twice""",D
+SX168,Senior,Preliminary,Morals and manners,To what did the Prophet (SAW) compare the believers in their support for one another?,A building whose parts strengthen each other,A caravan on a long journey,A river that waters the land,A flock that follows a shepherd,A
+SX169,Senior,Preliminary,Morals and manners,To what did the Prophet (SAW) compare the believers in their love and mercy for one another?,One body that aches all over when one part is ill,One tree with many branches,One army with one leader,One house with many rooms,A
+SX170,Senior,Preliminary,Morals and manners,What did the Prophet (SAW) say about one who shows no mercy to people?,His fasting is not accepted,He will be given power,He will be respected,Allah will not show mercy to him,D
+SX171,Senior,Preliminary,Morals and manners,Which two blessings did the Prophet (SAW) say many people lose out on?,Good health and free time,Wealth and children,Knowledge and fame,Food and sleep,A
+SX172,Senior,Preliminary,Morals and manners,The Prophet (SAW) said true richness is not having many possessions. What is it?,Owning much land,Richness of the soul,Having many friends,Being free of debt,B
+SX173,Senior,Preliminary,Morals and manners,Why did the Prophet (SAW) advise looking at those who have less than you in worldly things?,So that you do not belittle Allah's favours on you,So that you avoid their company,So that you can boast to them,So that you stop working,A
+SX174,Senior,Preliminary,Morals and manners,What did the Prophet (SAW) say oppression will be on the Day of Resurrection?,A witness for the oppressor,Darkness,A light,A shade,B
+SX175,Senior,Preliminary,Morals and manners,What did the Prophet (SAW) say about the supplication of the oppressed?,There is no barrier between it and Allah,It must be made in a mosque,It is answered only in Ramadan,It is answered only if he is a Muslim scholar,A
+SX176,Senior,Preliminary,Morals and manners,"In the hadith of the ""bankrupt"" (muflis), who is truly bankrupt?",One who has no gold or silver,One who dies owing zakat,One who has lost his trade goods,One who comes with prayer and fasting but has wronged other people,D
+SX177,Senior,Preliminary,Morals and manners,"What does ""silat ar-rahim"" mean?",Showing mercy to animals,Maintaining good ties with one's relatives,Giving the neighbour his due,Praying for rain,B
+SX178,Senior,Preliminary,Fiqh,"In usul al-fiqh, what does ""'urf"" mean?",A report with a weak chain,The opinion of one Companion,A text of the Qur'an,Sound custom that people are used to,D
+SX179,Senior,Preliminary,Fiqh,"What does ""istihsan"" mean in Islamic legal theory?",Juristic preference for a stronger evidence over a plain analogy,Presuming that a state continues,Blocking the means to evil,Following a scholar without proof,A
+SX180,Senior,Preliminary,Fiqh,"What does ""maslahah mursalah"" mean?",An interest that the texts reject,A ruling that has been abrogated,A public interest for which no specific text exists,A custom of one town,C
+SX181,Senior,Preliminary,Fiqh,"What does ""sadd adh-dhara'i'"" mean?",Following the majority,Returning to the original ruling,Blocking the means that lead to evil,Opening the door to ease,C
+SX182,Senior,Preliminary,Fiqh,"What is a ""rukhsah""?",A voluntary act of worship,A penalty for breaking an oath,A concession that eases a ruling because of an excuse,A ruling that applies to everyone at all times,C
+SX183,Senior,Preliminary,Fiqh,"In Islamic finance, what is ""musharakah""?",A partnership in which all partners put in capital and share profit and loss,A sale with payment in advance,A lease of property,A loan with a pledge,A
+SX184,Senior,Preliminary,Fiqh,"In Islamic finance, what is ""ijarah""?",A partnership in farming,A gift made in a will,A sale at cost plus profit,A lease or hire for an agreed payment,D
+SX185,Senior,Preliminary,Fiqh,"What is ""rahn""?",A share of an estate,A sale on credit,A pledge given as security for a debt,An interest-free loan,C
+SX186,Senior,Preliminary,Fiqh,"What is a ""salam"" sale?",Delivery now with payment by instalments,An exchange of gold for silver,Payment in full now for described goods to be delivered later,A sale by auction,C
+SX187,Senior,Preliminary,Fiqh,"What is a ""waqf""?",A debt that has been forgiven,A tax on farm produce,A will to an heir,An endowment whose benefit is given for a charitable purpose,D
+SX188,Senior,Preliminary,Fiqh,"What is ""khul'""?",A divorce pronounced three times,A marriage without a guardian,The ending of a marriage at the wife's request for a compensation,The waiting period of a widow,C
+SX189,Senior,Preliminary,Fiqh,"What is ""mahr""?",The feast held after a wedding,The gift a husband must give his wife at marriage,The maintenance of children,The share of a wife in inheritance,B
+SX190,Senior,Preliminary,Hadith,"Which compiler is known for grading hadiths in his book with terms such as ""hasan sahih""?",At-Tirmidhi,An-Nasa'i,Abu Dawud,Ibn Majah,A
+SX191,Senior,Preliminary,Hadith,What is the first hadith in Sahih al-Bukhari?,"""Islam is built on five""","""Religion is sincere advice""","""Actions are judged by intentions""","""The halal is clear and the haram is clear""",C
+SX192,Senior,Preliminary,Hadith,"What is a ""marfu'"" hadith?",One attributed to a Tabi'i,One attributed to the Prophet (SAW),One attributed to a Companion,One with no chain at all,B
+SX193,Senior,Preliminary,Hadith,"What is a ""mawquf"" report?",One attributed to the Prophet (SAW),One attributed to a Companion,One that has been fabricated,One narrated by a single person,B
+SX194,Senior,Preliminary,Hadith,"What is a ""maqtu'"" report?",One whose chain is cut at the start,One attributed to a Tabi'i,One attributed to a Companion,One narrated by many people,B
+SX195,Senior,Preliminary,Hadith,"What is a ""mu'allaq"" hadith?",One that contradicts the Qur'an,One with two narrators at every level,One in which the Companion is left out,One in which the beginning of the chain is left out by the compiler,D
+SX196,Senior,Preliminary,Hadith,"What is an ""ahad"" hadith?",One found in one book only,One that does not reach the level of mutawatir,One narrated only by women,One that has only one meaning,B
+SX197,Senior,Preliminary,Hadith,"What is the science of ""al-jarh wat-ta'dil""?",Explaining rare words in hadith,Reconciling hadiths that seem to differ,Arranging hadiths by topic,Assessing narrators as unreliable or reliable,D
+SX198,Senior,Preliminary,Hadith,"What does ""'adalah"" of a narrator mean?",His old age,His uprightness in religion and character,His many teachers,His strong memory,B
+SX199,Senior,Preliminary,Hadith,"What is a ""shadhdh"" hadith?",One in which a reliable narrator contradicts those more reliable,One narrated by an unknown person,One that is very long,One with a missing Companion,A
+SX200,Senior,Preliminary,Hadith,"What is ""tadlis""?",Shortening the text of a hadith,Adding one's own comment to a hadith,Narrating in a way that hides a defect in the chain,Writing hadith without permission,C
+SX201,Senior,Preliminary,Hadith,"Who wrote ""Bulugh al-Maram"", a collection of hadiths on legal rulings?",Ibn Hajar al-Asqalani,Ibn Kathir,Adh-Dhahabi,An-Nawawi,A
+SX202,Senior,Preliminary,Tawheed,"What do ""al-wala'"" and ""al-bara'"" mean?",Hope and fear,Patience and gratitude,Knowledge and action,Loyalty to the believers and disavowal of disbelief,D
+SX203,Senior,Preliminary,Tawheed,How should a believer hold fear (khawf) and hope (raja') of Allah?,Hope only,"Together, like the two wings of a bird",Fear only,Neither of them,B
+SX204,Senior,Preliminary,Tawheed,"What does ""isti'adhah"" mean?",Seeking forgiveness,Seeking refuge,Seeking rain,Seeking guidance in a choice,B
+SX205,Senior,Preliminary,Tawheed,What is the ruling on making a vow (nadhr) to other than Allah?,It is permitted,It is recommended,It is disliked,It is shirk,D
+SX206,Senior,Preliminary,Tawheed,"What is ""tiyarah"", which the Prophet (SAW) called shirk?",Travelling on a Friday,Believing in bad omens,Reading the stars for directions,Keeping birds as pets,B
+SX207,Senior,Preliminary,Tawheed,Which of these is a condition for a lawful ruqyah?,"It is done with the Qur'an or Allah's names, believing that Allah alone cures",It uses words that no one understands,It is done only at a grave,It is done by a person who claims to know the unseen,A
+SX208,Senior,Preliminary,Tawheed,How do Ahl as-Sunnah define iman?,Statement of the tongue only,Knowledge alone,Belief of the heart only,"Statement of the tongue, belief of the heart and action of the limbs",D
+SX209,Senior,Preliminary,Tawheed,"According to Ahl as-Sunnah, what happens to iman?",It never changes,It is the same in all people,It only increases,It increases with obedience and decreases with sin,D
+SX210,Senior,Preliminary,Tawheed,What is Al-Kawthar?,A river in Paradise given to the Prophet (SAW),A gate of Paradise,A mountain in Makkah,A name of the Day of Judgement,A
+SX211,Senior,Preliminary,Tawheed,Who will kill the Dajjal?,Al-Khidr,Jibril (AS),Isa ibn Maryam (AS),The Mahdi,C
+SX212,Senior,Preliminary,Tawheed,After which sign of the Hour will repentance no longer be accepted?,The rising of the sun from the west,The spread of tall buildings,The descent of Isa (AS),The appearance of the Mahdi,A
+SX213,Senior,Preliminary,Tawheed,What do Ahl as-Sunnah believe about seeing Allah?,Only the angels will see Him,He is seen in this world by the pious,No one will ever see Him,The believers will see Him in the Hereafter,D
+SX214,Senior,Preliminary,Tawheed,"How many angels will bear the Throne of Allah on the Day of Resurrection, according to the Qur'an?",Seven,Eight,Four,Nineteen,B
+SX215,Senior,Preliminary,Tawheed,"Who are the ""Kiraman Katibin""?",The bearers of the Throne,The guardians of Hell,The noble angels who record deeds,The scribes of revelation,C
+SX216,Senior,Preliminary,Tawheed,"What is ""Al-Bayt al-Ma'mur""?",The first mosque on earth,The grave of a prophet,A house in the heavens that angels visit in worship,A gate of Paradise,C
+SX217,Senior,Preliminary,Tawheed,"What is ""Sidrat al-Muntaha""?",The bridge over Hell,The lote tree at the furthest boundary in the heavens,The scale of deeds,The pool of the Prophet (SAW),B
+SX218,Senior,Preliminary,Tawheed,"What is the meaning of the name ""Al-Qayyum""?",The Giver of Life,The Most Forgiving,"The Self-Subsisting, who sustains all things",The All-Hearing,C
+SX219,Senior,Preliminary,Tawheed,"What is the meaning of the name ""Ar-Raqib""?",The Most Generous,The Ever-Watchful,The Most Strong,The Opener,B
+SX220,Senior,Preliminary,Tawheed,"What is a ""taghut""?",A doubtful matter,A minor sin,Anything that is worshipped besides Allah and is pleased with it,A weak hadith,C
+SX221,Senior,Preliminary,Tawheed,"What does ""hanif"" mean, as used of Ibrahim (AS)?",One who is very patient,One who turns away from shirk to pure monotheism,One who travels much,One who gives much charity,B
+SX222,Senior,Preliminary,Tawheed,"What is the ""fitrah"" on which every child is born?",The ability to speak Arabic,The natural inclination to believe in Allah alone,Freedom from all responsibility,Knowledge of all the prophets,B
 SF1,Senior,Final,Tawheed,Which statement best distinguishes Tawheed al-Rububiyyah from Tawheed al-Uluhiyyah?,Affirming Allah as sole Creator and Sustainer versus directing worship to Him alone,Following the Sunnah versus following the Qur'an,Belief in Allah's names versus belief in angels,Belief in the Last Day versus belief in divine decree,A
 SF2,Senior,Final,Tawheed,Which angel is traditionally identified as the bearer of revelation to the prophets?,Israfil,Malik,Mikail,Jibril,D
 SF3,Senior,Final,Tawheed,Which of the following is an example of shirk al-akbar?,Making an ordinary worldly promise,Committing a minor mistake in prayer,A person unintentionally forgetting a supplication,"Directing an act of worship, such as sacrifice, to other than Allah",D
