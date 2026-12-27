@@ -174,16 +174,18 @@
       if (L.phase === 'ready') h = btn('sd-open', 'Start the clock', { primary: 1 }) + btn('sd-replace', 'Replace this question') + btn('sd-cancel', 'Cancel');
       else if (L.phase === 'open') h = (L.paused ? btn('resume', 'Resume the clock', { primary: 1 }) : btn('pause', 'Pause the clock')) + btn('sd-replace', 'Replace this question');
       else h = btn('sd-next', 'Record this result', { primary: 1 }) + btn('sd-replace', 'Void and ask another');
+      /* zones without a station: the quiz master enters the answer each one gave */
+      if (L.phase !== 'ready' && L.byHand && L.byHand.length) h += L.byHand.map(function (z) { return '<p class="qz-hand"><span><b>' + esc(z) + '</b> has no station. Its answer:</span>' + LETTERS.map(function (l, i) { return '<button class="btn btn--quiet" data-sdz="' + esc(z) + '" data-sdc="' + i + '">' + l + '</button>'; }).join('') + '</p>'; }).join('');
     } else {
-      var tie = v.tie ? '<p class="qz-warn"><b>' + v.tie.zones.map(esc).join(', ') + '</b> are level ' + (v.tie.stage === 'prelim' ? 'on the last place in the final' : 'on a medal place') + '. Sudden death decides it: each of them needs its own station.' + (v.tie.missing.length ? ' Still without a station: ' + v.tie.missing.map(esc).join(', ') + ' (see Stations).' : '') + '</p>' : '';
+      var tie = v.tie ? '<p class="qz-warn"><b>' + v.tie.zones.map(esc).join(', ') + '</b> are level ' + (v.tie.stage === 'prelim' ? 'on the last place in the final' : 'on a medal place') + '. Sudden death decides it.' + (v.tie.missing.length ? ' Without a station of its own: ' + v.tie.missing.map(esc).join(', ') + '. Give each one a station under Stations, or start anyway: those zones answer aloud or on paper and you enter their answer here.' : '') + '</p>' : '';
       if (v.stage === 'prelim') {
         var todo = v.zones.filter(function (z) { return !z.run; }), opts = todo.filter(function (z) { return z.entered; }).concat(todo.filter(function (z) { return !z.entered; }));
         if (opts.length && !opts.some(function (z) { return z.name === st.zone; })) st.zone = '';
         h = '<span class="qz-pick">' + C.sel('qz-zone', opts.map(function (z) { return [z.name, z.name + (z.entered ? '' : ' (no team entered)')]; }), st.zone, 'Choose the zone…') + '</span>' + btn('run-start', 'Start the run', { primary: 1 }) +
-          (v.tie ? btn('sd-start', 'Start sudden death', { off: v.tie.missing.length }) : btn('final-setup', 'Set up the final', { off: v.prelim.rows.length < 2, confirm: 'Close the preliminary round and set up the final for the top ' + v.prelim.places + ' zones? No more preliminary runs can be taken after this.' }));
+          (v.tie ? btn('sd-start', 'Start sudden death') : btn('final-setup', 'Set up the final', { off: v.prelim.rows.length < 2, confirm: 'Close the preliminary round and set up the final for the top ' + v.prelim.places + ' zones? No more preliminary runs can be taken after this.' }));
         note = v.prelim.rows.length + ' of ' + v.zones.length + ' zones have taken their run.';
       } else if (v.waiting) h = btn('final-go', 'Continue the final', { primary: 1 });
-      else if (v.stage === 'finished') h = v.tie ? btn('sd-start', 'Start sudden death', { primary: 1, off: v.tie.missing.length }) : btn('publish', 'Publish the result', { primary: 1, confirm: 'Put the ' + v.level + ' quiz result into the medal table? The competition is marked as completed.' });
+      else if (v.stage === 'finished') h = v.tie ? btn('sd-start', 'Start sudden death', { primary: 1 }) : btn('publish', 'Publish the result', { primary: 1, confirm: 'Put the ' + v.level + ' quiz result into the medal table? The competition is marked as completed.' });
       else if (v.stage === 'published') note = 'The result is in the medal table. <a href="#/competition/' + (v.comp ? v.comp.id : '') + '"><u>See the competition</u></a>';
       h = tie + h;
     }
@@ -247,6 +249,7 @@
       var go = function () { host(a, extra).then(function (r) { if (a === 'run-start' && r && !r.error) st.zone = ''; }); };
       if (b.dataset.confirm) C.confirmBox('Are you sure?', esc(b.dataset.confirm), b.textContent, go); else go();
     }); });
+    $$('[data-sdz]', el).forEach(function (b) { b.addEventListener('click', function () { host('sd-answer', { zone: b.dataset.sdz, c: Number(b.dataset.sdc) }); }); });
     $$('#qz-stage [data-num]', el).forEach(function (b) { b.addEventListener('click', function () { host('turn-pick', { num: Number(b.dataset.num) }); }); });
     $$('[data-again]', el).forEach(function (b) { b.addEventListener('click', function () { var z = b.dataset.again; C.confirmBox('Let ' + esc(z) + ' run again?', 'Its saved run is removed, so it can take a new one. Use this only when a run went wrong.', 'Remove the run', function () { host('run-delete', { zone: z }); }); }); });
     $$('[data-detail]', el).forEach(function (b) { b.addEventListener('click', function () { var me = C.me();

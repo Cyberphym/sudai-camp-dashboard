@@ -271,6 +271,7 @@ module.exports = function (getDb, save, settle) {
     }
     const v = { kind: 'sd', level: live.level, stage: live.stage, zones: live.zones, phase: live.phase, left, total: turnMs(live.level), paused: live.paused, answered: Object.keys(live.ans) };
     if (live.phase !== 'ready' || host) v.q = pubQ(live.qid);
+    if (host) v.byHand = live.zones.filter((z) => !live.ans[z] && !stationOf(z).length);   /* the quiz master enters these zones' answers */
     if (live.phase === 'shown') { v.right = q ? q.right : -1; v.results = {}; live.zones.forEach((z) => { const a = live.ans[z]; v.results[z] = { c: a ? a.c : null, ok: !!a && !!q && a.c === q.right }; }); }
     else if (host && q) v.right = q.right;
     if (s) { v.mine = live.zones.indexOf(s.zone) > -1; v.c = live.ans[s.zone] ? live.ans[s.zone].c : null; v.can = v.mine && live.phase === 'open' && !live.paused && !live.ans[s.zone]; }
@@ -348,8 +349,6 @@ module.exports = function (getDb, save, settle) {
       case 'sd-start': {
         if (live) return 'Something is already in progress. Finish it first.';
         const tie = tieOf(level); if (!tie) return 'No zones are level where it matters.';
-        const missing = tie.zones.filter((z) => !stationOf(z).length);
-        if (missing.length) return 'Give each tied zone a station first: ' + missing.join(', ') + '.';
         const qid = sdQuestion(level); if (!qid) return 'There are no questions left for sudden death.';
         live = { kind: 'sd', level, stage: tie.stage, zones: tie.zones, qid, phase: 'ready', ans: {}, deadline: 0, left: 0, paused: false }; lastRun = null; return null;
       }
@@ -360,6 +359,17 @@ module.exports = function (getDb, save, settle) {
         const q = question(live.qid);
         live.zones.forEach((z) => { const list = S.sd[live.stage][z] || (S.sd[live.stage][z] = []); list.push(live.ans[z] && q && live.ans[z].c === q.right ? 1 : 0); });
         S.usedSd.push(live.qid); live = null; return save(), null;
+      }
+      /* a tied zone without a station answers aloud or on paper and the quiz master enters it here,
+         also after the clock has run out (the paper may reach the quiz master late) */
+      case 'sd-answer': {
+        const z = String(body.zone || ''), c = Number(body.c);
+        if (!mine || live.kind !== 'sd' || live.phase === 'ready') return 'Start the clock first.';
+        if (live.zones.indexOf(z) < 0 || !(c >= 0 && c <= 3) || c !== Math.floor(c)) return 'Choose the zone and its answer.';
+        if (live.ans[z]) return z + ' has already answered.';
+        live.ans[z] = { c, ms: Date.now() - live.shownAt, by: 'quiz master' };
+        if (live.zones.every((x) => live.ans[x])) live.phase = 'shown';
+        return null;
       }
       case 'sd-cancel': if (mine && live.kind === 'sd') live = null; return null;
 

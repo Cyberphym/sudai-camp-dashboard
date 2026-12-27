@@ -90,7 +90,16 @@ const answer = async (t, body) => (await call('POST', '/api/quiz/station/answer'
     check('the bank and the runs are in the saved data', saved.quiz.bank.length === 440 && Object.keys(saved.quiz.state.Junior.runs).length === 6);
 
     /* sudden death for the last place in the final */
-    check('sudden death needs a station for each tied zone', /station/.test((await host('sd-start')).error || ''));
+    /* without stations for the tied zones the quiz master enters their answers */
+    hv = await host('sd-start');
+    check('sudden death starts without a station for each tied zone', hv.live && hv.live.kind === 'sd' && hv.live.byHand.join() === [zs[4], zs[5]].join());
+    check('an answer cannot be entered before the clock starts', /clock/.test((await host('sd-answer', { zone: zs[4], c: 0 })).error || ''));
+    hv = await host('sd-open'); hv = await host('sd-answer', { zone: zs[4], c: hv.live.right });
+    check('the quiz master enters the answer of a zone without a station', hv.live.phase === 'open' && hv.live.byHand.join() === zs[5] && /already/.test((await host('sd-answer', { zone: zs[4], c: 1 })).error || ''));
+    hv = await host('sd-answer', { zone: zs[5], c: hv.live.right });
+    check('…and the answer shows once every tied zone has one', hv.live.phase === 'shown' && hv.live.results[zs[4]].ok && hv.live.results[zs[5]].ok);
+    hv = await host('sd-next');
+    check('both right leaves them level, so sudden death goes on', hv.tie && hv.tie.zones.length === 2);
     const tok = {}; const give = async (zone, i) => { await host('station-zone', { id: idOf(st[i].code), zone }); tok[zone] = st[i].t; };
     await give(zs[4], 4); await give(zs[5], 5);
     hv = await host('sd-start'); await host('sd-open');

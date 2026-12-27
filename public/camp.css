@@ -683,7 +683,7 @@ button.qz-num { cursor: pointer; } button.qz-num:hover { background: rgba(255,25
 /* the console under the stage */
 .qz--console .qz-stage { min-height: 380px; }
 .qz-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 6px; } .qz-ctl #qz-full { margin-left: auto; }
-.qz-ctl .qz-warn { flex-basis: 100%; } .qz-pick { min-width: 240px; } .qz-pick .input { width: 100%; }
+.qz-ctl .qz-warn { flex-basis: 100%; } .qz-hand { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; } .qz-ctl .qz-hand .btn { flex: 0 0 auto; min-width: 48px; } .qz-pick { min-width: 240px; } .qz-pick .input { width: 100%; }
 .qz-ctlnote { color: var(--grey-700); font-size: 14px; margin-bottom: 8px; }
 .qz-warn { padding: 10px 14px; border-radius: 4px; background: var(--red-soft); color: var(--navy-800); font-size: 14px; } .qz-warn + .qz-warn { margin-top: 6px; }
 .qz-ok { padding: 10px 14px; border-radius: 4px; background: #e3f5ea; color: #14643a; font-weight: 700; }
@@ -701,7 +701,7 @@ body.is-quiz .qz { flex: 1; min-height: 0; display: flex; flex-direction: column
 body.is-quiz .qz-stage { flex: 1; min-height: 0; border-radius: 0; overflow: auto; }
 body.is-quiz .qz-stage--station .qz-opts { flex: 1; } body.is-quiz .qz-stage--station .qz-board { flex: 1; }
 @media (max-width: 700px) {
-  .qz-opts { grid-template-columns: 1fr; } .qz-scores small { font-size: 10px; } .qz-ctl .btn, .qz-pick { flex: 1 1 100%; } .qz-ctl #qz-full { display: none; }
+  .qz-opts { grid-template-columns: 1fr; } .qz-scores small { font-size: 10px; } .qz-ctl .btn, .qz-pick { flex: 1 1 100%; } .qz-ctl #qz-full { display: none; } .qz-hand span { flex-basis: 100%; }
   .qz-gap { display: none; } .qz-szone { min-width: 150px; } .qz-big b.qz-code { font-size: 22vw; }
 }
 /* Spelling bee (bee.js): uses the quiz styles above, plus these */
