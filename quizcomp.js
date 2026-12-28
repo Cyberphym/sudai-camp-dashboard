@@ -24,7 +24,8 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 
 const LEVELS = ['Junior', 'Senior'], ROUNDS = ['Preliminary', 'Final', 'Spare'];
 const COMP = { Junior: 'c3', Senior: 'c4' };   /* the competitions the results go into */
-const RUN_MS = 120000, GET_READY = 3000, GRACE = 600;
+/* a preliminary run lasts 3 minutes for both levels (Lawal, 28 Dec 2026; it was 2) */
+const RUN_MS = 180000, GET_READY = 3000, GRACE = 600;
 /* time to answer a question in the final and in sudden death, once the quiz master starts the clock (Lawal, 26 Dec 2026: 20 s Junior, 15 s Senior) */
 const ANSWER_MS = { Junior: 20000, Senior: 15000 }, turnMs = (level) => ANSWER_MS[level] || 20000;
 const FINALISTS = 5, TURNS = 3, BOARD = FINALISTS * TURNS;
