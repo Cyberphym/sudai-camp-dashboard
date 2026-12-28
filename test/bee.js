@@ -30,7 +30,7 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
     await start();
     const full = await call('GET', '/api/state', null, officer), pub = await call('GET', '/api/state');
     check('words are not part of the data sent to officers or the public', full.d.access === 'full' && !('bee' in full.d) && !('bee' in pub.d) && full.raw.indexOf('"Round 3"') < 0);
-    check('the word file has the committee’s words for each level and nothing short', bank.length === 470 && [['Junior', 245, 115, 58, 27], ['Senior', 225, 95, 70, 15]].every((x) => { const s = bee.summary(bank, x[0]); return s.total === x[1] && s.prelim === x[2] && s.r1 === 30 && s.r2 === x[3] && s.r3 === 15 && s.spare === x[4] && !s.short.length; }));
+    check('the word file has the committee’s words for each level and nothing short', bank.length === 653 && [['Junior', 343, 155, 58, 85], ['Senior', 310, 135, 70, 60]].every((x) => { const s = bee.summary(bank, x[0]); return s.total === x[1] && s.prelim === x[2] && s.r1 === 30 && s.r2 === x[3] && s.r3 === 15 && s.spare === x[4] && !s.short.length; }));
     check('the console needs the access code', (await call('GET', '/api/bee/host?level=Junior')).status === 403 && (await call('POST', '/api/bee/host', { code: 'nope', action: 'reset' })).status === 403);
     check('a sheet with mistakes is reported row by row and not imported', (await call('POST', '/api/bee/bank', { code: 'testcode', action: 'import', csv: 'Level,Stage,Group,Word\nJunior,Round 1,,apple\nJunior,Preliminary,,b4d\nMiddle,Spare,,pear\n' })).d.problems.length === 3);
 
@@ -39,7 +39,7 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
     zs.forEach((z, i) => { ops.push({ c: 'participants', id: 'tp' + i, v: { no: 'C90' + i, name: 'Speller ' + (i + 1), gender: i % 2 ? 'Female' : 'Male', zone: z, cls: 'Middle Class (JSS 1 & 2)' } }); ops.push({ c: 'entries', id: 'te' + i, v: { comp: 'c13', participant: 'tp' + i, score: '' } }); });
     await call('POST', '/api/op', { code: 'testcode', by: 'Test', note: 'Test entries', ops });
     let hv = await view();
-    check('the console lists the contestants entered in the competition', hv.people.length === 7 && hv.people[0].name === 'Speller 1' && hv.people[0].zone === zs[0] && hv.stage === 'prelim' && hv.bank.total === 245);
+    check('the console lists the contestants entered in the competition', hv.people.length === 7 && hv.people[0].name === 'Speller 1' && hv.people[0].zone === zs[0] && hv.stage === 'prelim' && hv.bank.total === 343);
 
     check('a preliminary word has 15 seconds for Junior and 10 for Senior', hv.rules.preSecs === 15 && (await call('GET', '/api/bee/host?level=Senior', null, officer)).d.rules.preSecs === 10);
     /* preliminary: three numbers each. Right answers: 3, 3, 2, 2, 1, 1, 0, so the 5th and 6th are level */
@@ -79,6 +79,13 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
     check('the preliminary table ranks by words spelt correctly', hv.prelim.rows.map((r) => r.score).join('') === '3322110' && hv.prelim.rows[0].words.length === 3);
     check('a tie on the last place in the final is found', hv.tie && hv.tie.stage === 'prelim' && hv.tie.ids.sort().join() === 'te4,te5' && /tie-break/.test((await host('final-setup')).error || ''));
     hv = await host('sd-start');
+    {
+      const sheet = (await call('POST', '/api/bee/bank', { code: 'testcode', action: 'export' })).d.csv, jr = sheet.split('\n').filter((l, i) => i === 0 || /^Junior,/.test(l));
+      const less = await call('POST', '/api/bee/bank', { code: 'testcode', action: 'import', csv: jr.slice(0, -1).join('\n') + '\n' });
+      const more = await call('POST', '/api/bee/bank', { code: 'testcode', action: 'import', csv: jr.join('\n') + '\nJunior,Spare,,zigzagging\nJunior,Preliminary,,zoologist\n' });
+      const now = (await view());
+      check('while a bee is running words can be added, and none taken away', less.status === 409 && /only be added/.test(less.d.error) && more.d.imported === true && now.bank.total === 345 && now.bank.prelim === 156 && now.bank.spare === 86 && now.live && now.prelim.rows.length === 7);
+    }
     const first = hv.live.who.id;
     hv = await host('sd-mark', { ok: false }); hv = await host('sd-mark', { ok: true });
     const through = first === 'te4' ? 'te5' : 'te4';
@@ -150,9 +157,9 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
 
     await stop(); await start();
     hv = await view();
-    check('after a restart the result, the words and the accepted buzzers are still there', hv.stage === 'published' && hv.bank.total === 245 && hv.stations.filter((s) => s.ok).length === 2 && (await call('GET', '/api/bee/station?t=' + s1.station.t)).d.station.who.id === 'te0');
+    check('after a restart the result, the words and the accepted buzzers are still there', hv.stage === 'published' && hv.bank.total === 345 && hv.stations.filter((s) => s.ok).length === 2 && (await call('GET', '/api/bee/station?t=' + s1.station.t)).d.station.who.id === 'te0');
     hv = await host('reset');
-    check('reset clears the turns and keeps the words', hv.stage === 'prelim' && !hv.prelim.rows.length && hv.bank.total === 245);
+    check('reset clears the turns and keeps the words', hv.stage === 'prelim' && !hv.prelim.rows.length && hv.bank.total === 345);
   } catch (e) { console.error(e); process.exitCode = 1; }
   await stop(); fs.rmSync(dir, { recursive: true, force: true });
 })();

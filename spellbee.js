@@ -583,11 +583,19 @@ module.exports = function (getDb, save, settle) {
       if (a === 'preview') return send(res, 200, out), true;
       if (a !== 'import') return send(res, 400, { error: 'Unknown action' }), true;
       if (sheet.problems.length || !sheet.words.length) return send(res, 400, Object.assign(out, { error: 'Fix the rows listed, then import again. Nothing was changed.' })), true;
-      if (live) return send(res, 409, { error: 'A turn is in progress. Import the words when it has finished.' }), true;
-      const started = levels.filter((l) => (Object.keys(St(l).pre).length || St(l).final) && !St(l).published);
-      if (started.length) return send(res, 409, { error: 'The ' + started.join(' and ') + ' spelling bee has started with the current words. Finish it, or reset it, before importing.' }), true;
+      /* a bee that has started (or has a turn in progress) keeps its words: the sheet may only add to them. Every word already
+         in the list must still be there in its stage; new preliminary words go on the end of the board, new spare words are
+         there for the next tie */
+      const busy = levels.filter((l) => (live && live.level === l) || ((Object.keys(St(l).pre).length || St(l).final) && !St(l).published));
+      const byId = {}; sheet.words.forEach((w) => { byId[w.id] = w; });
+      const lost = Z().bank.filter((w) => busy.indexOf(w.level) > -1 && !(byId[w.id] && byId[w.id].stage === w.stage && byId[w.id].group === w.group));
+      if (lost.length) return send(res, 409, { error: 'The ' + busy.join(' and ') + ' spelling bee has started, so words can only be added now. Keep every word already in the list in its stage (' + lost.length + (lost.length === 1 ? ' is' : ' are') + ' missing or moved, for example “' + lost[0].word + '”), add the new rows, then import again. Nothing was changed.' }), true;
       Z().bank = Z().bank.filter((w) => levels.indexOf(w.level) < 0).concat(sheet.words);
-      levels.forEach((l) => { St(l).board = null; St(l).gone = []; });
+      levels.forEach((l) => {
+        const S = St(l);
+        if (busy.indexOf(l) < 0) { S.board = null; S.gone = []; return; }
+        if (S.board) { const on = new Set(S.board); S.board = S.board.concat(shuffle(sheet.words.filter((w) => w.level === l && w.stage === 'Preliminary' && !on.has(w.id)).map((w) => w.id))); }
+      });
       const db = getDb(); db.activity.unshift({ who: clean(body.by, 60) || 'Officer', what: 'Imported ' + sheet.words.length + ' spelling bee words (' + levels.join(' and ') + ')', when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); db.version += 1;
       await settle(save());
       return send(res, 200, Object.assign(out, { imported: true })), true;
