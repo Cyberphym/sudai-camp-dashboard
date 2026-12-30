@@ -769,3 +769,12 @@ body.is-there .pub__nav, body.is-there .pub__foot { display: none; }
 .ac-table td.acts .link + .link { margin-left: 16px; }
 .ac-note { font-size: 13px; color: var(--grey-600, #6b6b76); }
 .ac-check { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 15px; cursor: pointer; }
+
+/* printing an image made on the camp board (the medal table): only the pictures, one to a page */
+#print-root { display: none; }
+@media print {
+  body.is-imgprint > *:not(#print-root) { display: none !important; }
+  body.is-imgprint #print-root { display: block; }
+  #print-root img { display: block; width: 100%; max-height: 100vh; object-fit: contain; margin: 0 auto; page-break-after: always; break-after: page; }
+  #print-root img:last-child { page-break-after: auto; break-after: auto; }
+}

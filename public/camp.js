@@ -694,6 +694,14 @@
         '<td class="mt-medals"><span><i class="m m--1">' + r.g + '</i> gold</span><span><i class="m m--2">' + r.s + '</i> silver</span><span><i class="m m--3">' + r.b + '</i> bronze</span></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty"><b>No medals yet</b>The table fills in when the first competition is marked as completed.</div>') + '</section>';
   };
 
+  /* Print on the Leaderboard page: the table of the tab being shown, as images on the camp board (medals() in sportimg.js) */
+  function lbPrint() {
+    if (!window.CAMP_SPORT || !window.CAMP_SPORT.medals) { window.print(); return; }
+    var done = db.competitions.filter(function (c) { return c.status === 'Completed'; }).length;
+    window.CAMP_SPORT.medals({ group: lb.tab === 'zone' ? 'Zones' : lb.tab === 'house' ? 'Houses' : 'Individuals', label: lb.tab === 'zone' ? 'Zone' : lb.tab === 'house' ? 'House' : 'Participant', done: done, total: db.competitions.length,
+      rows: standings(lb.tab).map(function (r) { var p = lb.tab === 'person' ? byId('participants', r.key) : null; return { pos: r.pos, name: lb.tab === 'person' ? (p ? p.name : 'Removed participant') : r.key, sub: p ? p.zone : '', g: r.g, s: r.s, b: r.b, n: r.n, p: r.p }; }) });
+  }
+
   view.settings = function () {
     var s = db.settings, ed = canEdit();
     return head('Settings', 'Camp settings', mode === 'server' ? 'This dashboard is shared: everyone connected to the camp server sees the same data.' : 'No camp server found, so data is kept in this browser only. Start server.js on the camp laptop to share it across devices.', ed ? '<button class="btn btn--primary" id="set-save">Save settings</button>' : '') +
@@ -787,7 +795,7 @@
           say([{ c: 'entries', id: e.id, v: rec }], 'Recorded tie-break place ' + (rec.tb === '' ? 'cleared' : rec.tb) + ' for ' + entrantName(c, e) + ' in ' + compLabel(c)); }); });
       $$('[data-remove]').forEach(function (b) { b.addEventListener('click', function () { var e = byId('entries', b.dataset.remove); confirmBox('Remove this entry?', esc(entrantName(c, e)) + ' is taken out of ' + esc(compLabel(c)) + '.', 'Remove', function () { say([{ c: 'entries', id: e.id, v: null }], 'Removed ' + entrantName(c, e) + ' from ' + compLabel(c)); }); }); });
     }
-    if (p[0] === 'leaderboard') { $$('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { lb.tab = b.dataset.lb; render(); }); }); $('#lb-print').addEventListener('click', function () { window.print(); }); }
+    if (p[0] === 'leaderboard') { $$('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { lb.tab = b.dataset.lb; render(); }); }); $('#lb-print').addEventListener('click', lbPrint); }
     if (p[0] === 'accounts') bindAccounts();
     if (p[0] === 'settings') {
       if (!canEdit()) $$('#page .input:not(#pub-link)').forEach(function (el) { el.disabled = true; });

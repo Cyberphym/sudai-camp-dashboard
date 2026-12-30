@@ -244,5 +244,64 @@
       C.modal(title, '<img class="gm-shot" src="' + url + '" alt="' + C.esc(d.name + ' ' + name) + '"><p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" download="' + file + '" href="' + url + '">Download</a>');
     }, function () { C.toast('Could not load the image background. Check your connection.'); });
   }
-  window.CAMP_SPORT = { image: image };
+  /* The medal table as images (the Leaderboard page's Print button): the table style of the handbook's meal ticket page
+     (white card, blue header row, pale ruled rows) on the camp board. d = { group, label, done, total, rows: [{ pos, name, sub, g, s, b, n, p }] };
+     20 rows to an image, so a long table makes several. */
+  var MCOL = [['POSITION', 112], ['', 0], ['GOLD', 100], ['SILVER', 100], ['BRONZE', 100], ['TOTAL', 100], ['POINTS', 118]], MCHIP = ['#f6d77a', '#d9dde3', '#e8b98f'];
+  function medalPage(x, d, rows) {
+    var PAD = 12, HH = 54, a = X0 + PAD, w = CW - PAD * 2, avail = BOTTOM - TOP - PAD * 2 - HH, rh = Math.max(30, Math.min(56, Math.floor(avail / rows.length))), th = HH + rh * rows.length, top = TOP + PAD;
+    var cols = MCOL.map(function (c) { return c[1]; }); cols[1] = w - cols.reduce(function (n, v) { return n + v; }, 0);
+    var at = function (i) { return a + cols.slice(0, i).reduce(function (n, v) { return n + v; }, 0); }, fs = Math.min(24, Math.round(rh * 0.46));
+    x.shadowColor = 'rgba(8,8,51,.3)'; x.shadowBlur = 18; x.shadowOffsetY = 8; rrect(x, X0, TOP, CW, th + PAD * 2, 16); x.fillStyle = '#ffffff'; x.fill(); x.shadowColor = 'transparent';
+    x.save(); rrect(x, a, top, w, th, 12); x.clip();
+    var g = x.createLinearGradient(a, 0, a + w, 0); g.addColorStop(0, '#3e4095'); g.addColorStop(1, '#0082c6'); x.fillStyle = g; x.fillRect(a, top, w, HH);
+    x.font = '800 17px ' + HF; x.fillStyle = '#ffffff'; x.textBaseline = 'middle';
+    MCOL.forEach(function (c, i) { var name = i === 1 ? String(d.label).toUpperCase() : c[0]; x.textAlign = i === 1 ? 'left' : 'center'; x.fillText(name, i === 1 ? at(i) + 16 : at(i) + cols[i] / 2, top + HH / 2 + 1); });
+    rows.forEach(function (r, k) {
+      var y = top + HH + k * rh, mid = y + rh / 2 + 1;
+      x.fillStyle = k % 2 ? '#f4faff' : '#ffffff'; x.fillRect(a, y, w, rh);
+      x.textAlign = 'center'; x.font = '800 ' + fs + 'px ' + HF; x.fillStyle = r.pos <= 3 ? '#e2231a' : '#1d1c4f'; x.fillText(C.ord(r.pos), at(0) + cols[0] / 2, mid);
+      x.textAlign = 'left'; x.fillStyle = '#1d1c4f'; var nm = fit(x, r.name, cols[1] - 28); x.fillText(nm, at(1) + 16, mid);
+      if (r.sub) { var used = x.measureText(nm).width + 14; x.font = '600 ' + Math.round(fs * 0.78) + 'px ' + HF; x.fillStyle = '#5b6b86'; if (cols[1] - 28 - used > 60) x.fillText(fit(x, r.sub, cols[1] - 28 - used), at(1) + 16 + used, mid); }
+      [r.g, r.s, r.b].forEach(function (v, i) {
+        var cw = Math.min(58, cols[i + 2] - 30), chh = Math.min(34, rh - 10), cx = at(i + 2) + cols[i + 2] / 2;
+        rrect(x, cx - cw / 2, y + (rh - chh) / 2, cw, chh, chh / 2); x.fillStyle = MCHIP[i]; x.globalAlpha = v ? 1 : 0.4; x.fill(); x.globalAlpha = 1;
+        x.textAlign = 'center'; x.font = '800 ' + Math.round(fs * 0.9) + 'px ' + HF; x.fillStyle = '#1d1c4f'; x.fillText(String(v), cx, mid);
+      });
+      x.textAlign = 'center'; x.font = '700 ' + fs + 'px ' + HF; x.fillStyle = '#1d1c4f'; x.fillText(String(r.n), at(5) + cols[5] / 2, mid);
+      x.font = '800 ' + Math.round(fs * 1.08) + 'px ' + HF; x.fillStyle = '#0a75b8'; x.fillText(String(r.p), at(6) + cols[6] / 2, mid);
+    });
+    x.strokeStyle = '#b9d9f2'; x.lineWidth = 1; x.beginPath();
+    for (var k = 1; k <= rows.length; k++) { x.moveTo(a, top + HH + k * rh - 0.5); x.lineTo(a + w, top + HH + k * rh - 0.5); }
+    for (var i = 1; i < cols.length; i++) { x.moveTo(at(i) + 0.5, top + HH); x.lineTo(at(i) + 0.5, top + th); }
+    x.stroke(); x.restore();
+    rrect(x, a + 0.5, top + 0.5, w - 1, th - 1, 12); x.strokeStyle = '#b9d9f2'; x.stroke(); x.textBaseline = 'alphabetic';
+    return TOP + th + PAD * 2;
+  }
+  function printImages(urls) {
+    var root = document.getElementById('print-root'); if (!root) { root = document.createElement('div'); root.id = 'print-root'; document.body.appendChild(root); }
+    root.innerHTML = urls.map(function (u) { return '<img src="' + u + '" alt="">'; }).join('');
+    var done = function () { document.body.classList.remove('is-imgprint'); root.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    document.body.classList.add('is-imgprint'); window.addEventListener('afterprint', done);
+    setTimeout(function () { window.print(); }, 60);
+  }
+  function medals(d) {
+    if (!d || !d.rows || !d.rows.length) { C.toast('No medals yet'); return; }
+    C.toast('Preparing the image…');
+    Promise.all([loadBg(), fonts()]).then(function (got) {
+      var pages = Math.ceil(d.rows.length / 20), per = Math.ceil(d.rows.length / pages), urls = [], base = ('medal table ' + d.group).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      for (var i = 0; i < pages; i++) {
+        var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+        var x = cv.getContext('2d'); x.drawImage(got[0], 0, 0, 1080, 1350);
+        header(x, { name: 'Medal table' }, d.group + '  ·  After ' + d.done + ' of ' + d.total + ' competitions' + (pages > 1 ? '  ·  Page ' + (i + 1) + ' of ' + pages : ''));
+        var end = medalPage(x, d, d.rows.slice(i * per, (i + 1) * per));
+        if (end < 1190) { x.textAlign = 'center'; x.font = '700 21px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.45)'; x.shadowBlur = 8; x.fillText('Gold 4 points  ·  Silver 2 points  ·  Bronze 1 point', 540, Math.min(1228, end + 44)); x.shadowColor = 'transparent'; }
+        try { urls.push(cv.toDataURL('image/jpeg', 0.92)); } catch (e) { C.toast('This browser could not make the image'); return; }
+      }
+      var body = urls.map(function (u, i) { return '<img class="gm-shot" src="' + u + '" alt="Medal table' + (pages > 1 ? ', page ' + (i + 1) : '') + '">' + (pages > 1 ? '<p class="gm-note" style="text-align:center;margin:8px 0 18px"><a class="link" download="' + base + '-' + (i + 1) + '.jpg" href="' + u + '">Download page ' + (i + 1) + '</a></p>' : ''); }).join('');
+      var m = C.modal('Medal table image', body + '<p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><button class="btn" id="mt-print">Print</button>' + (pages > 1 ? '' : '<a class="btn btn--primary" download="' + base + '.jpg" href="' + urls[0] + '">Download</a>'));
+      m.root.querySelector('#mt-print').addEventListener('click', function () { printImages(urls); });
+    }, function () { C.toast('Could not load the image background. Check your connection.'); });
+  }
+  window.CAMP_SPORT = { image: image, medals: medals };
 })();
