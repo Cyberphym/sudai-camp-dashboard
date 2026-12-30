@@ -391,7 +391,12 @@ module.exports = function (getDb, save, settle) {
         if (is('pre') && live.c === c) live = null;
         delete S.pre[c]; S.sd.prelim = {}; return save(), null;
       }
-      case 'cancel': if (mine) { if (live.kind === 'r3') return 'Finish this word first.'; live = null; } return null;
+      case 'cancel': if (mine) {
+        if (live.kind === 'r3') return 'Finish this word first.';
+        /* a cancelled quick-fire turn gives back the words nobody heard, so cancelling does not use the round's words up */
+        if (live.kind === 'r2' && F && F.stage === 'r2') { F.r2.pool = live.queue.slice(live.words.length + (live.phase === 'ready' ? 0 : 1)).concat(F.r2.pool); save(); }
+        live = null;
+      } return null;
 
       /* a tie: each tied contestant spells one spare word */
       case 'sd-start': {
@@ -447,7 +452,8 @@ module.exports = function (getDb, save, settle) {
         if (live) return 'A turn is already in progress. Finish it first.';
         const c = person(); if (!c || F.r2ids.indexOf(c) < 0) return 'Choose the contestant coming forward.';
         if (F.r2.res[c]) return 'That contestant has already taken the quick-fire round.';
-        const queue = F.r2.pool.splice(0, Math.max(1, F.r2.per)); if (!queue.length) return 'There are no round 2 words left. Add more under Words.';
+        /* the words left are shared between those still to come, so words added during the round are used */
+        const queue = F.r2.pool.splice(0, Math.max(1, Math.floor(F.r2.pool.length / Math.max(1, F.r2ids.filter((x) => !F.r2.res[x]).length)))); if (!queue.length) return 'There are no round 2 words left. Add more under Words.';
         live = { kind: 'r2', level, c, queue, words: [], ok: 0, phase: 'ready', deadline: 0, left: 0, paused: false, pending: null, last: null }; lastTurn = null; return save(), null;
       }
       case 'r2-start': if (!is('r2') || live.phase !== 'ready') return 'Call a contestant first.'; live.phase = 'open'; live.deadline = Date.now() + R2_MS; return null;
@@ -462,7 +468,7 @@ module.exports = function (getDb, save, settle) {
           live.words.push({ id: live.pending, ok }); if (ok) live.ok += 1; live.last = reveal(live.pending, ok, live.c); live.pending = null; return null;
         }
         const id = live.queue[live.words.length]; live.words.push({ id, ok }); if (ok) live.ok += 1; live.last = reveal(id, ok, live.c);
-        if (live.words.length >= live.queue.length) live.phase = 'over';
+        if (live.words.length >= live.queue.length) { const extra = F.r2.pool.splice(0, 10); if (extra.length) { live.queue = live.queue.concat(extra); save(); } else live.phase = 'over'; }
         return null;
       }
       case 'r2-end': if (!is('r2') || live.phase !== 'open') return 'The clock is not running.'; timeUp(); return null;
@@ -584,16 +590,19 @@ module.exports = function (getDb, save, settle) {
       if (a !== 'import') return send(res, 400, { error: 'Unknown action' }), true;
       if (sheet.problems.length || !sheet.words.length) return send(res, 400, Object.assign(out, { error: 'Fix the rows listed, then import again. Nothing was changed.' })), true;
       /* a bee that has started (or has a turn in progress) keeps its words: the sheet may only add to them. Every word already
-         in the list must still be there in its stage; new preliminary words go on the end of the board, new spare words are
-         there for the next tie */
+         in the list must still be there in its stage; new preliminary words go on the end of the board, new round 2 words
+         join the quick fire of a final still in round 1 or 2, new spare words are there for the next tie */
       const busy = levels.filter((l) => (live && live.level === l) || ((Object.keys(St(l).pre).length || St(l).final) && !St(l).published));
       const byId = {}; sheet.words.forEach((w) => { byId[w.id] = w; });
       const lost = Z().bank.filter((w) => busy.indexOf(w.level) > -1 && !(byId[w.id] && byId[w.id].stage === w.stage && byId[w.id].group === w.group));
       if (lost.length) return send(res, 409, { error: 'The ' + busy.join(' and ') + ' spelling bee has started, so words can only be added now. Keep every word already in the list in its stage (' + lost.length + (lost.length === 1 ? ' is' : ' are') + ' missing or moved, for example “' + lost[0].word + '”), add the new rows, then import again. Nothing was changed.' }), true;
+      const was = new Set(Z().bank.map((w) => w.id));
       Z().bank = Z().bank.filter((w) => levels.indexOf(w.level) < 0).concat(sheet.words);
       levels.forEach((l) => {
         const S = St(l);
         if (busy.indexOf(l) < 0) { S.board = null; S.gone = []; return; }
+        /* new quick-fire words join a final that has not finished round 2 */
+        if (S.final && (S.final.stage === 'r1' || S.final.stage === 'r2')) S.final.r2.pool = S.final.r2.pool.concat(shuffle(sheet.words.filter((w) => w.level === l && w.stage === 'Round 2' && !was.has(w.id)).map((w) => w.id)));
         if (S.board) { const on = new Set(S.board); S.board = S.board.concat(shuffle(sheet.words.filter((w) => w.level === l && w.stage === 'Preliminary' && !on.has(w.id)).map((w) => w.id))); }
       });
       const db = getDb(); db.activity.unshift({ who: clean(body.by, 60) || 'Officer', what: 'Imported ' + sheet.words.length + ' spelling bee words (' + levels.join(' and ') + ')', when: new Date().toISOString() }); db.activity.length = Math.min(db.activity.length, 300); db.version += 1;

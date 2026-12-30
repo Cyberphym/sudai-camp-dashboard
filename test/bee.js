@@ -30,7 +30,7 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
     await start();
     const full = await call('GET', '/api/state', null, officer), pub = await call('GET', '/api/state');
     check('words are not part of the data sent to officers or the public', full.d.access === 'full' && !('bee' in full.d) && !('bee' in pub.d) && full.raw.indexOf('"Round 3"') < 0);
-    check('the word file has the committee’s words for each level and nothing short', bank.length === 653 && [['Junior', 343, 155, 58, 85], ['Senior', 310, 135, 70, 60]].every((x) => { const s = bee.summary(bank, x[0]); return s.total === x[1] && s.prelim === x[2] && s.r1 === 30 && s.r2 === x[3] && s.r3 === 15 && s.spare === x[4] && !s.short.length; }));
+    check('the word file has the committee’s words for each level and nothing short', bank.length === 913 && [['Junior', 343, 155, 58, 85], ['Senior', 570, 135, 300, 90]].every((x) => { const s = bee.summary(bank, x[0]); return s.total === x[1] && s.prelim === x[2] && s.r1 === 30 && s.r2 === x[3] && s.r3 === 15 && s.spare === x[4] && !s.short.length; }));
     check('the console needs the access code', (await call('GET', '/api/bee/host?level=Junior')).status === 403 && (await call('POST', '/api/bee/host', { code: 'nope', action: 'reset' })).status === 403);
     check('a sheet with mistakes is reported row by row and not imported', (await call('POST', '/api/bee/bank', { code: 'testcode', action: 'import', csv: 'Level,Stage,Group,Word\nJunior,Round 1,,apple\nJunior,Preliminary,,b4d\nMiddle,Spare,,pear\n' })).d.problems.length === 3);
 
@@ -110,6 +110,12 @@ const screen = async () => (await call('GET', '/api/bee/screen'));
     check('a round cannot be closed before enough have had a turn', /At least two/.test((await host('round-close')).error || ''));
     /* only two of the three take the quick fire: the round can still be closed, and the third goes out */
     const r2 = [3, 2];
+    {
+      hv = await host('r2-call', { c: order[0] }); const first = hv.live.word.text;
+      await host('cancel'); hv = await host('r2-call', { c: order[0] });
+      check('a cancelled quick-fire turn gives its words back', hv.live.word.text === first);
+      hv = await host('cancel');
+    }
     for (let i = 0; i < 2; i++) {
       hv = await host('r2-call', { c: order[i] });
       if (i === 0) check('quick-fire words cannot be marked before the clock starts', /clock/.test((await host('r2-mark', { ok: true })).error || ''));
