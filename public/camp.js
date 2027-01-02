@@ -682,14 +682,26 @@
   }
 
   var lb = { tab: 'zone' };
+  /* the 39 zones at the 36th ITC, from the Registry Department's report (Lawal, 2 Jan 2027): the zones' medal table, on the page and
+     on the image, lists all of them, those without a medal level on the last place. "Robiyan 2" is in the report but not in the
+     zone list (its "Robiyan 1" is Robiyan, "Agbado 1" Agbado and "Agbado 2" Agbado 2-Arije). Replace it after each camp. */
+  var AT_CAMP = ['Ado-Odo', 'Agbara', 'Atan', 'Ibereko/Badagry', 'Idiroko', 'Ijoko', 'Iyana-Iyesi', 'Kajola', 'Otta', 'Robiyan', 'Robiyan 2', 'Sango', 'Agbado', 'Agbado 2-Arije', 'Agege', 'Ijede', 'Mushin', 'Ojokoro', 'Olowora', 'Oshodi',
+    'Aiyetoro-Itele', 'Ajah/Ibeju Lekki', 'Eko 1', 'Eko 2', 'Estate Ipaja', 'Idimu', 'Igbesa', 'Sabo Oniba', 'Shasha', 'Akure', 'Ibadan 1', 'Ibadan 2', 'Kwara', 'Abeokuta 1', 'Akute', 'Ifo', 'Ilepa', 'Mowe Ibafo', 'Papa'];
+  function lbRows(tab) {
+    var rows = standings(tab); if (tab !== 'zone' || !rows.length) return rows;
+    var have = {}; rows.forEach(function (r) { have[r.key] = 1; });
+    var last = rows.length + 1;
+    AT_CAMP.filter(function (z) { return !have[z]; }).sort().forEach(function (z) { rows.push({ key: z, g: 0, s: 0, b: 0, n: 0, p: 0, pos: last }); });
+    return rows;
+  }
   view.leaderboard = function () {
     var hasHouse = db.participants.some(function (p) { return p.house; }), tabs = [['zone', 'Zones'], ['house', 'Houses'], ['person', 'Individuals']].filter(function (t) { return t[0] !== 'house' || hasHouse; });
     if (!tabs.some(function (t) { return t[0] === lb.tab; })) lb.tab = 'zone';
-    var rows = standings(lb.tab), done = db.competitions.filter(function (c) { return c.status === 'Completed'; }).length;
+    var rows = lbRows(lb.tab), done = db.competitions.filter(function (c) { return c.status === 'Completed'; }).length;
     var name = function (r) { if (lb.tab !== 'person') return esc(r.key); var p = byId('participants', r.key); return p ? esc(p.name) + ' <span class="rowlist__meta">' + esc(p.zone) + '</span>' : 'Removed participant'; };
     return head('Leaderboard', 'Medal table', RANK_RULE + '. From the ' + done + ' completed competition' + (done === 1 ? '' : 's') + ' of ' + db.competitions.length + '.', '<button class="btn btn--quiet" id="lb-print">Print</button>') +
       '<div class="tabs">' + tabs.map(function (t) { return '<button class="tab' + (t[0] === lb.tab ? ' is-active' : '') + '" data-lb="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<section class="card">' + (rows.length ? '<div class="table-wrap"><table class="results medal-table"><thead><tr><th>Position</th><th>' + (lb.tab === 'zone' ? 'Zone' : lb.tab === 'house' ? 'House' : 'Participant') + '</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Total</th><th>Points</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr' + (r.pos <= 3 ? ' class="is-top"' : '') + '><td><span class="pos pos--' + (r.pos <= 3 ? r.pos : 0) + '">' + ord(r.pos) + '</span></td><td data-main><span class="cell-title">' + name(r) + '</span></td><td data-l="Gold"><i class="m m--1">' + r.g + '</i></td><td data-l="Silver"><i class="m m--2">' + r.s + '</i></td><td data-l="Bronze"><i class="m m--3">' + r.b + '</i></td><td data-l="Total">' + r.n + '</td><td data-l="Points"><b>' + r.p + '</b></td>' +
+      '<section class="card">' + (rows.length ? '<div class="table-wrap"><table class="results medal-table"><thead><tr><th>Position</th><th>' + (lb.tab === 'zone' ? 'Zone' : lb.tab === 'house' ? 'House' : 'Participant') + '</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Total</th><th>Points</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr' + (r.p && r.pos <= 3 ? ' class="is-top"' : '') + '><td><span class="pos pos--' + (r.p && r.pos <= 3 ? r.pos : 0) + '">' + ord(r.pos) + '</span></td><td data-main><span class="cell-title">' + name(r) + '</span></td><td data-l="Gold"><i class="m m--1">' + r.g + '</i></td><td data-l="Silver"><i class="m m--2">' + r.s + '</i></td><td data-l="Bronze"><i class="m m--3">' + r.b + '</i></td><td data-l="Total">' + r.n + '</td><td data-l="Points"><b>' + r.p + '</b></td>' +
         /* phones: the three medals in one line under the name (hidden on wider screens) */
         '<td class="mt-medals"><span><i class="m m--1">' + r.g + '</i> gold</span><span><i class="m m--2">' + r.s + '</i> silver</span><span><i class="m m--3">' + r.b + '</i> bronze</span></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty"><b>No medals yet</b>The table fills in when the first competition is marked as completed.</div>') + '</section>';
   };
@@ -703,13 +715,7 @@
   function lbPrint() {
     if (!window.CAMP_SPORT || !window.CAMP_SPORT.medals) { window.print(); return; }
     var done = db.competitions.filter(function (c) { return c.status === 'Completed'; }).length;
-    var rows = standings(lb.tab).map(function (r) { var p = lb.tab === 'person' ? byId('participants', r.key) : null; return { pos: r.pos, name: lb.tab === 'person' ? (p ? p.name : 'Removed participant') : r.key, sub: p ? p.zone : '', g: r.g, s: r.s, b: r.b, n: r.n, p: r.p }; });
-    /* the zones' sheet lists every zone at camp (a delegate on the list or an entry in a competition), those without a medal level on the last place */
-    if (lb.tab === 'zone') {
-      var have = {}, at = {}; rows.forEach(function (r) { have[r.name] = 1; });
-      db.participants.forEach(function (p) { if (p.zone) at[p.zone] = 1; }); db.entries.forEach(function (e) { if (e.zone) at[e.zone] = 1; });
-      db.zones.map(function (z) { return z.name; }).filter(function (z) { return at[z] && !have[z]; }).sort().forEach(function (z) { rows.push({ pos: rows.length && rows[rows.length - 1].p === 0 ? rows[rows.length - 1].pos : rows.length + 1, name: z, sub: '', g: 0, s: 0, b: 0, n: 0, p: 0 }); });
-    }
+    var rows = lbRows(lb.tab).map(function (r) { var p = lb.tab === 'person' ? byId('participants', r.key) : null; return { pos: r.pos, name: lb.tab === 'person' ? (p ? p.name : 'Removed participant') : r.key, sub: p ? p.zone : '', g: r.g, s: r.s, b: r.b, n: r.n, p: r.p }; });
     window.CAMP_SPORT.medals({ group: lb.tab === 'zone' ? 'Zones' : lb.tab === 'house' ? 'Houses' : 'Individuals', label: lb.tab === 'zone' ? 'Zone' : lb.tab === 'house' ? 'House' : 'Participant', done: done, total: db.competitions.length, pts: PTS, last: lb.tab === 'zone' ? LAST_YEAR : null, rows: rows });
   }
 
