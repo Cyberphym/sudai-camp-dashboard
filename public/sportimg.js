@@ -295,7 +295,7 @@
         var x = cv.getContext('2d'); x.drawImage(got[0], 0, 0, 1080, 1350);
         header(x, { name: 'Medal table' }, d.group + '  ·  After ' + d.done + ' of ' + d.total + ' competitions' + (pages > 1 ? '  ·  Page ' + (i + 1) + ' of ' + pages : ''));
         var end = medalPage(x, d, d.rows.slice(i * per, (i + 1) * per));
-        if (end < 1190) { x.textAlign = 'center'; x.font = '700 21px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.45)'; x.shadowBlur = 8; x.fillText('Gold 4 points  ·  Silver 2 points  ·  Bronze 1 point', 540, Math.min(1228, end + 44)); x.shadowColor = 'transparent'; }
+        if (end < 1190) { x.textAlign = 'center'; x.font = '700 21px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.45)'; x.shadowBlur = 8; x.fillText('Gold 5 points  ·  Silver 3 points  ·  Bronze 1 point', 540, Math.min(1228, end + 44)); x.shadowColor = 'transparent'; }
         try { urls.push(cv.toDataURL('image/jpeg', 0.92)); } catch (e) { C.toast('This browser could not make the image'); return; }
       }
       var body = urls.map(function (u, i) { return '<img class="gm-shot" src="' + u + '" alt="Medal table' + (pages > 1 ? ', page ' + (i + 1) : '') + '">' + (pages > 1 ? '<p class="gm-note" style="text-align:center;margin:8px 0 18px"><a class="link" download="' + base + '-' + (i + 1) + '.jpg" href="' + u + '">Download page ' + (i + 1) + '</a></p>' : ''); }).join('');

@@ -170,10 +170,10 @@
     var rest = list.filter(function (e) { return scored.indexOf(e) < 0; }); rest.forEach(function (e) { e._pos = 0; });
     return scored.concat(rest);
   }
-  /* medal table across completed competitions, grouped by zone, house or individual. Ranked by points, where 1 gold = 2 silver
-     and 1 silver = 2 bronze (gold 4, silver 2, bronze 1); on equal points, more golds first, then more silvers */
-  var PTS = { g: 4, s: 2, b: 1 };
-  var RANK_RULE = 'Ranked by points: gold 4, silver 2, bronze 1 (1 gold is worth 2 silver, 1 silver is worth 2 bronze). On equal points, more golds go first, then more silvers';
+  /* medal table across completed competitions, grouped by zone, house or individual. Ranked by points (gold 5, silver 3, bronze 1;
+     Lawal, 2 Jan 2027, it was 4, 2 and 1); on equal points, more golds first, then more silvers */
+  var PTS = { g: 5, s: 3, b: 1 };
+  var RANK_RULE = 'Ranked by points: gold 5, silver 3, bronze 1. On equal points, more golds go first, then more silvers';
   function standings(group) {
     var map = {};
     db.competitions.filter(function (c) { return c.status === 'Completed'; }).forEach(function (c) {
