@@ -246,11 +246,13 @@
   }
   /* The medal table as one image (the Leaderboard page's Print button; Lawal, 2 Jan 2027: one page, laid out like the Gift/Medal
      ranking sheets of the 34th and 35th ITC): the table style of the handbook's meal ticket page (white card, blue header row, pale
-     ruled rows) on the camp board, with the points of each medal beside its count. d = { group, label, done, total, pts: { g, s, b },
+     ruled rows) on the camp board, with the points of each medal beside its count and, for zones, last year's points and rank
+     (d.last = { zone: [points, rank] }; a zone not in it reads "Not on the board"). d = { group, label, done, total, pts: { g, s, b }, last,
      rows: [{ pos, name, sub, g, s, b, n, p }] }; the rows shrink to fit, and only a table of more than 50 rows makes a second image. */
   var MCHIP = ['#f6d77a', '#d9dde3', '#e8b98f'], MBOTTOM = 1238;
   function medalPage(x, d, rows) {
-    var P = d.pts || { g: 5, s: 3, b: 1 }, MCOL = [['RANK', 80], ['', 0], ['GOLD', 74], ['POINT', 74, P.g], ['SILVER', 74], ['POINT', 74, P.s], ['BRONZE', 74], ['POINT', 74, P.b], ['TOTAL', 92]];
+    var P = d.pts || { g: 5, s: 3, b: 1 }, L = d.last, cw0 = L ? 66 : 74, MCOL = [['RANK', L ? 64 : 80], ['', 0], ['GOLD', cw0], ['POINT', cw0, '(' + P.g + ')'], ['SILVER', cw0], ['POINT', cw0, '(' + P.s + ')'], ['BRONZE', cw0], ['POINT', cw0, '(' + P.b + ')'], ['TOTAL', L ? 80 : 92]];
+    if (L) MCOL.push(['LAST YEAR', 78, 'POINTS'], ['LAST YEAR', 86, 'RANK']);
     var PAD = 12, HH = 58, a = X0 + PAD, w = CW - PAD * 2, avail = MBOTTOM - TOP - PAD * 2 - HH, rh = Math.max(14, Math.min(56, Math.floor(avail / rows.length))), th = HH + rh * rows.length, top = TOP + PAD;
     var cols = MCOL.map(function (c) { return c[1]; }); cols[1] = w - cols.reduce(function (n, v) { return n + v; }, 0);
     var at = function (i) { return a + cols.slice(0, i).reduce(function (n, v) { return n + v; }, 0); }, fs = Math.max(10, Math.min(24, Math.round(rh * 0.6)));
@@ -261,11 +263,11 @@
     MCOL.forEach(function (c, i) {
       var cx = at(i) + cols[i] / 2, my = top + HH / 2 + 1, chip = i === 2 ? 0 : i === 4 ? 1 : i === 6 ? 2 : -1;
       x.font = '800 15px ' + HF;
-      if (chip > -1) { rrect(x, at(i) + 5, my - 15, cols[i] - 10, 30, 6); x.fillStyle = MCHIP[chip]; x.fill(); x.fillStyle = '#1d1c4f'; x.textAlign = 'center'; x.fillText(c[0], cx, my); return; }
+      if (chip > -1) { if (L) x.font = '800 13px ' + HF; rrect(x, at(i) + 4, my - 15, cols[i] - 8, 30, 6); x.fillStyle = MCHIP[chip]; x.fill(); x.fillStyle = '#1d1c4f'; x.textAlign = 'center'; x.fillText(c[0], cx, my); return; }
       x.fillStyle = '#ffffff';
       if (i === 1) { x.textAlign = 'left'; x.font = '800 17px ' + HF; x.fillText(String(d.label).toUpperCase(), at(i) + 16, my); return; }
       x.textAlign = 'center';
-      if (c[2] != null) { x.fillText(c[0], cx, my - 10); x.fillText('(' + c[2] + ')', cx, my + 10); } else { x.font = '800 17px ' + HF; x.fillText(c[0], cx, my); }
+      if (c[2] != null) { if (i > 8) x.font = '800 13px ' + HF; x.fillText(c[0], cx, my - 10); x.fillText(c[2], cx, my + 10); } else { x.font = '800 17px ' + HF; x.fillText(c[0], cx, my); }
     });
     rows.forEach(function (r, k) {
       var y = top + HH + k * rh, mid = y + rh / 2 + 1, pt = [r.g * P.g, r.s * P.s, r.b * P.b];
@@ -280,6 +282,13 @@
         x.font = '700 ' + fs + 'px ' + HF; x.fillStyle = pt[i] ? '#1d1c4f' : '#8a97ad'; x.fillText(String(pt[i]), at(ci + 1) + cols[ci + 1] / 2, mid);
       });
       x.font = '800 ' + Math.round(fs * 1.08) + 'px ' + HF; x.fillStyle = r.p ? '#0a75b8' : '#8a97ad'; x.fillText(String(r.p), at(8) + cols[8] / 2, mid);
+      if (L) {
+        var ly = L[r.name]; x.fillStyle = '#8f1d1d';
+        x.font = '700 ' + fs + 'px ' + HF; x.fillText(ly ? String(ly[0]) : '-', at(9) + cols[9] / 2, mid);
+        if (ly) x.fillText(C.ord(ly[1]), at(10) + cols[10] / 2, mid);
+        else if (rh >= 26) { var nf = Math.min(13, Math.round(rh * 0.36)); x.font = '700 ' + nf + 'px ' + HF; x.fillText('Not on', at(10) + cols[10] / 2, mid - nf * 0.55); x.fillText('the board', at(10) + cols[10] / 2, mid + nf * 0.55); }
+        else { x.font = '700 9px ' + HF; x.fillText('Not on the board', at(10) + cols[10] / 2, mid); }
+      }
     });
     x.strokeStyle = '#b9d9f2'; x.lineWidth = 1; x.beginPath();
     for (var k = 1; k <= rows.length; k++) { x.moveTo(a, top + HH + k * rh - 0.5); x.lineTo(a + w, top + HH + k * rh - 0.5); }
@@ -303,7 +312,7 @@
       for (var i = 0; i < pages; i++) {
         var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
         var x = cv.getContext('2d'); x.drawImage(got[0], 0, 0, 1080, 1350);
-        header(x, { name: 'Medal table' }, d.group + '  ·  After ' + d.done + ' of ' + d.total + ' competitions' + (pages > 1 ? '  ·  Page ' + (i + 1) + ' of ' + pages : ''));
+        header(x, { name: 'Medal table' }, (d.group === 'Zones' ? 'Zonal Rankings' : d.group === 'Houses' ? 'House Rankings' : 'Individual Rankings') + (pages > 1 ? '  ·  Page ' + (i + 1) + ' of ' + pages : ''));
         medalPage(x, d, d.rows.slice(i * per, (i + 1) * per));
         try { urls.push(cv.toDataURL('image/jpeg', 0.92)); } catch (e) { C.toast('This browser could not make the image'); return; }
       }

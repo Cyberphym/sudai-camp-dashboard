@@ -695,6 +695,11 @@
   };
 
   /* Print on the Leaderboard page: the table of the tab being shown, as images on the camp board (medals() in sportimg.js) */
+  /* the Gift/Medal ranking of the 35th ITC (the committee's sheet, Lawal, 2 Jan 2027), shown beside this year's on the zones' medal
+     table image: zone: [points, rank]. Zones not on that sheet read "Not on the board". Replace it after each camp. */
+  var LAST_YEAR = { 'Agege': [41, 1], 'Shasha': [38, 2], 'Estate Ipaja': [28, 3], 'Otta': [17, 4], 'Idimu': [16, 5], 'Ojokoro': [15, 6], 'Olowora': [15, 7], 'Aiyetoro-Itele': [12, 8], 'Ijoko': [11, 9], 'Sabo Oniba': [7, 10],
+    'Agbara': [6, 11], 'Robiyan': [6, 12], 'Mowe Ibafo': [6, 13], 'Agbado': [6, 14], 'Eko 2': [5, 15], 'Mushin': [5, 16], 'Igbesa': [2, 17], 'Eko 1': [1, 18], 'Iyana-Iyesi': [1, 19], 'Ajah/Ibeju Lekki': [0, 20], 'Ilepa': [0, 21], 'Atan': [0, 22],
+    'Ibadan 3': [0, 23], 'Ijede': [0, 24], 'Ifo': [0, 25], 'Ado-Odo': [0, 26], 'Abeokuta 2': [0, 27], 'Minna-Abuja': [0, 28], 'Idiroko': [0, 29], 'Ibereko/Badagry': [0, 30], 'Sango': [0, 31], 'Oshodi': [0, 32], 'Ibadan 1': [0, 33], 'Papa': [0, 34] };
   function lbPrint() {
     if (!window.CAMP_SPORT || !window.CAMP_SPORT.medals) { window.print(); return; }
     var done = db.competitions.filter(function (c) { return c.status === 'Completed'; }).length;
@@ -705,7 +710,7 @@
       db.participants.forEach(function (p) { if (p.zone) at[p.zone] = 1; }); db.entries.forEach(function (e) { if (e.zone) at[e.zone] = 1; });
       db.zones.map(function (z) { return z.name; }).filter(function (z) { return at[z] && !have[z]; }).sort().forEach(function (z) { rows.push({ pos: rows.length && rows[rows.length - 1].p === 0 ? rows[rows.length - 1].pos : rows.length + 1, name: z, sub: '', g: 0, s: 0, b: 0, n: 0, p: 0 }); });
     }
-    window.CAMP_SPORT.medals({ group: lb.tab === 'zone' ? 'Zones' : lb.tab === 'house' ? 'Houses' : 'Individuals', label: lb.tab === 'zone' ? 'Zone' : lb.tab === 'house' ? 'House' : 'Participant', done: done, total: db.competitions.length, pts: PTS, rows: rows });
+    window.CAMP_SPORT.medals({ group: lb.tab === 'zone' ? 'Zones' : lb.tab === 'house' ? 'Houses' : 'Individuals', label: lb.tab === 'zone' ? 'Zone' : lb.tab === 'house' ? 'House' : 'Participant', done: done, total: db.competitions.length, pts: PTS, last: lb.tab === 'zone' ? LAST_YEAR : null, rows: rows });
   }
 
   view.settings = function () {
