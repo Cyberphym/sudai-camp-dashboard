@@ -698,8 +698,14 @@
   function lbPrint() {
     if (!window.CAMP_SPORT || !window.CAMP_SPORT.medals) { window.print(); return; }
     var done = db.competitions.filter(function (c) { return c.status === 'Completed'; }).length;
-    window.CAMP_SPORT.medals({ group: lb.tab === 'zone' ? 'Zones' : lb.tab === 'house' ? 'Houses' : 'Individuals', label: lb.tab === 'zone' ? 'Zone' : lb.tab === 'house' ? 'House' : 'Participant', done: done, total: db.competitions.length,
-      rows: standings(lb.tab).map(function (r) { var p = lb.tab === 'person' ? byId('participants', r.key) : null; return { pos: r.pos, name: lb.tab === 'person' ? (p ? p.name : 'Removed participant') : r.key, sub: p ? p.zone : '', g: r.g, s: r.s, b: r.b, n: r.n, p: r.p }; }) });
+    var rows = standings(lb.tab).map(function (r) { var p = lb.tab === 'person' ? byId('participants', r.key) : null; return { pos: r.pos, name: lb.tab === 'person' ? (p ? p.name : 'Removed participant') : r.key, sub: p ? p.zone : '', g: r.g, s: r.s, b: r.b, n: r.n, p: r.p }; });
+    /* the zones' sheet lists every zone at camp (a delegate on the list or an entry in a competition), those without a medal level on the last place */
+    if (lb.tab === 'zone') {
+      var have = {}, at = {}; rows.forEach(function (r) { have[r.name] = 1; });
+      db.participants.forEach(function (p) { if (p.zone) at[p.zone] = 1; }); db.entries.forEach(function (e) { if (e.zone) at[e.zone] = 1; });
+      db.zones.map(function (z) { return z.name; }).filter(function (z) { return at[z] && !have[z]; }).sort().forEach(function (z) { rows.push({ pos: rows.length && rows[rows.length - 1].p === 0 ? rows[rows.length - 1].pos : rows.length + 1, name: z, sub: '', g: 0, s: 0, b: 0, n: 0, p: 0 }); });
+    }
+    window.CAMP_SPORT.medals({ group: lb.tab === 'zone' ? 'Zones' : lb.tab === 'house' ? 'Houses' : 'Individuals', label: lb.tab === 'zone' ? 'Zone' : lb.tab === 'house' ? 'House' : 'Participant', done: done, total: db.competitions.length, pts: PTS, rows: rows });
   }
 
   view.settings = function () {

@@ -244,32 +244,42 @@
       C.modal(title, '<img class="gm-shot" src="' + url + '" alt="' + C.esc(d.name + ' ' + name) + '"><p class="gm-note">If the download does not start, press and hold the picture to save it.</p>', '<button class="btn btn--quiet" data-close>Close</button><a class="btn btn--primary" download="' + file + '" href="' + url + '">Download</a>');
     }, function () { C.toast('Could not load the image background. Check your connection.'); });
   }
-  /* The medal table as images (the Leaderboard page's Print button): the table style of the handbook's meal ticket page
-     (white card, blue header row, pale ruled rows) on the camp board. d = { group, label, done, total, rows: [{ pos, name, sub, g, s, b, n, p }] };
-     20 rows to an image, so a long table makes several. */
-  var MCOL = [['POSITION', 112], ['', 0], ['GOLD', 100], ['SILVER', 100], ['BRONZE', 100], ['TOTAL', 100], ['POINTS', 118]], MCHIP = ['#f6d77a', '#d9dde3', '#e8b98f'];
+  /* The medal table as one image (the Leaderboard page's Print button; Lawal, 2 Jan 2027: one page, laid out like the Gift/Medal
+     ranking sheets of the 34th and 35th ITC): the table style of the handbook's meal ticket page (white card, blue header row, pale
+     ruled rows) on the camp board, with the points of each medal beside its count. d = { group, label, done, total, pts: { g, s, b },
+     rows: [{ pos, name, sub, g, s, b, n, p }] }; the rows shrink to fit, and only a table of more than 50 rows makes a second image. */
+  var MCHIP = ['#f6d77a', '#d9dde3', '#e8b98f'], MBOTTOM = 1238;
   function medalPage(x, d, rows) {
-    var PAD = 12, HH = 54, a = X0 + PAD, w = CW - PAD * 2, avail = BOTTOM - TOP - PAD * 2 - HH, rh = Math.max(30, Math.min(56, Math.floor(avail / rows.length))), th = HH + rh * rows.length, top = TOP + PAD;
+    var P = d.pts || { g: 5, s: 3, b: 1 }, MCOL = [['RANK', 80], ['', 0], ['GOLD', 74], ['POINT', 74, P.g], ['SILVER', 74], ['POINT', 74, P.s], ['BRONZE', 74], ['POINT', 74, P.b], ['TOTAL', 92]];
+    var PAD = 12, HH = 58, a = X0 + PAD, w = CW - PAD * 2, avail = MBOTTOM - TOP - PAD * 2 - HH, rh = Math.max(14, Math.min(56, Math.floor(avail / rows.length))), th = HH + rh * rows.length, top = TOP + PAD;
     var cols = MCOL.map(function (c) { return c[1]; }); cols[1] = w - cols.reduce(function (n, v) { return n + v; }, 0);
-    var at = function (i) { return a + cols.slice(0, i).reduce(function (n, v) { return n + v; }, 0); }, fs = Math.min(24, Math.round(rh * 0.46));
+    var at = function (i) { return a + cols.slice(0, i).reduce(function (n, v) { return n + v; }, 0); }, fs = Math.max(10, Math.min(24, Math.round(rh * 0.6)));
     x.shadowColor = 'rgba(8,8,51,.3)'; x.shadowBlur = 18; x.shadowOffsetY = 8; rrect(x, X0, TOP, CW, th + PAD * 2, 16); x.fillStyle = '#ffffff'; x.fill(); x.shadowColor = 'transparent';
     x.save(); rrect(x, a, top, w, th, 12); x.clip();
     var g = x.createLinearGradient(a, 0, a + w, 0); g.addColorStop(0, '#3e4095'); g.addColorStop(1, '#0082c6'); x.fillStyle = g; x.fillRect(a, top, w, HH);
-    x.font = '800 17px ' + HF; x.fillStyle = '#ffffff'; x.textBaseline = 'middle';
-    MCOL.forEach(function (c, i) { var name = i === 1 ? String(d.label).toUpperCase() : c[0]; x.textAlign = i === 1 ? 'left' : 'center'; x.fillText(name, i === 1 ? at(i) + 16 : at(i) + cols[i] / 2, top + HH / 2 + 1); });
+    x.textBaseline = 'middle';
+    MCOL.forEach(function (c, i) {
+      var cx = at(i) + cols[i] / 2, my = top + HH / 2 + 1, chip = i === 2 ? 0 : i === 4 ? 1 : i === 6 ? 2 : -1;
+      x.font = '800 15px ' + HF;
+      if (chip > -1) { rrect(x, at(i) + 5, my - 15, cols[i] - 10, 30, 6); x.fillStyle = MCHIP[chip]; x.fill(); x.fillStyle = '#1d1c4f'; x.textAlign = 'center'; x.fillText(c[0], cx, my); return; }
+      x.fillStyle = '#ffffff';
+      if (i === 1) { x.textAlign = 'left'; x.font = '800 17px ' + HF; x.fillText(String(d.label).toUpperCase(), at(i) + 16, my); return; }
+      x.textAlign = 'center';
+      if (c[2] != null) { x.fillText(c[0], cx, my - 10); x.fillText('(' + c[2] + ')', cx, my + 10); } else { x.font = '800 17px ' + HF; x.fillText(c[0], cx, my); }
+    });
     rows.forEach(function (r, k) {
-      var y = top + HH + k * rh, mid = y + rh / 2 + 1;
+      var y = top + HH + k * rh, mid = y + rh / 2 + 1, pt = [r.g * P.g, r.s * P.s, r.b * P.b];
       x.fillStyle = k % 2 ? '#f4faff' : '#ffffff'; x.fillRect(a, y, w, rh);
-      x.textAlign = 'center'; x.font = '800 ' + fs + 'px ' + HF; x.fillStyle = r.pos <= 3 ? '#e2231a' : '#1d1c4f'; x.fillText(C.ord(r.pos), at(0) + cols[0] / 2, mid);
+      x.textAlign = 'center'; x.font = '800 ' + fs + 'px ' + HF; x.fillStyle = r.p && r.pos <= 3 ? '#e2231a' : '#1d1c4f'; x.fillText(String(r.pos), at(0) + cols[0] / 2, mid);
       x.textAlign = 'left'; x.fillStyle = '#1d1c4f'; var nm = fit(x, r.name, cols[1] - 28); x.fillText(nm, at(1) + 16, mid);
-      if (r.sub) { var used = x.measureText(nm).width + 14; x.font = '600 ' + Math.round(fs * 0.78) + 'px ' + HF; x.fillStyle = '#5b6b86'; if (cols[1] - 28 - used > 60) x.fillText(fit(x, r.sub, cols[1] - 28 - used), at(1) + 16 + used, mid); }
+      if (r.sub) { var used = x.measureText(nm).width + 12; x.font = '600 ' + Math.round(fs * 0.78) + 'px ' + HF; x.fillStyle = '#5b6b86'; if (cols[1] - 28 - used > 50) x.fillText(fit(x, r.sub, cols[1] - 28 - used), at(1) + 16 + used, mid); }
       [r.g, r.s, r.b].forEach(function (v, i) {
-        var cw = Math.min(58, cols[i + 2] - 30), chh = Math.min(34, rh - 10), cx = at(i + 2) + cols[i + 2] / 2;
-        rrect(x, cx - cw / 2, y + (rh - chh) / 2, cw, chh, chh / 2); x.fillStyle = MCHIP[i]; x.globalAlpha = v ? 1 : 0.4; x.fill(); x.globalAlpha = 1;
-        x.textAlign = 'center'; x.font = '800 ' + Math.round(fs * 0.9) + 'px ' + HF; x.fillStyle = '#1d1c4f'; x.fillText(String(v), cx, mid);
+        var ci = 2 + i * 2, cw = Math.min(52, cols[ci] - 22), chh = Math.max(12, Math.min(32, rh - 6)), cx = at(ci) + cols[ci] / 2;
+        rrect(x, cx - cw / 2, y + (rh - chh) / 2, cw, chh, chh / 2); x.fillStyle = MCHIP[i]; x.globalAlpha = v ? 1 : 0.35; x.fill(); x.globalAlpha = 1;
+        x.textAlign = 'center'; x.font = '800 ' + fs + 'px ' + HF; x.fillStyle = '#1d1c4f'; x.fillText(String(v), cx, mid);
+        x.font = '700 ' + fs + 'px ' + HF; x.fillStyle = pt[i] ? '#1d1c4f' : '#8a97ad'; x.fillText(String(pt[i]), at(ci + 1) + cols[ci + 1] / 2, mid);
       });
-      x.textAlign = 'center'; x.font = '700 ' + fs + 'px ' + HF; x.fillStyle = '#1d1c4f'; x.fillText(String(r.n), at(5) + cols[5] / 2, mid);
-      x.font = '800 ' + Math.round(fs * 1.08) + 'px ' + HF; x.fillStyle = '#0a75b8'; x.fillText(String(r.p), at(6) + cols[6] / 2, mid);
+      x.font = '800 ' + Math.round(fs * 1.08) + 'px ' + HF; x.fillStyle = r.p ? '#0a75b8' : '#8a97ad'; x.fillText(String(r.p), at(8) + cols[8] / 2, mid);
     });
     x.strokeStyle = '#b9d9f2'; x.lineWidth = 1; x.beginPath();
     for (var k = 1; k <= rows.length; k++) { x.moveTo(a, top + HH + k * rh - 0.5); x.lineTo(a + w, top + HH + k * rh - 0.5); }
@@ -289,13 +299,12 @@
     if (!d || !d.rows || !d.rows.length) { C.toast('No medals yet'); return; }
     C.toast('Preparing the image…');
     Promise.all([loadBg(), fonts()]).then(function (got) {
-      var pages = Math.ceil(d.rows.length / 20), per = Math.ceil(d.rows.length / pages), urls = [], base = ('medal table ' + d.group).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      var pages = Math.ceil(d.rows.length / 50), per = Math.ceil(d.rows.length / pages), urls = [], base = ('medal table ' + d.group).toLowerCase().replace(/[^a-z0-9]+/g, '-');
       for (var i = 0; i < pages; i++) {
         var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
         var x = cv.getContext('2d'); x.drawImage(got[0], 0, 0, 1080, 1350);
         header(x, { name: 'Medal table' }, d.group + '  ·  After ' + d.done + ' of ' + d.total + ' competitions' + (pages > 1 ? '  ·  Page ' + (i + 1) + ' of ' + pages : ''));
-        var end = medalPage(x, d, d.rows.slice(i * per, (i + 1) * per));
-        if (end < 1190) { x.textAlign = 'center'; x.font = '700 21px ' + HF; x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(8,8,51,.45)'; x.shadowBlur = 8; x.fillText('Gold 5 points  ·  Silver 3 points  ·  Bronze 1 point', 540, Math.min(1228, end + 44)); x.shadowColor = 'transparent'; }
+        medalPage(x, d, d.rows.slice(i * per, (i + 1) * per));
         try { urls.push(cv.toDataURL('image/jpeg', 0.92)); } catch (e) { C.toast('This browser could not make the image'); return; }
       }
       var body = urls.map(function (u, i) { return '<img class="gm-shot" src="' + u + '" alt="Medal table' + (pages > 1 ? ', page ' + (i + 1) : '') + '">' + (pages > 1 ? '<p class="gm-note" style="text-align:center;margin:8px 0 18px"><a class="link" download="' + base + '-' + (i + 1) + '.jpg" href="' + u + '">Download page ' + (i + 1) + '</a></p>' : ''); }).join('');
